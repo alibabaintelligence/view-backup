@@ -14,7 +14,7 @@ export const registerTimeFunction = (fn: IConsoleTime) => {
     _TIME = fn;
 };
 
-export type TGlobalAddLog = "error" | "log" | "time";
+export type TGlobalAddLog = "error" | "log" | "time" | "internal"; // internal is literally just for internal use...
 
 export const addGlobalLog = (
     log: TGlobalAddLog,

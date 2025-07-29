@@ -34,8 +34,7 @@ export const useLogger: IUseLogger = () => {
     };
     const timeFunction: IConsoleTime = (msg: string, res: ENDPOINT_RESPONSE_DATA) => {
         try {
-            const body = JSON.stringify(res.data);
-    
+            const body = JSON.stringify(res);    
             setLogs(prev => [
                 ...prev,
                 {

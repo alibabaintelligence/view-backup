@@ -2,6 +2,7 @@ import { useFetch } from "@/hooks/useFetch";
 import { ISendAMessageData, sendAMessageEndpoint } from "@/services/routes/bots.routes";
 import { useContext } from "react";
 import { FrameContext } from "./Frame.context";
+import { WrapperContext } from "../Wrapper/Wrapper.context";
 
 interface IUseFrameRes {
     sendAMessage: (msg: string) => void;
@@ -17,6 +18,9 @@ export const useFrame: IUseFrame = () => {
         setIsLoadingSendMessage,
         setMsgs
     } = useContext(FrameContext);
+    const {
+        setLogs
+    } = useContext(WrapperContext);
     const fetch = useFetch();
 
     const sendAMessage = (msg: string): void => {
@@ -26,6 +30,14 @@ export const useFrame: IUseFrame = () => {
                 {
                     inception: "client",
                     text: msg
+                }
+            ]);
+            setLogs(prev => [
+                ...prev,
+                {
+                    log: "internal",
+                    name: msg,
+                    body: ""
                 }
             ]);
             const response = await fetch<ISendAMessageData | null>(sendAMessageEndpoint({

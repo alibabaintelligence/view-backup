@@ -22,7 +22,7 @@ function Logs() {
                 <button onClick={() => {
                     setLogs([]);
                 }} className={styles.clear}>
-                    X
+                    Limpiar Logs X
                 </button>
             )}
             <div className={styles.sub_wrapper}>
