@@ -7,7 +7,8 @@ import Log from "./Log/Log";
 function Logs() {
 
     const {
-        logs
+        logs,
+        setLogs
     } = useContext(WrapperContext)
 
     return (
@@ -16,6 +17,13 @@ function Logs() {
                 <div className={styles.info}>
                     Aún no hay logs
                 </div>
+            )}
+            {logs.length > 0 && (
+                <button onClick={() => {
+                    setLogs([]);
+                }} className={styles.clear}>
+                    X
+                </button>
             )}
             <div className={styles.sub_wrapper}>
                 {logs.map((value: ILog, index: number) => {

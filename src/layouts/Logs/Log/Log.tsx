@@ -1,6 +1,7 @@
 import { ILog } from "@/shared/interfaces/logs.interfaces";
 import styles from "./Log.module.css";
 import { useState } from "react";
+import JSONRenderer from "./JSONRenderer/JSONRenderer";
 
 interface Props {
     log: ILog
@@ -21,7 +22,9 @@ function Log({
             </div>
             {isOpen && (
                 <div className={styles.body}>
-                    {log.body}
+                    <JSONRenderer>
+                        {log.body}
+                    </JSONRenderer>
                 </div>
             )}
         </div>
