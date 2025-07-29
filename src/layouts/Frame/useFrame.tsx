@@ -1,10 +1,10 @@
 import { useFetch } from "@/hooks/useFetch";
-import { sendAMessageEndpoint } from "@/services/routes/bots.routes";
+import { ISendAMessageData, sendAMessageEndpoint } from "@/services/routes/bots.routes";
 import { useContext } from "react";
 import { FrameContext } from "./Frame.context";
 
 interface IUseFrameRes {
-    sendAMessage: () => void;
+    sendAMessage: (msg: string) => void;
 }
 
 interface IUseFrame {
@@ -14,20 +14,26 @@ interface IUseFrame {
 export const useFrame: IUseFrame = () => {
 
     const {
-        setIsLoadingSendMessage
+        setIsLoadingSendMessage,
+        setMsgs
     } = useContext(FrameContext);
     const fetch = useFetch();
 
-    const sendAMessage = (): void => {
+    const sendAMessage = (msg: string): void => {
         const doFetch = async (): Promise<void> => {
-            const response = await fetch(sendAMessageEndpoint({
-                body: {}
+            const response = await fetch<ISendAMessageData | null>(sendAMessageEndpoint({
+                body: {
+                    msg
+                }
             }), setIsLoadingSendMessage);
             if (response === null) return;
             const [data] = response;
+            if (data === null) return;
 
-            
-
+            setMsgs(prev => [
+                ...prev,
+                data.msg
+            ]);
         };
         void doFetch();
     }

@@ -1,4 +1,4 @@
-import { ENDPOINT_RESPONSE, ENDPOINT_RESPONSE_DATA } from "@/shared/interfaces/endpoints.interfaces";
+import { ENDPOINT_RESPONSE } from "@/shared/interfaces/endpoints.interfaces";
 import {
     IConsoleEndpoint,
     IConsoleError,
@@ -15,10 +15,10 @@ export const ERROR: IConsoleError = (error: Error, id: string) => {
 export const LOG: IConsoleLog = (log: ILog) => {
     addGlobalLog("log", log);
 };
-export const TIME: IConsoleTime = (msg: string, res: ENDPOINT_RESPONSE_DATA) => {
+export const TIME: IConsoleTime = (msg: string, res: any) => {
     addGlobalLog("time", msg, res);
 };
-export const ENDPOINT: IConsoleEndpoint = (response: ENDPOINT_RESPONSE<ENDPOINT_RESPONSE_DATA>, duration: number) => {
+export const ENDPOINT: IConsoleEndpoint = (response: ENDPOINT_RESPONSE<any>, duration: number) => {
     const [data, error, id, status] = response;
     const msg = `[${id}] (status: ${status}): call in ${duration}ms`;
     TIME(msg, data);

@@ -1,3 +1,29 @@
 .log {
-    background-color: red;
+    padding: 5px;
+    border-radius: 8px;
+}
+.name {
+    padding: 5px;
+    cursor: pointer;
+    @apply hover:opacity-60;
+    @apply transition-opacity;
+}
+.body {
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.log.error {
+    @apply bg-red-300;
+    @apply text-red-800;
+}
+.log.error .body {
+    @apply bg-red-200;
+}
+
+.log.log {
+
+}
+.log.time {
+
 }

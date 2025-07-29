@@ -1,0 +1,13 @@
+.form {
+    display: flex;
+    width: 100%;
+    @apply gap-2;
+    align-items: center;
+    justify-content: space-between;
+}
+.form input {
+    @apply flex-1;
+}
+.loader {
+    width: 100px;
+}

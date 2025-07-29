@@ -1,4 +1,4 @@
-import { ENDPOINT_RESPONSE, ENDPOINT_RESPONSE_DATA } from "@/shared/interfaces/endpoints.interfaces";
+import { ENDPOINT_RESPONSE } from "@/shared/interfaces/endpoints.interfaces";
 import { ILog } from "@/shared/interfaces/logs.interfaces";
 
 export interface IConsoleError {
@@ -8,8 +8,8 @@ export interface IConsoleLog {
     (log: ILog): void;
 }
 export interface IConsoleTime {
-    (msg: string, res: ENDPOINT_RESPONSE_DATA): void;
+    (msg: string, res: any): void;
 }
 export interface IConsoleEndpoint {
-    (response: ENDPOINT_RESPONSE<ENDPOINT_RESPONSE_DATA>, duration: number): void;
+    (response: ENDPOINT_RESPONSE<any>, duration: number): void;
 }

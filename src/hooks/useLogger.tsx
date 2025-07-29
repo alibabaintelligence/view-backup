@@ -21,7 +21,7 @@ export const useLogger: IUseLogger = () => {
         ]);
     };
     const errorFunction: IConsoleError = (error: Error, id: string) => {
-        const body = JSON.stringify(error);
+        const body = JSON.stringify(error.stack);
 
         setLogs(prev => [
             ...prev,
@@ -33,16 +33,20 @@ export const useLogger: IUseLogger = () => {
         ]);
     };
     const timeFunction: IConsoleTime = (msg: string, res: ENDPOINT_RESPONSE_DATA) => {
-        const body = JSON.stringify(res.data);
-
-        setLogs(prev => [
-            ...prev,
-            {
-                log: "time",
-                name: msg,
-                body
-            }
-        ]);
+        try {
+            const body = JSON.stringify(res.data);
+    
+            setLogs(prev => [
+                ...prev,
+                {
+                    log: "time",
+                    name: msg,
+                    body
+                }
+            ]);
+        } catch(error) {
+            errorFunction(error as Error, "timeFunction");
+        }
     };
 
     useEffect(() => {

@@ -9,10 +9,10 @@ import { BASE_ROUTE_FATAL_RESPONSE, NO_INTERNET } from "@/shared/toastr/base.toa
 import { CONSOLE } from "@/logger/console";
 
 export interface ISendAMessageBody {
-
+    msg: string;
 }
 export interface ISendAMessageData {
-
+    msg: IMsg
 }
 
 export const sendAMessageEndpoint: ENDPOINT<ISendAMessageBody, null, ISendAMessageData | null> = (params) => {

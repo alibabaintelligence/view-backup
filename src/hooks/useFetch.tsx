@@ -3,21 +3,23 @@ import { ENDPOINT_RESPONSE } from "@/shared/interfaces/endpoints.interfaces";
 import { Dispatch, SetStateAction } from "react";
 
 interface IUseFetchRes {
-    (
-        endpoint: () => Promise<ENDPOINT_RESPONSE<any>>,
+    <T>(
+        endpoint: () => Promise<ENDPOINT_RESPONSE<T>>,
         setIsLoading?: Dispatch<SetStateAction<boolean>> | null
-    ): Promise<ENDPOINT_RESPONSE<any> | null>
+    ): Promise<ENDPOINT_RESPONSE<T> | null>;
 }
+
+
 interface IUseFetch {
     (): IUseFetchRes;
 }
 
 export const useFetch: IUseFetch = () => {
 
-    const fetch = async (
-        endpoint: () => Promise<ENDPOINT_RESPONSE<any>>,
+    const fetch = async <T,>(
+        endpoint: () => Promise<ENDPOINT_RESPONSE<T>>,
         setIsLoading: Dispatch<SetStateAction<boolean>> | null = null
-    ): Promise<ENDPOINT_RESPONSE<any> | null> => {
+    ): Promise<ENDPOINT_RESPONSE<T> | null> => {
         if (setIsLoading) setIsLoading(true);
         const startTime = performance.now();
         const response = await endpoint();
@@ -32,7 +34,7 @@ export const useFetch: IUseFetch = () => {
         if (error !== null || data === null) return null;
 
         return response;
-    }
+    };
 
     return fetch;
 };
