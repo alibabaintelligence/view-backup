@@ -45,11 +45,6 @@ export const useFrame: IUseFrame = () => {
                     text: {
                         body: msg,
                     },
-                    type: "text",
-                    from: "+524423723456",
-                    to: "635198926354583",
-                    id: "1234567890",
-                    timestamp: "",
                 }
             }), setIsLoadingSendMessage);
             if (response === null) return;

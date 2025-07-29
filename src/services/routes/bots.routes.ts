@@ -14,11 +14,11 @@ export interface ISendAMessageBody {
     text: {
         body: string;
     };
-    type: "text",
-    id: "1234567890",
-    timestamp: "",
 }
 export interface ISendAMessageBodyExtended extends ISendAMessageBody {
+    type: "text",
+    id: string,
+    timestamp: "",
     from: string,
     to: string,
 }
@@ -26,7 +26,7 @@ export interface ISendAMessageData {
     msg: IMsg
 }
 
-export const sendAMessageEndpoint: ENDPOINT<ISendAMessageBodyExtended, null, ISendAMessageData | null> = (params) => {
+export const sendAMessageEndpoint: ENDPOINT<ISendAMessageBody, null, ISendAMessageData | null> = (params) => {
     const id = "sendAMessageEndpoint";
 
     return async () => {
@@ -45,10 +45,16 @@ export const sendAMessageEndpoint: ENDPOINT<ISendAMessageBodyExtended, null, ISe
                 return res;
             }
 
-            body.from = FROM_PHONE;
-            body.to = TO_PHONE;
+            const completeBody: ISendAMessageBodyExtended = {
+                ...body,
+                from: FROM_PHONE,
+                to: TO_PHONE,
+                type: "text",
+                id: "1234567890",
+                timestamp: "",
+            }
 
-            const axiosRes = await axios.post(`/new-msg`, body, {
+            const axiosRes = await axios.post(`/new-msg`, completeBody, {
                 headers: {
                     'X-CSRF-TOKEN': getCookie('csrf_access_token')
                 }
