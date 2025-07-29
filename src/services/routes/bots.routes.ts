@@ -7,6 +7,7 @@ import {
 } from "@/shared/interfaces/bots.interfaces";
 import { BASE_ROUTE_FATAL_RESPONSE, NO_INTERNET } from "@/shared/toastr/base.toastr";
 import { CONSOLE } from "@/logger/console";
+import { FROM_PHONE, TO_PHONE } from "@/config/rules";
 import { ILog } from "@/shared/interfaces/logs.interfaces";
 
 export interface ISendAMessageBody {
@@ -14,16 +15,18 @@ export interface ISendAMessageBody {
         body: string;
     };
     type: "text",
-    from: "+524423723456",
-    to: "635198926354583",
     id: "1234567890",
     timestamp: "",
+}
+export interface ISendAMessageBodyExtended extends ISendAMessageBody {
+    from: string,
+    to: string,
 }
 export interface ISendAMessageData {
     msg: IMsg
 }
 
-export const sendAMessageEndpoint: ENDPOINT<ISendAMessageBody, null, ISendAMessageData | null> = (params) => {
+export const sendAMessageEndpoint: ENDPOINT<ISendAMessageBodyExtended, null, ISendAMessageData | null> = (params) => {
     const id = "sendAMessageEndpoint";
 
     return async () => {
@@ -41,6 +44,9 @@ export const sendAMessageEndpoint: ENDPOINT<ISendAMessageBody, null, ISendAMessa
                 res = [null, error, id, -1, []];
                 return res;
             }
+
+            body.from = FROM_PHONE;
+            body.to = TO_PHONE;
 
             const axiosRes = await axios.post(`/new-msg`, body, {
                 headers: {
