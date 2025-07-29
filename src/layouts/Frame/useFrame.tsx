@@ -21,9 +21,23 @@ export const useFrame: IUseFrame = () => {
 
     const sendAMessage = (msg: string): void => {
         const doFetch = async (): Promise<void> => {
+            setMsgs(prev => [
+                ...prev,
+                {
+                    inception: "client",
+                    text: msg
+                }
+            ]);
             const response = await fetch<ISendAMessageData | null>(sendAMessageEndpoint({
                 body: {
-                    msg
+                    text: {
+                        body: msg,
+                    },
+                    type: "text",
+                    from: "+524423723456",
+                    to: "635198926354583",
+                    id: "1234567890",
+                    timestamp: "",
                 }
             }), setIsLoadingSendMessage);
             if (response === null) return;

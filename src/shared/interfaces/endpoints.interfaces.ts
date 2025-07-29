@@ -4,7 +4,8 @@ export type ENDPOINT_RESPONSE<TData> = [
     data: TData,
     error: Error | null,
     id: string,
-    status: number
+    status: number,
+    logs: ILog[]
 ];
 
 interface PARAMS<TBody = null, TParams = null> {

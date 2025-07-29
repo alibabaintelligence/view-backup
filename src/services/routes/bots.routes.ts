@@ -7,12 +7,16 @@ import {
 } from "@/shared/interfaces/bots.interfaces";
 import { BASE_ROUTE_FATAL_RESPONSE, NO_INTERNET } from "@/shared/toastr/base.toastr";
 import { CONSOLE } from "@/logger/console";
+import { ILog } from "@/shared/interfaces/logs.interfaces";
 
 export interface ISendAMessageBody {
-    text: string;
-    type: "",
-    from: "",
-    id: "",
+    text: {
+        body: string;
+    };
+    type: "text",
+    from: "+524423723456",
+    to: "635198926354583",
+    id: "1234567890",
     timestamp: "",
 }
 export interface ISendAMessageData {
@@ -23,47 +27,49 @@ export const sendAMessageEndpoint: ENDPOINT<ISendAMessageBody, null, ISendAMessa
     const id = "sendAMessageEndpoint";
 
     return async () => {
-        let res: ENDPOINT_RESPONSE<ISendAMessageData | null> = [null, null, id, -1];
+        let res: ENDPOINT_RESPONSE<ISendAMessageData | null> = [null, null, id, -1, []];
         try {
             if (!params) {
                 const error: Error = new Error(BASE_ROUTE_FATAL_RESPONSE);
-                res = [null, error, id, -1];
+                res = [null, error, id, -1, []];
                 return res;
             }
             const { body } = params;
-    
+
             if (!body) {
                 const error: Error = new Error(BASE_ROUTE_FATAL_RESPONSE);
-                res = [null, error, id, -1];
+                res = [null, error, id, -1, []];
                 return res;
             }
-    
-            const axiosRes = await axios.post(`/v1/lorem/ipsum`, {
+
+            const axiosRes = await axios.post(`/new-msg`, body, {
                 headers: {
                     'X-CSRF-TOKEN': getCookie('csrf_access_token')
                 }
             });
             const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data;
+            const logs: ILog[] = responseData.logs;
+
             const status: number = axiosRes.status;
-    
+
             // todo status de HTTP mayor a 299 es Error
             if (axiosRes.status > 299) {
                 const error: Error = new Error(responseData.msg);
                 if (DEBUG) {
                     CONSOLE.error(error, id);
                 }
-                res = [null, error, id, status];
+                res = [null, error, id, status, logs];
                 return res;
             }
-    
+
             const data: ISendAMessageData = responseData.data;
-    
-            res = [data, null, id, status];
+
+            res = [data, null, id, status, logs];
             return res;
         } catch (e: any) {
             CONSOLE.error(e, id);
             const error: Error = new Error(NO_INTERNET);
-            res = [null, error, id, -1];
+            res = [null, error, id, -1, []];
             return res;
         }
     }

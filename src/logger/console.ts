@@ -19,7 +19,7 @@ export const TIME: IConsoleTime = (msg: string, res: any) => {
     addGlobalLog("time", msg, res);
 };
 export const ENDPOINT: IConsoleEndpoint = (response: ENDPOINT_RESPONSE<any>, duration: number) => {
-    const [data, error, id, status] = response;
+    const [data, error, id, status, logs] = response;
     const msg = `[${id}] (status: ${status}): call in ${duration}ms`;
     TIME(msg, data);
 
@@ -32,7 +32,6 @@ export const ENDPOINT: IConsoleEndpoint = (response: ENDPOINT_RESPONSE<any>, dur
     }
 
     // Check if can do logging
-    const logs = data.logs;
     if (
         logs === null ||
         logs === undefined
