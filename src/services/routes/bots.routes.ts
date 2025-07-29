@@ -9,7 +9,11 @@ import { BASE_ROUTE_FATAL_RESPONSE, NO_INTERNET } from "@/shared/toastr/base.toa
 import { CONSOLE } from "@/logger/console";
 
 export interface ISendAMessageBody {
-    msg: string;
+    text: string;
+    type: "",
+    from: "",
+    id: "",
+    timestamp: "",
 }
 export interface ISendAMessageData {
     msg: IMsg
