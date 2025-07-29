@@ -17,6 +17,7 @@ function Input() {
     const onSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         sendAMessage(msg);
+        setMsg("");
     }
 
     return (
@@ -26,6 +27,7 @@ function Input() {
                 onChange={(e: ChangeEvent<HTMLInputElement>) => {
                     setMsg(e.target.value);
                 }}
+                placeholder="Escribe un mensaje..."
                 type="text"
                 name="Mensaje"
                 id="msg-to-send"

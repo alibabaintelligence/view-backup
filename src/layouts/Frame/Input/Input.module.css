@@ -4,9 +4,16 @@
     @apply gap-2;
     align-items: center;
     justify-content: space-between;
+    height: 60px;
+    padding: 10px;
+    @apply bg-slate-100;
 }
 .form input {
     @apply flex-1;
+    border: 1px solid #555;
+    font-size: 1rem;
+    padding: 5px 10px;
+    border-radius: 8px;
 }
 .loader {
     width: 100px;

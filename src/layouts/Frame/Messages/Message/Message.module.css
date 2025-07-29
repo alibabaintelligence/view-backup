@@ -1,0 +1,14 @@
+.message {
+  max-width: 500px;
+  width: 500px;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 0.75rem;
+}
+.message.ai {
+  @apply bg-blue-200;
+}
+.message.client {
+    margin-left: auto;
+  @apply bg-slate-200;
+}

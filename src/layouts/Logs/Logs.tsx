@@ -17,13 +17,15 @@ function Logs() {
                     Aún no hay logs
                 </div>
             )}
-            {logs.map((value: ILog, index: number) => {
-                return (
-                    <Fragment key={index}>
-                        <Log log={value} />
-                    </Fragment>
-                )
-            })}
+            <div className={styles.sub_wrapper}>
+                {logs.map((value: ILog, index: number) => {
+                    return (
+                        <Fragment key={index}>
+                            <Log log={value} />
+                        </Fragment>
+                    )
+                })}
+            </div>
         </div>
     )
 }
