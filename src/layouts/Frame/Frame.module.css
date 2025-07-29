@@ -1,0 +1,15 @@
+.main {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+}
+.frame {
+    width: calc(100vw - 600px);
+    height: 100vh;
+    @apply bg-slate-50;
+}
+.logs {
+    width: 600px;
+    height: 100vh;
+    @apply bg-slate-200;
+}
