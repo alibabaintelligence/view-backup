@@ -1,16 +1,26 @@
 import ToastrWrapper from "@/components/Toastr/Toastr"
-import { Fragment, useCallback, useContext, useEffect } from "react"
+import { Fragment, useCallback, useContext, useEffect, useRef } from "react"
 import { WrapperContext } from "./Wrapper.context"
 import Bounces from "@/components/Bounces/Bounces"
 import { useRouter } from "next/router"
 import { authRoutes, noAuthRoutes } from "@/utils/smart-routes"
 import { DASHBOARD_ROUTE, HOME_ROUTE } from "@/utils/routes"
+import { useClient } from "@/hooks/useClient"
 
 interface Props {
     children: any
 }
 
 const Wrapper = ({ children }: Props) => {
+    const { getSession } = useClient()
+    const _controller_getSession = useRef<boolean>(false)
+
+    useEffect(() => {
+        if (_controller_getSession.current) return
+        _controller_getSession.current = true
+        getSession()
+    }, [])
+
     const { isLoadingAuth, client } = useContext(WrapperContext)
     const router = useRouter()
 

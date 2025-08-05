@@ -15,7 +15,7 @@ export const getSessionEndpoint: ENDPOINT<null, null, IGetSessionData | null> = 
     let res: ENDPOINT_RESPONSE<IGetSessionData | null> = [null, null]
     try {
         const axiosRes = await axios.post(
-            "/v1/client/session",
+            "/v1/client",
             {},
             {
                 headers: {
