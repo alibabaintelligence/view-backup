@@ -4,13 +4,13 @@ import "@/styles/globals.css"
 import type { AppProps } from "next/app"
 
 const App = ({ Component, pageProps }: AppProps) => {
-  return (
-    <MessagesContextWrapper>
-      <WrapperContextWrapper>
-        <Component {...pageProps} />
-      </WrapperContextWrapper>
-    </MessagesContextWrapper>
-  )
+    return (
+        <MessagesContextWrapper>
+            <WrapperContextWrapper>
+                <Component {...pageProps} />
+            </WrapperContextWrapper>
+        </MessagesContextWrapper>
+    )
 }
 
 export default App

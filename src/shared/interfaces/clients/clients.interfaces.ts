@@ -1,6 +1,6 @@
 export interface IClient {
-  uid: string
-  name: string
-  phone_country_code: string
-  phone_number: string
+    uid: string
+    name: string
+    phone_country_code: string
+    phone_number: string
 }

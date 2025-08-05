@@ -9,7 +9,7 @@ instance.defaults.withCredentials = true
 instance.defaults.baseURL = API_BASE_URL
 
 instance.defaults.validateStatus = function () {
-  return true
+    return true
 }
 
 export default instance

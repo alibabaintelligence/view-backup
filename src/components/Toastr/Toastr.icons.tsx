@@ -6,18 +6,18 @@ import XmarkIcon from "@/components/Icons/xmark"
 import { SVGProps } from "react"
 
 interface Props extends SVGProps<SVGSVGElement> {
-  type: TToastrTypes | "xmark"
+    type: TToastrTypes | "xmark"
 }
 
 const ToastrIcons = ({ type, ...props }: Props) => {
-  return (
-    <>
-      {type === "info" && <CircleInfoIcon {...props} />}
-      {type === "error" && <CircleExclamationIcon {...props} />}
-      {type === "success" && <CircleCheckIcon {...props} />}
-      {type === "xmark" && <XmarkIcon {...props} />}
-    </>
-  )
+    return (
+        <>
+            {type === "info" && <CircleInfoIcon {...props} />}
+            {type === "error" && <CircleExclamationIcon {...props} />}
+            {type === "success" && <CircleCheckIcon {...props} />}
+            {type === "xmark" && <XmarkIcon {...props} />}
+        </>
+    )
 }
 
 export default ToastrIcons

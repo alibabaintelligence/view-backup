@@ -1,8 +1,8 @@
 interface IUseAuthRes {}
 interface IUseAuth {
-  (): IUseAuthRes
+    (): IUseAuthRes
 }
 
 export const useAuth: IUseAuth = () => {
-  return {}
+    return {}
 }
