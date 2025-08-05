@@ -1,3 +1,4 @@
+import ToastrWrapper from "@/components/Toastr/Toastr"
 import { Fragment } from "react"
 
 interface Props {
@@ -5,7 +6,12 @@ interface Props {
 }
 
 const Wrapper = ({ children }: Props) => {
-  return <Fragment>{children}</Fragment>
+  return (
+    <Fragment>
+      <ToastrWrapper />
+      {children}
+    </Fragment>
+  )
 }
 
 export default Wrapper

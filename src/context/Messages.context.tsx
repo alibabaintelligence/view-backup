@@ -1,4 +1,4 @@
-import { createContext, Dispatch, SetStateAction, useState, useRef } from "react"
+import { createContext, useState, useRef } from "react"
 import { IToastr, TToastrTypes } from "@/components/Toastr/Toastr.types"
 
 export const MessagesContext = createContext<IMessagesContext>({} as IMessagesContext)
@@ -6,7 +6,7 @@ export const MessagesContext = createContext<IMessagesContext>({} as IMessagesCo
 interface IMessagesContext {
   addToastrMsg: (text: string, type: TToastrTypes) => void
   toastrMsgs: IToastr[]
-  setToastrMsgs: Dispatch<SetStateAction<IToastr[]>>
+  closeMsg: (msg: IToastr) => void
 }
 
 interface Props {
@@ -34,12 +34,17 @@ const MessagesContextWrapper = ({ children }: Props) => {
     ])
   }
 
+  const closeMsg = (msg: IToastr): void => {
+    setToastrMsgs((prev) => prev.filter((value: IToastr) => value.id !== msg.id))
+    hashSetSeedsMsgs.current.delete(msg.text)
+  }
+
   return (
     <MessagesContext.Provider
       value={{
         addToastrMsg,
         toastrMsgs,
-        setToastrMsgs,
+        closeMsg,
       }}
     >
       {children}
