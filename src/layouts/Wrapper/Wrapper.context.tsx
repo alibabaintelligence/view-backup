@@ -1,43 +1,36 @@
-import {
-    createContext,
-    Dispatch,
-    RefObject,
-    SetStateAction,
-    useRef,
-    useState
-} from "react";
-import Wrapper from "./Wrapper";
-import { ILog } from "@/shared/interfaces/logs.interfaces";
+import { createContext, Dispatch, SetStateAction, useState } from "react"
+import Wrapper from "./Wrapper"
+import { IClient } from "@/shared/interfaces/clients/clients.interfaces"
 
-export const WrapperContext = createContext<IWrapperContext>({} as IWrapperContext);
+export const WrapperContext = createContext<IWrapperContext>({} as IWrapperContext)
 
 interface IWrapperContext {
-    logs: ILog[];
-
-    setLogs: Dispatch<SetStateAction<ILog[]>>;
+  client: IClient | null
+  setClient: Dispatch<SetStateAction<IClient | null>>
+  isLoadingAuth: boolean
+  setIsLoadingAuth: Dispatch<SetStateAction<boolean>>
 }
 
 interface Props {
-    children: any;
+  children: any
 }
 
-const WrapperContextWrapper = ({
-    children
-}: Props) => {
+const WrapperContextWrapper = ({ children }: Props) => {
+  const [client, setClient] = useState<IClient | null>(null)
+  const [isLoadingAuth, setIsLoadingAuth] = useState<boolean>(true)
 
-    const [logs, setLogs] = useState<ILog[]>([]);
-
-    return (
-        <WrapperContext.Provider value={{
-            logs,
-
-            setLogs
-        }}>
-            <Wrapper>
-                {children}
-            </Wrapper>
-        </WrapperContext.Provider>
-    )
+  return (
+    <WrapperContext.Provider
+      value={{
+        client,
+        setClient,
+        isLoadingAuth,
+        setIsLoadingAuth,
+      }}
+    >
+      <Wrapper>{children}</Wrapper>
+    </WrapperContext.Provider>
+  )
 }
 
-export default WrapperContextWrapper;
+export default WrapperContextWrapper

@@ -1,21 +1,11 @@
-import { useLogger } from "@/hooks/useLogger";
-import { Fragment } from "react";
+import { Fragment } from "react"
 
 interface Props {
-    children: any;
+  children: any
 }
 
-function Wrapper({
-    children
-}: Props) {
-
-    useLogger();
-
-    return (
-        <Fragment>
-            {children}
-        </Fragment>
-    )
+const Wrapper = ({ children }: Props) => {
+  return <Fragment>{children}</Fragment>
 }
 
-export default Wrapper;
+export default Wrapper

@@ -1,0 +1,36 @@
+.container {
+  position: fixed;
+  z-index: 10;
+  right: 10px;
+  bottom: 10px;
+  width: 100px;
+  height: fit-content;
+}
+.msg {
+  width: 100%;
+  padding: 5px 7.5px;
+  border: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+.msg.info {
+  @apply bg-blue-200;
+  @apply text-blue-700;
+}
+.msg.info svg {
+  @apply fill-blue-700;
+}
+.msg.success {
+  @apply bg-green-200;
+  @apply text-green-700;
+}
+.msg.success svg {
+  @apply fill-green-700;
+}
+.msg.error {
+  @apply bg-red-200;
+  @apply text-red-700;
+}
+.msg.error svg {
+  @apply fill-red-700;
+}

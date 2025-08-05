@@ -1,15 +1,15 @@
-import { API_BASE_URL } from "@/config/api";
-import axios from "axios";
+import { API_BASE_URL } from "@/config/api"
+import axios from "axios"
 
-const instance = axios.create({});
+const instance = axios.create({})
 
-instance.defaults.headers.common["Content-Type"] = "application/json";
-instance.defaults.withCredentials = true;
+instance.defaults.headers.common["Content-Type"] = "application/json"
+instance.defaults.withCredentials = true
 
-instance.defaults.baseURL = API_BASE_URL;
+instance.defaults.baseURL = API_BASE_URL
 
 instance.defaults.validateStatus = function () {
-    return true;
-};
+  return true
+}
 
-export default instance;
+export default instance
