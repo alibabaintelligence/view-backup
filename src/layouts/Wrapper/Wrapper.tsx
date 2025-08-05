@@ -19,17 +19,18 @@ const Wrapper = ({ children }: Props) => {
         if (_controller_getSession.current) return
         _controller_getSession.current = true
         getSession()
+        // eslint-disable-next-line
     }, [])
 
     const { isLoadingAuth, client } = useContext(WrapperContext)
     const router = useRouter()
 
-    const redirectToHome = (): void => {
+    const redirectToHome = useCallback((): void => {
         router.replace(HOME_ROUTE)
-    }
-    const redirectToDashboard = (): void => {
+    }, [router])
+    const redirectToDashboard = useCallback((): void => {
         router.replace(DASHBOARD_ROUTE)
-    }
+    }, [router])
 
     const checkRoute = useCallback((): void => {
         if (isLoadingAuth) return
