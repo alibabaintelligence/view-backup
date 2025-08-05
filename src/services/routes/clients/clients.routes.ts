@@ -88,3 +88,31 @@ export const logInEndpoint: ENDPOINT<ILogInBody, null, ILogInData | null> = asyn
         return res
     }
 }
+
+export const logOutEndpoint: ENDPOINT<null, null, null> = async () => {
+    let res: ENDPOINT_RESPONSE<null> = [null, null]
+    try {
+        const axiosRes = await axios.post(
+            "/v1/client/logout",
+            {},
+            {
+                headers: {
+                    "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+                },
+            }
+        )
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        res = [null, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}

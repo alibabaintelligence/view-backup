@@ -1,4 +1,15 @@
+import Button from "@/components/Button/Button"
+import { useDashboard } from "./useDashboard"
+
 const Dashboard = () => {
-    return <div>Dashboard</div>
+    const { logout, isLoading } = useDashboard()
+
+    return (
+        <div>
+            <Button type="primary" onClick={logout} isLoading={isLoading}>
+                Cerrar sesión
+            </Button>
+        </div>
+    )
 }
 export default Dashboard
