@@ -1,0 +1,82 @@
+.global {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 18px 24px;
+    border-radius: 60px;
+
+    transition:
+        background-color ease-out 150ms,
+        color ease-out 150ms;
+}
+.loading-primary path {
+    fill: #fff !important;
+}
+.loading-outline path {
+    fill: #191c1d !important;
+}
+
+.primary {
+    @apply bg-red-600;
+    color: #fff;
+}
+
+.primary:hover {
+    @apply bg-red-700;
+}
+
+.primary:active {
+    @apply bg-red-800;
+}
+
+.primary:disabled {
+    background-color: #eff1f1;
+    color: #a9acac;
+}
+
+.primary svg path {
+    fill: #fff;
+}
+
+.primary:disabled svg path {
+    fill: #a9acac;
+}
+
+.outline {
+    color: #191c1d;
+    border: 1px solid #747878;
+    background-color: #fff;
+}
+
+.outline:hover {
+    background-color: #eff1f1;
+}
+
+.outline:active {
+    background-color: #e1e3e3;
+}
+
+.outline:disabled {
+    border: 1px solid #e1e3e3;
+    background-color: #eff1f1;
+    color: #a9acac;
+}
+
+.rotate {
+    animation-name: rotate;
+    animation-timing-function: linear;
+    animation-duration: 1000ms;
+    animation-iteration-count: infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotateZ(0);
+    }
+
+    to {
+        transform: rotateZ(360deg);
+    }
+}

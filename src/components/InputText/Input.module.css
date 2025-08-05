@@ -1,0 +1,88 @@
+.text {
+    @apply h-12;
+    width: 100%;
+    border-radius: 8px;
+    @apply border-slate-500;
+    border-width: 1px;
+    border-style: solid;
+    outline: none;
+    height: 100%;
+    padding: 10px 12px 10px 12px;
+
+    font-family: "DM Sans", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+
+    resize: none;
+}
+
+.text:focus {
+    @apply border-slate-600;
+    border-width: 1px;
+    border-style: solid;
+
+    @apply outline-slate-600;
+    outline-width: 1px;
+    outline-style: solid;
+}
+
+.label {
+    position: absolute;
+    font-size: 0.8rem;
+    padding: 0 3px;
+    left: 10px;
+    cursor: text;
+    top: calc(50% - 12.5px);
+    transition:
+        left ease-out 300ms,
+        top ease-out 300ms;
+}
+.label.withTextArea {
+    top: calc(12.5px) !important;
+}
+
+.wrapper {
+    position: relative;
+    cursor: text;
+    display: block;
+    width: 100%;
+}
+
+.text:focus + .open {
+    @apply text-slate-600;
+}
+
+.wrapper.on_error .text {
+    @apply border-red-800 !important;
+    @apply text-red-800 !important;
+    border-width: 1px !important;
+    border-style: solid !important;
+}
+.wrapper.on_error .text:focus {
+    outline: none;
+}
+.wrapper.on_error .label {
+    @apply text-red-800 !important;
+}
+.open,
+.open.withTextArea {
+    left: 5px;
+    top: -0.4rem !important;
+}
+
+.error {
+    display: flex;
+    gap: 9.45px;
+    align-items: flex-start;
+    margin-top: 10px;
+}
+
+.error svg {
+    margin-top: 3px;
+    @apply fill-red-800;
+}
+
+.error div {
+    @apply text-red-800;
+}

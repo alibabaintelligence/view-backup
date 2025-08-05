@@ -7,7 +7,7 @@
     border-radius: 100%;
     width: 18px;
     height: 18px;
-    @apply bg-red-600;
+    @apply bg-red-500;
     animation-name: anima_bounces;
     animation-timing-function: ease-out;
     animation-duration: 350ms;
