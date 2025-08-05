@@ -1,15 +1,51 @@
 import ToastrWrapper from "@/components/Toastr/Toastr"
-import { Fragment } from "react"
+import { Fragment, useCallback, useContext, useEffect } from "react"
+import { WrapperContext } from "./Wrapper.context"
+import Bounces from "@/components/Bounces/Bounces"
+import { useRouter } from "next/router"
+import { authRoutes, noAuthRoutes } from "@/utils/smart-routes"
+import { DASHBOARD_ROUTE, HOME_ROUTE } from "@/utils/routes"
 
 interface Props {
     children: any
 }
 
 const Wrapper = ({ children }: Props) => {
+    const { isLoadingAuth, client } = useContext(WrapperContext)
+    const router = useRouter()
+
+    const redirectToHome = (): void => {
+        router.replace(HOME_ROUTE)
+    }
+    const redirectToDashboard = (): void => {
+        router.replace(DASHBOARD_ROUTE)
+    }
+
+    const checkRoute = useCallback((): void => {
+        if (isLoadingAuth) return
+        const pathname = window.location.pathname
+
+        if (client === null && authRoutes.includes(pathname)) {
+            redirectToHome()
+            return
+        }
+        if (client !== null && noAuthRoutes.includes(pathname)) {
+            redirectToDashboard()
+            return
+        }
+    }, [isLoadingAuth, client, redirectToHome, redirectToDashboard])
+
+    useEffect(checkRoute, [checkRoute, isLoadingAuth, client])
+
     return (
         <Fragment>
             <ToastrWrapper />
-            {children}
+            {isLoadingAuth && (
+                <div className="w-screen h-screen flex justify-center items-center">
+                    <Bounces />
+                </div>
+            )}
+            {!isLoadingAuth && children}
         </Fragment>
     )
 }
