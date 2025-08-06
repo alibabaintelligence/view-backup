@@ -1,6 +1,6 @@
 .aside {
     width: 250px;
-    height: calc(100vh - 60px);
+    height: 100%;
     @apply bg-base-400;
     border-right-width: 1px;
     @apply border-r-slate-900;

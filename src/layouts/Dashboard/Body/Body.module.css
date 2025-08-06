@@ -1,3 +1,6 @@
 .body {
     width: calc(100vw - 250px);
 }
+.body_skeleton {
+    height: calc(100% - 60px);
+}

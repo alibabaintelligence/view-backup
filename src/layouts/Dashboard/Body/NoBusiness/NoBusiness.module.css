@@ -1,0 +1,22 @@
+.container {
+    width: 100%;
+    height: calc(100% - 60px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.card {
+    border-width: 1px;
+    border-style: solid;
+    @apply border-slate-700;
+    @apply bg-base-300-hover;
+    padding: 20px;
+    border-radius: 6px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.card * {
+    @apply text-slate-200;
+}

@@ -1,0 +1,42 @@
+import {
+    ENDPOINT,
+    ENDPOINT_RESPONSE,
+    ENDPOINT_RESPONSE_DATA,
+} from "@/shared/interfaces/endpoints.interfaces"
+import axios from "../../index"
+import { getCookie } from "@/shared/utils/token"
+import { IBusiness } from "@/shared/interfaces/businesses/businesses.interfaces"
+
+export interface IGetMyBusinessesData {
+    businesses: IBusiness[]
+}
+
+export const getMyBusinessesEndpoint: ENDPOINT<
+    null,
+    null,
+    IGetMyBusinessesData | null
+> = async () => {
+    let res: ENDPOINT_RESPONSE<IGetMyBusinessesData | null> = [null, null]
+    try {
+        const axiosRes = await axios.get("/v1/business/", {
+            headers: {
+                "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+            },
+        })
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        const data: IGetMyBusinessesData = responseData.data
+
+        res = [data, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}
