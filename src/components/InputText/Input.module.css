@@ -4,6 +4,7 @@
     border-radius: 8px;
     @apply bg-base-100;
     @apply border-slate-500;
+    @apply text-slate-200;
     border-width: 1px;
     border-style: solid;
     outline: none;

@@ -1,0 +1,15 @@
+.aside {
+    width: 250px;
+    height: calc(100vh - 60px);
+    @apply bg-base-400;
+    border-right-width: 1px;
+    @apply border-r-slate-900;
+}
+.scroller {
+    height: calc(100% - 60px);
+    display: flex;
+    flex-direction: column;
+    padding: 0 10px 20px 10px;
+    @apply gap-2;
+    overflow-y: auto;
+}

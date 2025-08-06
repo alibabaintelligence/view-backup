@@ -39,10 +39,10 @@ interface Props {
     style?: CSSProperties
     isLoading?: boolean
     ref?: Ref<any>
-    size: "lg" | "md" | "sm"
+    size?: "lg" | "md" | "sm"
 }
 
-function Content({ type, children = null, isLoading = false, size }: Props) {
+function Content({ type, children = null, isLoading = false, size = "md" }: Props) {
     return (
         <>
             {isLoading && <ButtonLoader size={size} type={type} />}

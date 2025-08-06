@@ -7,6 +7,20 @@
     font-family: "Dm Sans", sans-serif;
 }
 
+*::-webkit-scrollbar {
+    width: 5px;
+}
+*::-webkit-scrollbar-thumb {
+    @apply bg-base-200;
+    border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+    @apply bg-base-200-hover;
+}
+*::-webkit-scrollbar-thumb:active {
+    @apply bg-base-200-active;
+}
+
 span {
     font-family: "DM Sans", sans-serif;
 }

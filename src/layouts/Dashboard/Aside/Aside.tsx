@@ -1,4 +1,4 @@
-import { DASHBOARD_COMMENTS_ROUTE, DASHBOARD_ROUTE } from "@/utils/routes"
+import { DASHBOARD_CONVERSATIONS_ROUTE, DASHBOARD_ROUTE } from "@/utils/routes"
 import styles from "./Aside.module.css"
 import AsideLink from "./AsideLink/AsideLink"
 
@@ -8,7 +8,7 @@ const Aside = () => {
             <AsideLink type="overview" link={DASHBOARD_ROUTE}>
                 General
             </AsideLink>
-            <AsideLink type="comments" link={DASHBOARD_COMMENTS_ROUTE}>
+            <AsideLink type="comments" link={DASHBOARD_CONVERSATIONS_ROUTE}>
                 Conversaciones
             </AsideLink>
         </aside>
