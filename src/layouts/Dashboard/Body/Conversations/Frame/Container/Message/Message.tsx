@@ -13,6 +13,7 @@ const Message = ({ msg }: Props) => {
             <div className={styles.message_box}>
                 <div>{msg.text}</div>
                 <div className={styles.message_time}>
+                    {getInTextMostRelevantDateInChat(msg.cat).lastRef !== "day" ? "Hace " : ""}
                     {getInTextMostRelevantDateInChat(msg.cat).text}
                 </div>
             </div>
