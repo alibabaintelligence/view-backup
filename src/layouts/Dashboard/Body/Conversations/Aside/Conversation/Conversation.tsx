@@ -1,9 +1,9 @@
-import { IConversation } from "@/shared/interfaces/conversations/conversations.interfaces"
 import PhoneFlipIcon from "@/components/Icons/phone-flip"
+import { ICustomer } from "@/shared/interfaces/businesses/businesses.interfaces"
 import { formatPhoneNumber } from "@/shared/utils/phones"
 
 interface Props {
-    conversation: IConversation
+    conversation: ICustomer
 }
 
 const Conversation = ({ conversation }: Props) => {

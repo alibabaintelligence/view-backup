@@ -1,20 +1,20 @@
 import { createContext, Dispatch, SetStateAction, useState } from "react"
 import Conversations from "./Conversations"
-import { IConversation } from "@/shared/interfaces/conversations/conversations.interfaces"
+import { ICustomer } from "@/shared/interfaces/businesses/businesses.interfaces"
 
 export const ConversationsContext = createContext<IConversationsContext>(
     {} as IConversationsContext
 )
 
 interface IConversationsContext {
-    conversations: IConversation[]
+    conversations: ICustomer[]
     isLoadingConversations: boolean
-    setConversations: Dispatch<SetStateAction<IConversation[]>>
+    setConversations: Dispatch<SetStateAction<ICustomer[]>>
     setIsLoadingConversations: Dispatch<SetStateAction<boolean>>
 }
 
 const ConversationsContextWrapper = () => {
-    const [conversations, setConversations] = useState<IConversation[]>([])
+    const [conversations, setConversations] = useState<ICustomer[]>([])
     const [isLoadingConversations, setIsLoadingConversations] = useState<boolean>(true)
 
     return (
