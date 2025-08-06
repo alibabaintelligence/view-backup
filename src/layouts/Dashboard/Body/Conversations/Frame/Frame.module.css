@@ -1,0 +1,8 @@
+.frame {
+    width: calc(100% - 250px);
+    height: 100%;
+    @apply bg-base-300;
+
+    display: flex;
+    flex-direction: column;
+}

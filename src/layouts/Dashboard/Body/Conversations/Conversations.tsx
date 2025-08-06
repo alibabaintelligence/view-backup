@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react"
 import Aside from "./Aside/Aside"
 import styles from "./Conversations.module.css"
 import { useConversations } from "./useConversations"
+import Frame from "./Frame/Frame"
 
 const Comments = () => {
     const { getMyBusinessCustomers } = useConversations()
@@ -17,6 +18,7 @@ const Comments = () => {
     return (
         <div className={styles.conversations}>
             <Aside />
+            <Frame />
         </div>
     )
 }
