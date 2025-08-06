@@ -1,11 +1,13 @@
-import { useContext } from "react"
+import { Fragment, useContext } from "react"
 import styles from "./Container.module.css"
 import CustomChooseConversationIcon from "@/components/Icons/custom/choose-conversation"
 import { ConversationsContext } from "../../Conversations.context"
 import ContainerSkeleton from "./Container.skeleton"
+import { IMessage } from "@/shared/interfaces/messages/messages.interfaces"
+import Message from "./Message/Message"
 
 const Container = () => {
-    const { isLoadingMessages, currentConversation } = useContext(ConversationsContext)
+    const { isLoadingMessages, currentConversation, messages } = useContext(ConversationsContext)
 
     const displayNoConversation = currentConversation === null
     const displaySkeleton = isLoadingMessages
@@ -17,6 +19,17 @@ const Container = () => {
                 <div className={styles.container_no_conversation}>
                     <CustomChooseConversationIcon />
                     <div>Escoge una conversación</div>
+                </div>
+            )}
+            {messages.length > 0 && (
+                <div className={styles.container_messages}>
+                    {messages.map((value: IMessage, index: number) => {
+                        return (
+                            <Fragment key={index}>
+                                <Message msg={value} />
+                            </Fragment>
+                        )
+                    })}
                 </div>
             )}
         </div>

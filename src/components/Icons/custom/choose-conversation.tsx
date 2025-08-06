@@ -528,7 +528,7 @@ const Icon = ({ width = "371", height = "289", ...props }: SVGProps<SVGSVGElemen
             </g>
             <defs>
                 <clipPath id="clip0_22_237">
-                    <rect width="371" height="289" fill="white" />
+                    <rect width={width} height={height} fill="white" />
                 </clipPath>
             </defs>
         </svg>

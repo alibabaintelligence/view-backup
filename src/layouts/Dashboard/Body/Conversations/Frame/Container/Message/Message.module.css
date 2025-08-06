@@ -1,0 +1,24 @@
+.message {
+    width: fit-content;
+    max-width: 400px;
+    font-size: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.message.ai {
+    align-items: flex-end;
+    margin-left: auto;
+}
+.message_box {
+    padding: 10px;
+    @apply bg-base-200;
+}
+.message.ai .message_box {
+    margin-right: 30px;
+    border-radius: 6px 6px 0 6px;
+}
+.message.customer .message_box {
+    margin-left: 30px;
+    border-radius: 6px 6px 6px 0;
+}
