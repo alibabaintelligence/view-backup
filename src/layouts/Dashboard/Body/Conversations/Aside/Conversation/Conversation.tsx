@@ -9,12 +9,17 @@ interface Props {
 const Conversation = ({ conversation }: Props) => {
     const isCurrentConversation = false
 
+    const getName = (): string => {
+        if (conversation.name === null) return "# Usuario sin nombre"
+        return conversation.name
+    }
+
     return (
         <button
             className={`flex w-full flex-col p-2 bg-base-300 border-base-300 rounded-[6px] gap-2 items-start hover:bg-base-300-hover border hover:border-base-200-active ${isCurrentConversation ? "!bg-base-200-active" : ""}`}
         >
             <div className="text-[.8rem] truncate w-full pr-2 text-left text-slate-300">
-                {conversation.name}
+                {getName()}
             </div>
             <div className="w-full flex gap-1 items-center">
                 <div className="flex items-center">
