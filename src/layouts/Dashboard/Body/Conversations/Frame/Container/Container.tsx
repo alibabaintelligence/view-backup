@@ -28,25 +28,7 @@ const Container = () => {
             )}
             {messages.length > 0 && (
                 <div className={styles.container_messages}>
-                    {[
-                        ...messages,
-                        ...messages,
-                        ...messages,
-                        ...messages,
-                        ...messages,
-                        ...messages,
-                        ...messages,
-                        ...messages,
-                        ...messages,
-                        ...messages,
-                        ...messages,
-                        ...messages,
-                        ...messages,
-                        ...messages,
-                        ...messages,
-                        ...messages,
-                        ...messages,
-                    ].map((value: IMessage, index: number) => {
+                    {messages.map((value: IMessage, index: number) => {
                         return (
                             <Fragment key={index}>
                                 <Message msg={value} />

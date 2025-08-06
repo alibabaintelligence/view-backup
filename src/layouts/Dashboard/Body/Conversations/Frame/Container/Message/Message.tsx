@@ -55,7 +55,7 @@ const Message = ({ msg }: Props) => {
                 style={getStyles()}
             >
                 <div ref={refMessageBox} className={styles.message_box}>
-                    <div>{msg.text}</div>
+                    <div className="whitespace-pre-wrap">{msg.text}</div>
                     <div className={styles.message_time}>
                         {getInTextMostRelevantDateInChat(msg.cat).lastRef !== "day" ? "Hace " : ""}
                         {getInTextMostRelevantDateInChat(msg.cat).text}
@@ -86,15 +86,13 @@ const Message = ({ msg }: Props) => {
                     )}
                     {!zeroLogs && (
                         <>
-                            {[...msg.logs, ...msg.logs, ...msg.logs, ...msg.logs, ...msg.logs].map(
-                                (value: ILog, index: number) => {
-                                    return (
-                                        <Fragment key={index}>
-                                            <Log log={value} clickOnLog={reconsiderWrapperHeight} />
-                                        </Fragment>
-                                    )
-                                }
-                            )}
+                            {msg.logs.map((value: ILog, index: number) => {
+                                return (
+                                    <Fragment key={index}>
+                                        <Log log={value} clickOnLog={reconsiderWrapperHeight} />
+                                    </Fragment>
+                                )
+                            })}
                         </>
                     )}
                 </div>

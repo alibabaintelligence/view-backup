@@ -40,5 +40,6 @@
     padding: 15px;
     font-size: 0.7rem;
     @apply text-slate-200;
+    @apply whitespace-pre-wrap;
     font-family: monospace;
 }
