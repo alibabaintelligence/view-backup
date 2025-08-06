@@ -1,0 +1,51 @@
+.back {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    visibility: hidden;
+    opacity: 0;
+
+    transition:
+        visibility cubic-bezier(0.4, 0, 0.2, 1) 300ms,
+        opacity cubic-bezier(0.4, 0, 0.2, 1) 300ms;
+}
+.back.open {
+    visibility: visible;
+    opacity: 1;
+}
+.card {
+    @apply bg-base-200-hover;
+    min-width: 300px;
+    padding: 20px;
+    border-radius: 6px;
+    transform: translateY(25px);
+    transition: transform cubic-bezier(0.4, 0, 0.2, 1) 300ms;
+}
+.card_open {
+    transform: translateY(0px);
+}
+
+.card_cross {
+    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    @apply hover:bg-base-200-hover;
+    @apply active:bg-base-200-active;
+    margin-left: auto;
+}
+.card_cross svg {
+    width: 20px;
+    height: 20px;
+    @apply fill-slate-400;
+}

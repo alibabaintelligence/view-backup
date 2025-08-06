@@ -2,10 +2,13 @@ import Button from "@/components/Button/Button"
 import Switch from "@/components/Switch/Switch"
 import RotateRightIcon from "@/components/Icons/rotate-right"
 import EyeIcon from "@/components/Icons/eye"
+import PenIcon from "@/components/Icons/pen"
 import styles from "./Tools.module.css"
 import { useContext } from "react"
 import { ConversationsContext } from "../../Conversations.context"
 import { formatPhoneNumber } from "@/shared/utils/phones"
+import { createPortal } from "react-dom"
+import ModalEditName from "./ModalEditName/ModalEditName"
 
 const PlaceHolderSelectedCustomer = () => {
     return (
@@ -20,7 +23,7 @@ const PlaceHolderSelectedCustomer = () => {
 }
 
 const Tools = () => {
-    const { messages, currentConversation, isDevMode, setIsDevMode } =
+    const { messages, currentConversation, isDevMode, setIsDevMode, setIsOpenModalEditName } =
         useContext(ConversationsContext)
 
     const areToolsDisabled = messages.length === 0
@@ -31,6 +34,10 @@ const Tools = () => {
         return currentConversation.name
     }
 
+    const clickEditName = (): void => {
+        setIsOpenModalEditName(true)
+    }
+
     return (
         <div className={styles.tools}>
             <div>
@@ -39,8 +46,20 @@ const Tools = () => {
                     <div className="flex gap-2 h-full items-center">
                         <div className="w-[30px] h-[30px] rounded-full bg-base-200-active"></div>
                         <div className="flex flex-col justify-between">
-                            <div className="text-[.76rem] text-slate-200">
-                                {getCurrentConversationName()}
+                            <div
+                                onClick={clickEditName}
+                                className="flex gap-[5px] items-center hover:bg-base-200 cursor-pointer px-[5px] ml-[-5px] rounded-[3px]"
+                            >
+                                <div className="text-[.76rem] text-slate-200">
+                                    {getCurrentConversationName()}
+                                </div>
+                                <div className="w-[10px] h-[10px] flex items-center">
+                                    <PenIcon
+                                        width="10px"
+                                        height="10px"
+                                        className="fill-slate-200"
+                                    />
+                                </div>
                             </div>
                             <div className="text-[.6rem] text-slate-400">
                                 +{currentConversation.phone_country_code}{" "}

@@ -2,6 +2,8 @@ import { createContext, Dispatch, SetStateAction, useState } from "react"
 import Conversations from "./Conversations"
 import { ICustomer } from "@/shared/interfaces/businesses/businesses.interfaces"
 import { IMessage } from "@/shared/interfaces/messages/messages.interfaces"
+import ModalEditName from "./Frame/Tools/ModalEditName/ModalEditName"
+import { createPortal } from "react-dom"
 
 export const ConversationsContext = createContext<IConversationsContext>(
     {} as IConversationsContext
@@ -20,6 +22,8 @@ interface IConversationsContext {
     setMessages: Dispatch<SetStateAction<IMessage[]>>
     isDevMode: boolean
     setIsDevMode: Dispatch<SetStateAction<boolean>>
+    isOpenModalEditName: boolean
+    setIsOpenModalEditName: Dispatch<SetStateAction<boolean>>
 }
 
 const ConversationsContextWrapper = () => {
@@ -29,6 +33,8 @@ const ConversationsContextWrapper = () => {
     const [isLoadingConversations, setIsLoadingConversations] = useState<boolean>(true)
     const [isLoadingMessages, setIsLoadingMessages] = useState<boolean>(false)
     const [isDevMode, setIsDevMode] = useState<boolean>(false)
+
+    const [isOpenModalEditName, setIsOpenModalEditName] = useState<boolean>(false)
 
     return (
         <ConversationsContext.Provider
@@ -45,8 +51,11 @@ const ConversationsContextWrapper = () => {
                 setMessages,
                 isDevMode,
                 setIsDevMode,
+                isOpenModalEditName,
+                setIsOpenModalEditName,
             }}
         >
+            {createPortal(<ModalEditName />, document.body)}
             <Conversations />
         </ConversationsContext.Provider>
     )
