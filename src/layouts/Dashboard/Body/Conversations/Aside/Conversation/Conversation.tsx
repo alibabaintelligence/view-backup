@@ -1,4 +1,4 @@
-import { IConversation } from "@/shared/interfaces/comments/comments.interfaces"
+import { IConversation } from "@/shared/interfaces/conversations/conversations.interfaces"
 import PhoneFlipIcon from "@/components/Icons/phone-flip"
 import { formatPhoneNumber } from "@/shared/utils/phones"
 
