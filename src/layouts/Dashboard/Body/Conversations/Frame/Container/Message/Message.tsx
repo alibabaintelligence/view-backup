@@ -2,14 +2,20 @@ import styles from "./Message.module.css"
 import RikoLogo from "@/components/Icons/custom/riko-logo"
 import { IMessage } from "@/shared/interfaces/messages/messages.interfaces"
 import { getInTextMostRelevantDateInChat } from "@/shared/utils/dates"
+import { useContext } from "react"
+import { ConversationsContext } from "../../../Conversations.context"
 
 interface Props {
     msg: IMessage
 }
 
 const Message = ({ msg }: Props) => {
+    const { isDevMode } = useContext(ConversationsContext)
+
     return (
-        <div className={`${styles[msg.inception]} ${styles.message}`}>
+        <div
+            className={`${styles[msg.inception]} ${isDevMode && styles.dev_mode} ${styles.message}`}
+        >
             <div className={styles.message_box}>
                 <div>{msg.text}</div>
                 <div className={styles.message_time}>

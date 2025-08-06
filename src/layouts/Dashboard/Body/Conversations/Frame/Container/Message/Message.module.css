@@ -9,6 +9,8 @@
 .message.ai {
     align-items: flex-end;
     margin-left: auto;
+
+    transition: margin-right cubic-bezier(0.4, 0, 0.2, 1) 300ms;
 }
 .message_box {
     padding: 10px;
@@ -31,4 +33,7 @@
 }
 .message.ai .message_time {
     margin-left: auto;
+}
+.message.ai.dev_mode {
+    margin-right: 300px;
 }
