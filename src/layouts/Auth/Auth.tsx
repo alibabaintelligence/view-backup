@@ -19,7 +19,7 @@ const AuthLayout = () => {
         <main className={styles.wrapper}>
             <div className={styles.card}>
                 <h1 className="text-2xl font-bold text-center">
-                    Inicia sesión en <span className="text-red-500">AdminRiko</span>
+                    Inicia sesión en <span className="text-red-500">admin.riko</span>
                 </h1>
                 <form onSubmit={onSubmit} className={styles.form}>
                     <InputText

@@ -2,6 +2,7 @@
     @apply h-12;
     width: 100%;
     border-radius: 8px;
+    @apply bg-base-100;
     @apply border-slate-500;
     border-width: 1px;
     border-style: solid;
@@ -9,7 +10,6 @@
     height: 100%;
     padding: 10px 12px 10px 12px;
 
-    font-family: "DM Sans", sans-serif;
     font-weight: 400;
     font-size: 16px;
     line-height: 24px;
@@ -85,4 +85,10 @@
 
 .error div {
     @apply text-red-800;
+}
+.eye {
+    @apply fill-white;
+}
+.eye path {
+    @apply fill-white;
 }

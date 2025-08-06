@@ -4,64 +4,70 @@
     justify-content: center;
     align-items: center;
     gap: 8px;
-    padding: 18px 24px;
-    border-radius: 60px;
+    padding: 12px 24px;
+    border-radius: 8px;
 
     transition:
         background-color ease-out 150ms,
         color ease-out 150ms;
 }
 .loading-primary path {
-    fill: #fff !important;
+    @apply fill-white !important;
 }
 .loading-outline path {
-    fill: #191c1d !important;
+    @apply fill-slate-400 !important;
 }
 
 .primary {
-    @apply bg-red-600;
-    color: #fff;
+    @apply bg-red-500;
+    @apply text-white;
 }
 
 .primary:hover {
-    @apply bg-red-700;
+    @apply bg-red-600;
 }
 
 .primary:active {
-    @apply bg-red-800;
+    @apply bg-red-700;
 }
 
 .primary:disabled {
-    background-color: #eff1f1;
-    color: #a9acac;
+    @apply bg-red-400;
+    @apply text-red-200;
+    cursor: not-allowed;
 }
 
 .primary svg path {
-    fill: #fff;
+    @apply fill-white;
 }
 
 .primary:disabled svg path {
-    fill: #a9acac;
+    @apply fill-slate-300;
 }
 
 .outline {
-    color: #191c1d;
-    border: 1px solid #747878;
-    background-color: #fff;
+    border-width: 1px;
+    border-style: solid;
+    @apply border-slate-600;
+    @apply bg-base-200;
+    @apply text-white;
 }
 
 .outline:hover {
-    background-color: #eff1f1;
+    @apply bg-base-200-hover;
 }
 
 .outline:active {
-    background-color: #e1e3e3;
+    @apply bg-base-200-active;
 }
 
 .outline:disabled {
-    border: 1px solid #e1e3e3;
-    background-color: #eff1f1;
-    color: #a9acac;
+    border-width: 1px;
+    border-style: solid;
+    @apply border-slate-600;
+    @apply bg-base-200;
+    @apply text-slate-400;
+    cursor: not-allowed;
 }
 
 .rotate {

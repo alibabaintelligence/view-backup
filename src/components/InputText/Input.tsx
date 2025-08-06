@@ -132,7 +132,7 @@ const InputText = ({
                                     width="20"
                                     height="20"
                                     type={isShown ? "eye" : "eye-slash"}
-                                    className="cursor-pointer"
+                                    className={`cursor-pointer ${styles.eye}`}
                                 />
                             </div>
                         )}
@@ -158,7 +158,7 @@ const InputText = ({
                 )}
                 <label
                     htmlFor={"#" + id}
-                    className={`${styles.label} ${isTextArea && styles.withTextArea} ${open && styles.open} text-neutral-700 bg-white transition-all ${!open && labelClassNameNotOpen} ${open && labelClassNameOpen} ${open && !labelOpening && "!text-transparent !bg-opacity-0 !bg-transparent"}`}
+                    className={`${styles.label} ${isTextArea && styles.withTextArea} ${open && styles.open} text-slate-300 bg-base-100 transition-all ${!open && labelClassNameNotOpen} ${open && labelClassNameOpen} ${open && !labelOpening && "!text-transparent !bg-opacity-0 !bg-transparent"}`}
                     style={{
                         fontSize: open ? "11px" : "16px",
                     }}

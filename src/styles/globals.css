@@ -2,9 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-}
-
 * {
     box-sizing: border-box;
     font-family: "Dm Sans", sans-serif;
@@ -43,4 +40,6 @@ body {
     height: 100%;
     top: 0;
     left: 0;
+    @apply bg-base-100;
+    @apply text-white;
 }

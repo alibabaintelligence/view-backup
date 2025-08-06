@@ -1,6 +1,15 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
     content: ["./src/**/*.{js,ts,jsx,tsx}"],
-    theme: {},
+    theme: {
+        extend: {
+            colors: {
+                "base-100": "#020612",
+                "base-200": "#1D273D",
+                "base-200-hover": "#19243D",
+                "base-200-active": "#121D34",
+            },
+        },
+    },
     plugins: [],
 }
