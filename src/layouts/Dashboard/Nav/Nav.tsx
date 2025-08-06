@@ -32,7 +32,7 @@ const Nav = () => {
 
     const getBusinessName = (): string => {
         if (currentBusiness === null) return "N/A"
-        return currentBusiness.nickname
+        return `${currentBusiness.nickname}@${currentBusiness.name_id}`
     }
 
     return (

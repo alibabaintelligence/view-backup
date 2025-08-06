@@ -10,7 +10,7 @@ const Conversation = ({ conversation }: Props) => {
     const isCurrentConversation = false
 
     const getName = (): string => {
-        if (conversation.name === null) return "# Usuario sin nombre"
+        if (conversation.name === null) return "👤 Cliente sin nombre"
         return conversation.name
     }
 
