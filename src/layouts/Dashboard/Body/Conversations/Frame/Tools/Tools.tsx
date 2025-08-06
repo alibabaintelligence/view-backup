@@ -3,7 +3,7 @@ import Switch from "@/components/Switch/Switch"
 import RotateRightIcon from "@/components/Icons/rotate-right"
 import EyeIcon from "@/components/Icons/eye"
 import styles from "./Tools.module.css"
-import { useContext, useState } from "react"
+import { useContext } from "react"
 import { ConversationsContext } from "../../Conversations.context"
 import { formatPhoneNumber } from "@/shared/utils/phones"
 
@@ -20,10 +20,10 @@ const PlaceHolderSelectedCustomer = () => {
 }
 
 const Tools = () => {
-    const { messages, currentConversation } = useContext(ConversationsContext)
+    const { messages, currentConversation, isDevMode, setIsDevMode } =
+        useContext(ConversationsContext)
 
     const areToolsDisabled = messages.length === 0
-    const [isDevMode, setIsDevMode] = useState<boolean>(false)
 
     const getCurrentConversationName = (): string => {
         if (currentConversation === null) return ""

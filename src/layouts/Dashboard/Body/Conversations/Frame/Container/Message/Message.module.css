@@ -13,6 +13,9 @@
 .message_box {
     padding: 10px;
     @apply bg-base-200;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }
 .message.ai .message_box {
     margin-right: 30px;
@@ -21,4 +24,11 @@
 .message.customer .message_box {
     margin-left: 30px;
     border-radius: 6px 6px 6px 0;
+}
+.message_time {
+    @apply text-slate-400;
+    @apply text-[.7rem];
+}
+.message.ai .message_time {
+    margin-left: auto;
 }

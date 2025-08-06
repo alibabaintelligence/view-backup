@@ -13,7 +13,12 @@ const Container = () => {
     const displaySkeleton = isLoadingMessages
 
     return (
-        <div className={styles.container}>
+        <div
+            className={styles.container}
+            style={{
+                paddingRight: messages.length > 0 ? "0px" : "20px",
+            }}
+        >
             {displaySkeleton && <ContainerSkeleton />}
             {displayNoConversation && (
                 <div className={styles.container_no_conversation}>
@@ -23,7 +28,25 @@ const Container = () => {
             )}
             {messages.length > 0 && (
                 <div className={styles.container_messages}>
-                    {messages.map((value: IMessage, index: number) => {
+                    {[
+                        ...messages,
+                        ...messages,
+                        ...messages,
+                        ...messages,
+                        ...messages,
+                        ...messages,
+                        ...messages,
+                        ...messages,
+                        ...messages,
+                        ...messages,
+                        ...messages,
+                        ...messages,
+                        ...messages,
+                        ...messages,
+                        ...messages,
+                        ...messages,
+                        ...messages,
+                    ].map((value: IMessage, index: number) => {
                         return (
                             <Fragment key={index}>
                                 <Message msg={value} />

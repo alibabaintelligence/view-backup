@@ -18,6 +18,8 @@ interface IConversationsContext {
     setIsLoadingMessages: Dispatch<SetStateAction<boolean>>
     messages: IMessage[]
     setMessages: Dispatch<SetStateAction<IMessage[]>>
+    isDevMode: boolean
+    setIsDevMode: Dispatch<SetStateAction<boolean>>
 }
 
 const ConversationsContextWrapper = () => {
@@ -26,6 +28,7 @@ const ConversationsContextWrapper = () => {
     const [currentConversation, setCurrentConversation] = useState<ICustomer | null>(null)
     const [isLoadingConversations, setIsLoadingConversations] = useState<boolean>(true)
     const [isLoadingMessages, setIsLoadingMessages] = useState<boolean>(false)
+    const [isDevMode, setIsDevMode] = useState<boolean>(false)
 
     return (
         <ConversationsContext.Provider
@@ -40,6 +43,8 @@ const ConversationsContextWrapper = () => {
                 setIsLoadingMessages,
                 messages,
                 setMessages,
+                isDevMode,
+                setIsDevMode,
             }}
         >
             <Conversations />
