@@ -1,3 +1,8 @@
+.wrapper {
+    width: 100%;
+    display: flex;
+    position: relative;
+}
 .message {
     width: fit-content;
     max-width: 400px;
@@ -5,12 +10,18 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
+    @apply bg-base-100;
+    z-index: 2;
 }
 .message.ai {
     align-items: flex-end;
     margin-left: auto;
-
-    transition: margin-right cubic-bezier(0.4, 0, 0.2, 1) 300ms;
+    position: relative;
+    right: 0;
+    top: 0;
+    transition:
+        right cubic-bezier(0.4, 0, 0.2, 1) 300ms,
+        height cubic-bezier(0.4, 0, 0.2, 1) 300ms;
 }
 .message_box {
     padding: 10px;
@@ -35,5 +46,79 @@
     margin-left: auto;
 }
 .message.ai.dev_mode {
-    margin-right: 300px;
+    right: calc(350px + 20px);
+}
+
+.logs {
+    width: 350px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    opacity: 0;
+    animation-name: anima_logs_on_appear;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    animation-duration: 300ms;
+    animation-delay: 300ms;
+    animation-iteration-count: 1;
+    animation-direction: normal;
+    animation-fill-mode: forwards;
+
+    padding: 3px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+@keyframes anima_logs_on_appear {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.zero_logs {
+    @apply border-slate-700;
+    border-width: 1px;
+    border-style: solid;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    @apply text-slate-200;
+    font-size: 0.8rem;
+}
+.with_logs {
+    @apply bg-base-200-hover;
+}
+.log_info {
+    @apply bg-blue-400;
+    @apply text-white;
+    font-size: 0.6rem;
+    padding: 3px 5px;
+    border-radius: 6px;
+}
+.log_error {
+    @apply bg-red-500;
+    @apply text-white;
+    font-size: 0.6rem;
+    padding: 3px 5px;
+    border-radius: 6px;
+}
+.log_sys {
+    @apply bg-indigo-400;
+    @apply text-white;
+    font-size: 0.6rem;
+    padding: 3px 5px;
+    border-radius: 6px;
+}
+.log {
+    @apply bg-base-200-active;
+    @apply hover:bg-base-400;
+    @apply transition-colors;
+    cursor: pointer;
+    padding: 5px;
 }
