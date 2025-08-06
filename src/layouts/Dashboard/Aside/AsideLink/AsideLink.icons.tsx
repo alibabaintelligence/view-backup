@@ -1,0 +1,19 @@
+import HouseIcon from "@/components/Icons/house"
+import CommentsIcon from "@/components/Icons/comments"
+import { SVGProps } from "react"
+import { TAsideLinkIcon } from "./AsideLink.types"
+
+interface Props extends SVGProps<SVGSVGElement> {
+    type: TAsideLinkIcon
+}
+
+const AsideLinkIcons = ({ type, ...props }: Props) => {
+    return (
+        <>
+            {type === "overview" && <HouseIcon {...props} />}
+            {type === "comments" && <CommentsIcon {...props} />}
+        </>
+    )
+}
+
+export default AsideLinkIcons

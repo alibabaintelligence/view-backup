@@ -6,6 +6,7 @@ import { useRouter } from "next/router"
 import { authRoutes, noAuthRoutes } from "@/utils/smart-routes"
 import { DASHBOARD_ROUTE, HOME_ROUTE } from "@/utils/routes"
 import { useClient } from "@/hooks/useClient"
+import { TRoute } from "@/utils/routes.types"
 
 interface Props {
     children: any
@@ -36,11 +37,11 @@ const Wrapper = ({ children }: Props) => {
         if (isLoadingAuth) return
         const pathname = window.location.pathname
 
-        if (client === null && authRoutes.includes(pathname)) {
+        if (client === null && authRoutes.includes(pathname as TRoute)) {
             redirectToHome()
             return
         }
-        if (client !== null && noAuthRoutes.includes(pathname)) {
+        if (client !== null && noAuthRoutes.includes(pathname as TRoute)) {
             redirectToDashboard()
             return
         }

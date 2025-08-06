@@ -4,13 +4,13 @@
     justify-content: center;
     align-items: center;
     gap: 8px;
-    padding: 12px 24px;
     border-radius: 8px;
 
     transition:
         background-color ease-out 150ms,
         color ease-out 150ms;
 }
+
 .loading-primary path {
     @apply fill-white !important;
 }
@@ -43,6 +43,15 @@
 
 .primary:disabled svg path {
     @apply fill-slate-300;
+}
+
+.global.md {
+    padding: 12px 24px;
+    font-size: 1rem;
+}
+.global.sm {
+    padding: 6px 16px;
+    font-size: 0.8rem;
 }
 
 .outline {

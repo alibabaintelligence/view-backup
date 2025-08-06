@@ -1,14 +1,12 @@
-import Button from "@/components/Button/Button"
-import { useDashboard } from "./useDashboard"
+import styles from "./Dashboard.module.css"
+import Aside from "./Aside/Aside"
+import Body from "./Body/Body"
 
 const Dashboard = () => {
-    const { logout, isLoading } = useDashboard()
-
     return (
-        <div>
-            <Button type="primary" onClick={logout} isLoading={isLoading}>
-                Cerrar sesión
-            </Button>
+        <div className={styles.container}>
+            <Aside />
+            <Body />
         </div>
     )
 }

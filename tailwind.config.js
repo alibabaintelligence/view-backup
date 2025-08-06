@@ -8,6 +8,7 @@ module.exports = {
                 "base-200": "#1D273D",
                 "base-200-hover": "#19243D",
                 "base-200-active": "#121D34",
+                "base-300": "#060818",
             },
         },
     },

@@ -1,0 +1,13 @@
+.aside {
+    width: 250px;
+    height: 100vh;
+    @apply bg-base-300;
+    border-right-width: 1px;
+    @apply border-r-slate-900;
+
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+
+    @apply gap-1;
+}

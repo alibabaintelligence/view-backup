@@ -5,13 +5,20 @@ type TButtonType = "primary" | "outline"
 
 interface ButtonLoaderProps {
     type: TButtonType
+    size: "lg" | "md" | "sm"
 }
 
-export const ButtonLoader = ({ type }: ButtonLoaderProps) => {
+export const ButtonLoader = ({ type, size }: ButtonLoaderProps) => {
+    const getSize = (): string => {
+        if (size === "md") return "h-5 w-5"
+        if (size === "sm") return "h-3 w-3"
+        return ""
+    }
+
     return (
         <div>
             <svg
-                className={`${styles[`loading-${type}`]} h-5 w-5 ${styles.rotate}`}
+                className={`${styles[`loading-${type}`]} ${getSize()} ${styles.rotate}`}
                 viewBox="0 0 28 28"
                 xmlns="http://www.w3.org/2000/svg"
             >
@@ -32,12 +39,13 @@ interface Props {
     style?: CSSProperties
     isLoading?: boolean
     ref?: Ref<any>
+    size: "lg" | "md" | "sm"
 }
 
-function Content({ type, children = null, isLoading = false }: Props) {
+function Content({ type, children = null, isLoading = false, size }: Props) {
     return (
         <>
-            {isLoading && <ButtonLoader type={type} />}
+            {isLoading && <ButtonLoader size={size} type={type} />}
 
             {!isLoading && <span className="whitespace-nowrap">{children}</span>}
         </>
@@ -54,6 +62,7 @@ function Button({
     style = {},
     isLoading = false,
     ref = null,
+    size = "md",
 }: Props) {
     const onClickHandler = (event: any): void => {
         if (isLoading) return
@@ -67,7 +76,7 @@ function Button({
             ref={ref as any}
             disabled={disabled}
             onClick={onClickHandler}
-            className={`${styles.global} ${styles[type]} ${className}`}
+            className={`${styles.global} ${styles[size]} ${styles[type]} ${className}`}
             type={btnType}
             role=""
             style={style}
@@ -79,6 +88,7 @@ function Button({
                 disabled={disabled}
                 className={className}
                 style={style}
+                size={size}
                 isLoading={isLoading}
             >
                 {children}
