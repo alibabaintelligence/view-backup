@@ -19,10 +19,11 @@ const AuthLayout = () => {
         <main className={styles.wrapper}>
             <div className={styles.card}>
                 <h1 className="text-2xl font-bold text-center">
-                    Inicia sesión en <span className="text-red-500">admin.riko</span>
+                    Inicia sesión en <span className="text-red-400">admin.riko</span>
                 </h1>
                 <form onSubmit={onSubmit} className={styles.form}>
                     <InputText
+                        required
                         type="email"
                         value={email}
                         setValue={setEmail}
@@ -32,6 +33,7 @@ const AuthLayout = () => {
                         onError={onErrorEmail}
                     />
                     <InputText
+                        required
                         type="password"
                         value={password}
                         setValue={setPassword}

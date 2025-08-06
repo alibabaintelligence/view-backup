@@ -4,10 +4,12 @@ export interface IBusiness {
     nickname: string
     phone_country_code: string
     phone_number: string
+    full_phone_number: string
 }
 export interface ICustomer {
     uid: string
-    name: string
+    name: string | null
     phone_country_code: string
     phone_number: string
+    full_phone_number: string
 }

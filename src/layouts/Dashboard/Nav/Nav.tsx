@@ -13,8 +13,23 @@ const Nav = () => {
 
     const getClientName = (): string => {
         if (client === null) return "N/A"
-        return client.name
+
+        let name = ""
+        name += client.first_name
+
+        if (client.middle_names !== null) {
+            name += ` ${client.middle_names}`
+        }
+
+        name += ` ${client.first_last_name}`
+
+        if (client.other_last_names !== null) {
+            name += ` ${client.other_last_names}`
+        }
+
+        return name
     }
+
     const getBusinessName = (): string => {
         if (currentBusiness === null) return "N/A"
         return currentBusiness.nickname

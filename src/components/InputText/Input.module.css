@@ -55,8 +55,8 @@
 }
 
 .wrapper.on_error .text {
-    @apply border-red-800 !important;
-    @apply text-red-800 !important;
+    @apply border-red-400 !important;
+    @apply text-red-200 !important;
     border-width: 1px !important;
     border-style: solid !important;
 }
@@ -64,7 +64,7 @@
     outline: none;
 }
 .wrapper.on_error .label {
-    @apply text-red-800 !important;
+    @apply text-red-400 !important;
 }
 .open,
 .open.withTextArea {
@@ -81,11 +81,11 @@
 
 .error svg {
     margin-top: 3px;
-    @apply fill-red-800;
+    @apply fill-red-400;
 }
 
 .error div {
-    @apply text-red-800;
+    @apply text-red-400;
 }
 .eye {
     @apply fill-white;
