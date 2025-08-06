@@ -94,31 +94,3 @@
 .with_logs {
     @apply bg-base-200-hover;
 }
-.log_info {
-    @apply bg-blue-400;
-    @apply text-white;
-    font-size: 0.6rem;
-    padding: 3px 5px;
-    border-radius: 6px;
-}
-.log_error {
-    @apply bg-red-500;
-    @apply text-white;
-    font-size: 0.6rem;
-    padding: 3px 5px;
-    border-radius: 6px;
-}
-.log_sys {
-    @apply bg-indigo-400;
-    @apply text-white;
-    font-size: 0.6rem;
-    padding: 3px 5px;
-    border-radius: 6px;
-}
-.log {
-    @apply bg-base-200-active;
-    @apply hover:bg-base-400;
-    @apply transition-colors;
-    cursor: pointer;
-    padding: 5px;
-}

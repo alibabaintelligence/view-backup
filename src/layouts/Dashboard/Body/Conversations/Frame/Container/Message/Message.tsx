@@ -3,8 +3,9 @@ import RikoLogo from "@/components/Icons/custom/riko-logo"
 import CircleInfoIcon from "@/components/Icons/circle-info"
 import { ILog, IMessage } from "@/shared/interfaces/messages/messages.interfaces"
 import { getInTextMostRelevantDateInChat } from "@/shared/utils/dates"
-import { CSSProperties, useContext, useEffect, useRef, useState } from "react"
+import { CSSProperties, Fragment, useContext, useEffect, useRef, useState } from "react"
 import { ConversationsContext } from "../../../Conversations.context"
+import Log from "./Log/Log"
 
 interface Props {
     msg: IMessage
@@ -88,22 +89,9 @@ const Message = ({ msg }: Props) => {
                             {[...msg.logs, ...msg.logs, ...msg.logs, ...msg.logs, ...msg.logs].map(
                                 (value: ILog, index: number) => {
                                     return (
-                                        <div key={index} className={styles.log}>
-                                            <div className="flex gap-2 items-center">
-                                                {value.type === "info" && (
-                                                    <span className={styles.log_info}>INFO</span>
-                                                )}
-                                                {value.type === "error" && (
-                                                    <span className={styles.log_error}>ERROR</span>
-                                                )}
-                                                {value.type === "system" && (
-                                                    <span className={styles.log_sys}>SYSTEM</span>
-                                                )}
-                                                <span className="text-[.9rem] truncate text-slate-200">
-                                                    {value.title}
-                                                </span>
-                                            </div>
-                                        </div>
+                                        <Fragment key={index}>
+                                            <Log log={value} clickOnLog={reconsiderWrapperHeight} />
+                                        </Fragment>
                                     )
                                 }
                             )}

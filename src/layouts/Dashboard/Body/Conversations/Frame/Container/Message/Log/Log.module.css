@@ -1,0 +1,44 @@
+.log_info {
+    @apply bg-blue-400;
+    @apply text-white;
+    font-size: 0.6rem;
+    padding: 3px 5px;
+    border-radius: 6px;
+}
+.log_error {
+    @apply bg-red-500;
+    @apply text-white;
+    font-size: 0.6rem;
+    padding: 3px 5px;
+    border-radius: 6px;
+}
+.log_sys {
+    @apply bg-indigo-400;
+    @apply text-white;
+    font-size: 0.6rem;
+    padding: 3px 5px;
+    border-radius: 6px;
+}
+.log {
+    @apply bg-base-200-active;
+    border-radius: 6px;
+}
+.log_clickeable {
+    display: flex;
+    @apply gap-2;
+    align-items: center;
+    padding: 5px;
+    border-radius: 6px;
+}
+.log_yes_click {
+    @apply hover:bg-base-400;
+    @apply transition-colors;
+    cursor: pointer;
+}
+.log_body {
+    border-radius: 0 0 6px 6px;
+    padding: 15px;
+    font-size: 0.7rem;
+    @apply text-slate-200;
+    font-family: monospace;
+}
