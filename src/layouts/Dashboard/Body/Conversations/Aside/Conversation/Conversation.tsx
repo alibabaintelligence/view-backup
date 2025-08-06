@@ -1,13 +1,30 @@
 import PhoneFlipIcon from "@/components/Icons/phone-flip"
 import { ICustomer } from "@/shared/interfaces/businesses/businesses.interfaces"
 import { formatPhoneNumber } from "@/shared/utils/phones"
+import { useContext } from "react"
+import { ConversationsContext } from "../../Conversations.context"
+import { useConversation } from "./useConversation"
 
 interface Props {
     conversation: ICustomer
 }
 
 const Conversation = ({ conversation }: Props) => {
-    const isCurrentConversation = false
+    const { currentConversation, setCurrentConversation, isLoadingMessages } =
+        useContext(ConversationsContext)
+    const { getCustomerMessagesFromBusiness } = useConversation()
+
+    const isCurrentConversation = (): boolean => {
+        if (currentConversation === null) return false
+        return currentConversation.uid === conversation.uid
+    }
+
+    const chooseConversation = (): void => {
+        if (isCurrentConversation()) return
+        if (isLoadingMessages) return
+        setCurrentConversation(conversation)
+        getCustomerMessagesFromBusiness(conversation)
+    }
 
     const getName = (): string => {
         if (conversation.name === null) return "👤 Cliente sin nombre"
@@ -16,7 +33,8 @@ const Conversation = ({ conversation }: Props) => {
 
     return (
         <button
-            className={`flex w-full flex-col p-2 bg-base-300 border-base-300 rounded-[6px] gap-2 items-start hover:bg-base-300-hover border hover:border-base-200-active ${isCurrentConversation ? "!bg-base-200-active" : ""}`}
+            onClick={chooseConversation}
+            className={`flex w-full flex-col p-2 bg-base-300 border-base-300 rounded-[6px] gap-2 items-start hover:bg-base-300-hover border hover:border-base-200-active ${isCurrentConversation() ? "!bg-base-200-active" : ""}`}
         >
             <div className="text-[.8rem] truncate w-full pr-2 text-left text-slate-300">
                 {getName()}

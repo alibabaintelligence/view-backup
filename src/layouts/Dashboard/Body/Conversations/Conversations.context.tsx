@@ -1,6 +1,7 @@
 import { createContext, Dispatch, SetStateAction, useState } from "react"
 import Conversations from "./Conversations"
 import { ICustomer } from "@/shared/interfaces/businesses/businesses.interfaces"
+import { IMessage } from "@/shared/interfaces/messages/messages.interfaces"
 
 export const ConversationsContext = createContext<IConversationsContext>(
     {} as IConversationsContext
@@ -11,11 +12,20 @@ interface IConversationsContext {
     isLoadingConversations: boolean
     setConversations: Dispatch<SetStateAction<ICustomer[]>>
     setIsLoadingConversations: Dispatch<SetStateAction<boolean>>
+    currentConversation: ICustomer | null
+    setCurrentConversation: Dispatch<SetStateAction<ICustomer | null>>
+    isLoadingMessages: boolean
+    setIsLoadingMessages: Dispatch<SetStateAction<boolean>>
+    messages: IMessage[]
+    setMessages: Dispatch<SetStateAction<IMessage[]>>
 }
 
 const ConversationsContextWrapper = () => {
     const [conversations, setConversations] = useState<ICustomer[]>([])
+    const [messages, setMessages] = useState<IMessage[]>([])
+    const [currentConversation, setCurrentConversation] = useState<ICustomer | null>(null)
     const [isLoadingConversations, setIsLoadingConversations] = useState<boolean>(true)
+    const [isLoadingMessages, setIsLoadingMessages] = useState<boolean>(false)
 
     return (
         <ConversationsContext.Provider
@@ -24,6 +34,12 @@ const ConversationsContextWrapper = () => {
                 isLoadingConversations,
                 setConversations,
                 setIsLoadingConversations,
+                currentConversation,
+                setCurrentConversation,
+                isLoadingMessages,
+                setIsLoadingMessages,
+                messages,
+                setMessages,
             }}
         >
             <Conversations />

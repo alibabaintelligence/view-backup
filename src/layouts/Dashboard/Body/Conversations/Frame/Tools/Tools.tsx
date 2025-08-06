@@ -3,7 +3,9 @@ import Switch from "@/components/Switch/Switch"
 import RotateRightIcon from "@/components/Icons/rotate-right"
 import EyeIcon from "@/components/Icons/eye"
 import styles from "./Tools.module.css"
-import { useState } from "react"
+import { useContext, useState } from "react"
+import { ConversationsContext } from "../../Conversations.context"
+import { formatPhoneNumber } from "@/shared/utils/phones"
 
 const PlaceHolderSelectedCustomer = () => {
     return (
@@ -18,12 +20,36 @@ const PlaceHolderSelectedCustomer = () => {
 }
 
 const Tools = () => {
-    const areToolsDisabled = true
+    const { messages, currentConversation } = useContext(ConversationsContext)
+
+    const areToolsDisabled = messages.length === 0
     const [isDevMode, setIsDevMode] = useState<boolean>(false)
+
+    const getCurrentConversationName = (): string => {
+        if (currentConversation === null) return ""
+        if (currentConversation.name === null) return "👤 Cliente sin nombre"
+        return currentConversation.name
+    }
 
     return (
         <div className={styles.tools}>
-            <div>{areToolsDisabled && <PlaceHolderSelectedCustomer />}</div>
+            <div>
+                {currentConversation === null && <PlaceHolderSelectedCustomer />}
+                {currentConversation !== null && (
+                    <div className="flex gap-2 h-full items-center">
+                        <div className="w-[30px] h-[30px] rounded-full bg-base-200-active"></div>
+                        <div className="flex flex-col justify-between">
+                            <div className="text-[.76rem] text-slate-200">
+                                {getCurrentConversationName()}
+                            </div>
+                            <div className="text-[.6rem] text-slate-400">
+                                +{currentConversation.phone_country_code}{" "}
+                                {formatPhoneNumber(currentConversation.phone_number)}
+                            </div>
+                        </div>
+                    </div>
+                )}
+            </div>
             <div className="flex gap-[40px] items-center">
                 <div className="flex gap-2 items-center">
                     <div className="text-[.8rem] flex gap-2 items-center">

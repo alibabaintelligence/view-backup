@@ -2,6 +2,7 @@
     height: calc(100% - 50px);
     padding: 20px;
     @apply bg-base-100;
+    width: 100%;
 }
 .container_no_conversation {
     display: flex;
