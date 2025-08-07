@@ -22,7 +22,9 @@
     opacity: 1;
 }
 .card {
-    @apply bg-base-200-hover;
+    @apply bg-base-500;
+    @apply border;
+    @apply border-slate-800;
     min-width: 300px;
     padding: 20px;
     border-radius: 6px;

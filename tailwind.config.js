@@ -11,6 +11,7 @@ module.exports = {
                 "base-300": "#060818",
                 "base-300-hover": "#0A0D1F",
                 "base-400": "#0C0E1C",
+                "base-500": "#111725",
             },
         },
     },

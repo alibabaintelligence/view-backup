@@ -6,10 +6,17 @@ import IconUser from "@/components/Icons/user"
 import IconBriefcase from "@/components/Icons/briefcase"
 import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
 
+type TStatus = "unknown" | "active" | "admin" | "inactive"
+const MapStatusText = new Map<TStatus, string>()
+MapStatusText.set("active", "activo")
+MapStatusText.set("admin", "admin")
+MapStatusText.set("inactive", "inactivo")
+MapStatusText.set("unknown", "")
+
 const Nav = () => {
     const { logout, isLoading } = useDashboard()
 
-    const { client, currentBusiness } = useContext(WrapperContext)
+    const { client, currentBusiness, businesses, isLoadingBusinesses } = useContext(WrapperContext)
 
     const getClientName = (): string => {
         if (client === null) return "N/A"
@@ -35,6 +42,21 @@ const Nav = () => {
         return `${currentBusiness.nickname}@${currentBusiness.name_id}`
     }
 
+    const getStatus = (): TStatus => {
+        if (isLoadingBusinesses) return "unknown"
+        if (businesses.length === 0) return "inactive"
+        return "active"
+    }
+
+    const getStatusColor = (): string => {
+        const status = getStatus()
+        if (status === "unknown") return "bg-slate-800"
+        if (status === "inactive") return "bg-yellow-500"
+        if (status === "active") return "bg-green-500"
+        if (status === "admin") return "bg-indigo-300"
+        return ""
+    }
+
     return (
         <nav className={styles.nav}>
             <div className="flex items-center gap-10">
@@ -55,9 +77,15 @@ const Nav = () => {
                     </div>
                 </div>
             </div>
-            <Button size="sm" type="outline" onClick={logout} isLoading={isLoading}>
-                Cerrar sesión
-            </Button>
+            <div className="flex items-center gap-10">
+                <div className="bg-slate-800 text-slate-200 text-[.8rem] rounded-full py-2 h-[35px] min-w-[75px] px-5 flex gap-2 items-center border border-slate-700">
+                    <div className={`${getStatusColor()} w-[6px] h-[6px] rounded-full`}></div>
+                    <div className="flex items-center">{MapStatusText.get(getStatus())}</div>
+                </div>
+                <Button size="sm" type="outline" onClick={logout} isLoading={isLoading}>
+                    Cerrar sesión
+                </Button>
+            </div>
         </nav>
     )
 }
