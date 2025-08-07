@@ -16,6 +16,7 @@ interface IWrapperContext {
     setIsLoadingBusinesses: Dispatch<SetStateAction<boolean>>
     currentBusiness: IBusiness | null
     setCurrentBusiness: Dispatch<SetStateAction<IBusiness | null>>
+    isSuperAdmin: () => boolean
 }
 
 interface Props {
@@ -28,6 +29,11 @@ const WrapperContextWrapper = ({ children }: Props) => {
     const [currentBusiness, setCurrentBusiness] = useState<IBusiness | null>(null)
     const [isLoadingAuth, setIsLoadingAuth] = useState<boolean>(true)
     const [isLoadingBusinesses, setIsLoadingBusinesses] = useState<boolean>(true)
+
+    const isSuperAdmin = (): boolean => {
+        if (client === null) return false
+        return client.privileges.includes("superadmin")
+    }
 
     return (
         <WrapperContext.Provider
@@ -42,6 +48,7 @@ const WrapperContextWrapper = ({ children }: Props) => {
                 setIsLoadingBusinesses,
                 currentBusiness,
                 setCurrentBusiness,
+                isSuperAdmin,
             }}
         >
             <Wrapper>{children}</Wrapper>

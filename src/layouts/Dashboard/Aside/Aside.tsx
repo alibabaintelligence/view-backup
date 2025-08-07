@@ -5,8 +5,12 @@ import {
 } from "@/utils/routes"
 import styles from "./Aside.module.css"
 import AsideLink from "./AsideLink/AsideLink"
+import { useContext } from "react"
+import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
 
 const Aside = () => {
+    const { isSuperAdmin } = useContext(WrapperContext)
+
     return (
         <aside className={styles.aside}>
             <AsideLink type="overview" link={DASHBOARD_ROUTE}>
@@ -15,9 +19,11 @@ const Aside = () => {
             <AsideLink type="comments" link={DASHBOARD_CONVERSATIONS_ROUTE}>
                 Conversaciones
             </AsideLink>
-            <AsideLink type="admin" link={DASHBOARD_ADMIN_ROUTE}>
-                Admin
-            </AsideLink>
+            {isSuperAdmin() && (
+                <AsideLink type="admin" link={DASHBOARD_ADMIN_ROUTE}>
+                    Admin
+                </AsideLink>
+            )}
         </aside>
     )
 }

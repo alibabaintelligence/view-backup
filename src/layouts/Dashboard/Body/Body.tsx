@@ -2,7 +2,7 @@ import { useRouter } from "next/router"
 import Nav from "../Nav/Nav"
 import styles from "./Body.module.css"
 import ConversationsContextWrapper from "./Conversations/Conversations.context"
-import { DASHBOARD_CONVERSATIONS_ROUTE } from "@/utils/routes"
+import { DASHBOARD_ADMIN_ROUTE, DASHBOARD_CONVERSATIONS_ROUTE } from "@/utils/routes"
 import { useContext } from "react"
 import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
 import BodySkeleton from "./Body.skeleton"
@@ -29,6 +29,9 @@ const Body = () => {
                 <>
                     {router.pathname === DASHBOARD_CONVERSATIONS_ROUTE && (
                         <ConversationsContextWrapper />
+                    )}
+                    {router.pathname === DASHBOARD_ADMIN_ROUTE && (
+                        <div className="w-full h-full bg-red-300"></div>
                     )}
                 </>
             )}

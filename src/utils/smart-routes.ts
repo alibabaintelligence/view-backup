@@ -12,3 +12,4 @@ export const authRoutes: TRoute[] = [
     DASHBOARD_ADMIN_ROUTE,
 ]
 export const noAuthRoutes: TRoute[] = [HOME_ROUTE]
+export const superAdminRoutes: TRoute[] = [DASHBOARD_ADMIN_ROUTE]

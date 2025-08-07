@@ -1,3 +1,5 @@
+export type TClientPrivileges = "superadmin"
+
 export interface IClient {
     uid: string
     first_name: string
@@ -8,4 +10,5 @@ export interface IClient {
     phone_country_code: string
     phone_number: string
     full_phone_number: string
+    privileges: TClientPrivileges[]
 }

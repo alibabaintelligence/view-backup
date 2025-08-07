@@ -1,7 +1,7 @@
 import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
 import { useCallback, useContext } from "react"
 import { useRouter } from "next/router"
-import { authRoutes, noAuthRoutes } from "@/utils/smart-routes"
+import { authRoutes, noAuthRoutes, superAdminRoutes } from "@/utils/smart-routes"
 import { DASHBOARD_ROUTE, HOME_ROUTE } from "@/utils/routes"
 import { TRoute } from "@/utils/routes.types"
 
@@ -13,7 +13,7 @@ interface IUseWrapper {
 }
 
 export const useWrapper: IUseWrapper = () => {
-    const { isLoadingAuth, client } = useContext(WrapperContext)
+    const { isLoadingAuth, client, isSuperAdmin } = useContext(WrapperContext)
     const router = useRouter()
 
     const redirectToHome = useCallback((): void => {
@@ -33,6 +33,12 @@ export const useWrapper: IUseWrapper = () => {
             return
         }
         if (client !== null && noAuthRoutes.includes(pathname as TRoute)) {
+            redirectToDashboard()
+            return
+        }
+
+        // Privileges
+        if (!isSuperAdmin() && superAdminRoutes.includes(pathname as TRoute)) {
             redirectToDashboard()
             return
         }
