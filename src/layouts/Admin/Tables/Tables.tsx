@@ -47,8 +47,10 @@ const Tables = () => {
                     Usuarios
                 </Button>
             </div>
-            {dashboardSelectedTable === "businesses" && <Businesses />}
-            {dashboardSelectedTable === "clients" && <Clients />}
+            <div className={styles.wrapper}>
+                {dashboardSelectedTable === "businesses" && <Businesses />}
+                {dashboardSelectedTable === "clients" && <Clients />}
+            </div>
         </div>
     )
 }
