@@ -18,6 +18,7 @@ const Log = ({ log, clickOnLog }: Props) => {
         setOpen((prev) => !prev)
     }
 
+    // eslint-disable-next-line
     useEffect(clickOnLog, [open])
 
     return (

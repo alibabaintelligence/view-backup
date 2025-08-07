@@ -31,6 +31,7 @@ const PopUp = ({ isOpen, setIsOpen, children, clear }: Props) => {
         setIsOpenLocalInstance(true)
     }
 
+    // eslint-disable-next-line
     useEffect(updateInstance, [isOpen])
 
     const isOpenForCard = (): boolean => {

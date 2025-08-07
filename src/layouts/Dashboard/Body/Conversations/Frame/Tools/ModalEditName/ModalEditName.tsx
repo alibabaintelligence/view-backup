@@ -32,6 +32,7 @@ const ModalEditName = () => {
         setOnError(null)
     }
 
+    // eslint-disable-next-line
     useEffect(hydrateIfExistingRealName, [currentConversation, isOpenModalEditName])
 
     return (

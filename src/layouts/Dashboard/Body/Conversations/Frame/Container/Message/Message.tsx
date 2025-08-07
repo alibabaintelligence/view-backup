@@ -46,6 +46,7 @@ const Message = ({ msg }: Props) => {
 
     const zeroLogs = msg.logs.length === 0
 
+    // eslint-disable-next-line
     useEffect(reconsiderWrapperHeight, [isDevMode])
 
     return (
