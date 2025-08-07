@@ -1,0 +1,12 @@
+.admin {
+    width: 100%;
+    height: calc(100vh - 60px);
+    display: flex;
+    padding: 20px;
+    flex-direction: column;
+}
+
+.wrapper {
+    width: 100%;
+    height: calc(100% - 60px);
+}
