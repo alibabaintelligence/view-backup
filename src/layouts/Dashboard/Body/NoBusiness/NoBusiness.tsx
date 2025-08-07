@@ -1,25 +1,29 @@
-import Button from "@/components/Button/Button"
 import styles from "./NoBusiness.module.css"
-import { CONTACT_PHONE } from "@/config/contact-us"
+import { useContext } from "react"
+import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
 
 const NoBusiness = () => {
-    const contactViaWhatsApp = (): void => {
-        const url = `https://wa.me/${CONTACT_PHONE}`
-        window.open(url, "_blank")
+    const { client } = useContext(WrapperContext)
+
+    const getEmail = (): string => {
+        if (client === null) return "N/A"
+        return client.email
     }
 
     return (
         <div className={styles.container}>
             <div className={styles.card}>
                 <h2 className="text-[2rem] font-bold">¡Oops!</h2>
-                <div>Parece que no estás registrado con ningún comercio en RikoMX...</div>
+                <div>Parece que no estás registrado con ningún comercio en Riko...</div>
                 <div>
-                    Puedes mandarnos un mensaje para llevar a tu comercio al siguiente nivel! 🚀
+                    Contacta con tu asesor de Riko para completar tu registro y usar la plataforma!
+                    🚀
                 </div>
                 <div>
-                    <Button onClick={contactViaWhatsApp} type="primary">
-                        Contáctanos
-                    </Button>
+                    <div className={styles.mono}>{getEmail()}</div>
+                    <div className="!text-slate-400 text-[.8rem] mt-3">
+                        * Email de tu cuenta (compártelo con tu asesor para agilizar tu registro)
+                    </div>
                 </div>
             </div>
         </div>

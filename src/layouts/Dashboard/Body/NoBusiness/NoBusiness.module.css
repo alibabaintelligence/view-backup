@@ -8,8 +8,8 @@
 .card {
     border-width: 1px;
     border-style: solid;
-    @apply border-slate-700;
-    @apply bg-base-300-hover;
+    @apply border-slate-800;
+    @apply bg-base-400;
     padding: 20px;
     border-radius: 6px;
 
@@ -19,4 +19,11 @@
 }
 .card * {
     @apply text-slate-200;
+}
+.mono {
+    font-family: monospace;
+    @apply bg-slate-700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    width: fit-content;
 }

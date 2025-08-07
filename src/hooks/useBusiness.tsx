@@ -31,6 +31,7 @@ export const useBusiness: IUseBusiness = () => {
                 return
             }
             if (data === null) return
+            data.businesses = []
             setBusinesses(data.businesses)
             smartSelectOfCurrentBusiness(data.businesses)
         }
