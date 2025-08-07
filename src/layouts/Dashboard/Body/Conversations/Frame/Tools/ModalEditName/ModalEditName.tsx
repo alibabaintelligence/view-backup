@@ -36,7 +36,7 @@ const ModalEditName = () => {
 
     return (
         <PopUp clear={clear} isOpen={isOpenModalEditName} setIsOpen={setIsOpenModalEditName}>
-            <div className="flex flex-col gap-4 min-w-[400px]">
+            <div className="flex flex-col gap-4 min-w-[400px] max-w-[400px]">
                 <div className="text-[1.2rem]">Cambiar de nombre al cliente:</div>
                 <div className="bg-slate-700 w-fit text-[.8rem] py-[3px] px-[10px] rounded-[3px]">
                     {getFullNumber()}
