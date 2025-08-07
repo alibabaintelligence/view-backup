@@ -15,7 +15,7 @@ const Aside = () => {
             <AsideLink type="comments" link={DASHBOARD_CONVERSATIONS_ROUTE}>
                 Conversaciones
             </AsideLink>
-            <AsideLink type="comments" link={DASHBOARD_ADMIN_ROUTE}>
+            <AsideLink type="admin" link={DASHBOARD_ADMIN_ROUTE}>
                 Admin
             </AsideLink>
         </aside>
