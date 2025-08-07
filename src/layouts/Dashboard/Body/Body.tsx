@@ -2,6 +2,7 @@ import { useRouter } from "next/router"
 import Nav from "../Nav/Nav"
 import styles from "./Body.module.css"
 import ConversationsContextWrapper from "./Conversations/Conversations.context"
+import AdminContextWrapper from "./Admin/Admin.context"
 import { DASHBOARD_ADMIN_ROUTE, DASHBOARD_CONVERSATIONS_ROUTE } from "@/utils/routes"
 import { useContext } from "react"
 import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
@@ -13,26 +14,29 @@ const Body = () => {
     const { currentBusiness, isLoadingBusinesses } = useContext(WrapperContext)
 
     const canLoadComponents = (): boolean => {
-        return !isLoadingBusinesses && currentBusiness !== null
+        return currentBusiness !== null
     }
     const loadNoBusinessComponent = (): boolean => {
-        return !isLoadingBusinesses && currentBusiness === null
+        if (router.pathname === DASHBOARD_ADMIN_ROUTE) return false
+        return currentBusiness === null
     }
 
     return (
         <div className={styles.body}>
             <Nav />
-
             {isLoadingBusinesses && <BodySkeleton />}
-            {loadNoBusinessComponent() && <NoBusiness />}
-            {canLoadComponents() && (
+            {!isLoadingBusinesses && (
                 <>
-                    {router.pathname === DASHBOARD_CONVERSATIONS_ROUTE && (
-                        <ConversationsContextWrapper />
+                    {loadNoBusinessComponent() && <NoBusiness />}
+                    {canLoadComponents() && (
+                        <>
+                            {router.pathname === DASHBOARD_CONVERSATIONS_ROUTE && (
+                                <ConversationsContextWrapper />
+                            )}
+                        </>
                     )}
-                    {router.pathname === DASHBOARD_ADMIN_ROUTE && (
-                        <div className="w-full h-full bg-red-300"></div>
-                    )}
+
+                    {router.pathname === DASHBOARD_ADMIN_ROUTE && <AdminContextWrapper />}
                 </>
             )}
         </div>
