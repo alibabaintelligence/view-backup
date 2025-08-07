@@ -7,8 +7,6 @@ import styles from "./Tools.module.css"
 import { useContext } from "react"
 import { ConversationsContext } from "../../Conversations.context"
 import { formatPhoneNumber } from "@/shared/utils/phones"
-import { createPortal } from "react-dom"
-import ModalEditName from "./ModalEditName/ModalEditName"
 
 const PlaceHolderSelectedCustomer = () => {
     return (

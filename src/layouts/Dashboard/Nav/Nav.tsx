@@ -6,17 +6,18 @@ import IconUser from "@/components/Icons/user"
 import IconBriefcase from "@/components/Icons/briefcase"
 import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
 
-type TStatus = "unknown" | "active" | "admin" | "inactive"
+type TStatus = "unknown" | "active" | "superadmin" | "inactive"
 const MapStatusText = new Map<TStatus, string>()
 MapStatusText.set("active", "activo")
-MapStatusText.set("admin", "admin")
+MapStatusText.set("superadmin", "admin")
 MapStatusText.set("inactive", "inactivo")
 MapStatusText.set("unknown", "")
 
 const Nav = () => {
     const { logout, isLoading } = useDashboard()
 
-    const { client, currentBusiness, businesses, isLoadingBusinesses } = useContext(WrapperContext)
+    const { client, currentBusiness, businesses, isLoadingBusinesses, isSuperAdmin } =
+        useContext(WrapperContext)
 
     const getClientName = (): string => {
         if (client === null) return "N/A"
@@ -43,6 +44,7 @@ const Nav = () => {
     }
 
     const getStatus = (): TStatus => {
+        if (isSuperAdmin()) return "superadmin"
         if (isLoadingBusinesses) return "unknown"
         if (businesses.length === 0) return "inactive"
         return "active"
@@ -53,7 +55,7 @@ const Nav = () => {
         if (status === "unknown") return "bg-slate-800"
         if (status === "inactive") return "bg-yellow-500"
         if (status === "active") return "bg-green-500"
-        if (status === "admin") return "bg-indigo-300"
+        if (status === "superadmin") return "bg-blue-300"
         return ""
     }
 
