@@ -16,7 +16,7 @@ const businessesTableColumns: IColumn<IBusinessTable>[] = [
     },
     {
         name: "Nombre único",
-        sizePx: 250,
+        sizePx: "flex",
         dataType: "string",
         key: "name_id",
     },

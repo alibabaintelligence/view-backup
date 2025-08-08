@@ -4,19 +4,30 @@
 }
 .nav_btns {
     display: flex;
-    gap: 10px;
     align-items: center;
     margin-bottom: 20px;
+    justify-content: space-between;
 }
-.nav_btns button {
+.rounded_btn {
     border-radius: 999999px;
     @apply bg-base-100;
 }
-.nav_btns button.selected {
+.rounded_btn.selected {
     @apply bg-base-200-hover !important;
 }
 
 .wrapper {
     height: calc(100% - 96px);
     width: 100%;
+}
+.refresh_btn span {
+    display: flex;
+    @apply gap-2;
+}
+.refresh_btn:disabled svg {
+    @apply fill-slate-400 !important;
+}
+.new_btn span {
+    display: flex;
+    @apply gap-2;
 }

@@ -14,6 +14,10 @@ interface IAdminContext {
     setAdminBusinesses: Dispatch<SetStateAction<IBusiness[]>>
     isLoadingAdminBusinesses: boolean
     setIsLoadingAdminBusinesses: Dispatch<SetStateAction<boolean>>
+    isLoadingMoreAdminBusinesses: boolean
+    setIsLoadingMoreAdminBusinesses: Dispatch<SetStateAction<boolean>>
+    lastFetchAdminBusinesses: Date | null
+    setLastFetchAdminBusinesses: Dispatch<SetStateAction<Date | null>>
 }
 
 const AdminContextWrapper = () => {
@@ -23,6 +27,9 @@ const AdminContextWrapper = () => {
 
     const [adminBusinesses, setAdminBusinesses] = useState<IBusiness[]>([])
     const [isLoadingAdminBusinesses, setIsLoadingAdminBusinesses] = useState<boolean>(true)
+    const [isLoadingMoreAdminBusinesses, setIsLoadingMoreAdminBusinesses] = useState<boolean>(true)
+
+    const [lastFetchAdminBusinesses, setLastFetchAdminBusinesses] = useState<Date | null>(null)
 
     return (
         <AdminContext.Provider
@@ -35,6 +42,10 @@ const AdminContextWrapper = () => {
                 setAdminBusinesses,
                 isLoadingAdminBusinesses,
                 setIsLoadingAdminBusinesses,
+                isLoadingMoreAdminBusinesses,
+                setIsLoadingMoreAdminBusinesses,
+                lastFetchAdminBusinesses,
+                setLastFetchAdminBusinesses,
             }}
         >
             <Admin />

@@ -63,10 +63,13 @@ const Table = <T,>({ columns, rows, id, isLoading }: Props<T>): React.ReactEleme
     }, [])
 
     const getClasses = (col: IColumn<T>): string => {
-        if (col.dataType === "uid")
-            return "text-slate-200 bg-slate-800 text-[.8rem] font-mono py-1 px-3 w-fit rounded-md"
+        let classes = "text-[.9rem] w-fit"
 
-        return ""
+        if (col.dataType === "uid")
+            classes +=
+                " text-slate-200 bg-slate-800 text-[.8rem] font-mono py-1 px-3 w-fit rounded-md"
+
+        return classes
     }
 
     return (

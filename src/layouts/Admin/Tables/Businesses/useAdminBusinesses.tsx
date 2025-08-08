@@ -4,20 +4,33 @@ import { useContext } from "react"
 import { AdminContext } from "../../Admin.context"
 
 interface IUseAdminBusinessRes {
-    getAllBusinesses: () => void
+    getAllBusinesses: (more?: boolean) => void
 }
 interface IUseAdminBusiness {
     (): IUseAdminBusinessRes
 }
 
 export const useAdminBusiness: IUseAdminBusiness = () => {
-    const { setIsLoadingAdminBusinesses, setAdminBusinesses } = useContext(AdminContext)
+    const {
+        setIsLoadingAdminBusinesses,
+        setAdminBusinesses,
+        setIsLoadingMoreAdminBusinesses,
+        setLastFetchAdminBusinesses,
+    } = useContext(AdminContext)
     const { addToastrMsg } = useContext(MessagesContext)
 
-    const getAllBusinesses = (): void => {
+    const getAllBusinesses = (more: boolean = false): void => {
         const doFetch = async (): Promise<void> => {
-            setIsLoadingAdminBusinesses(true)
+            if (more) {
+                setIsLoadingMoreAdminBusinesses(true)
+            } else {
+                setIsLoadingAdminBusinesses(true)
+            }
+
             const [data, error] = await getAllBusinessesEndpoint()
+            const timestamp = new Date().getTime()
+            setLastFetchAdminBusinesses(new Date(timestamp))
+            setIsLoadingMoreAdminBusinesses(false)
             setIsLoadingAdminBusinesses(false)
 
             if (error !== null) {

@@ -1,14 +1,32 @@
 import { useContext } from "react"
+import RotateRightIcon from "@/components/Icons/rotate-right"
+import PlusIcon from "@/components/Icons/plus"
 import styles from "./Tables.module.css"
 import ChevronLeftIcon from "@/components/Icons/chevron-left"
 import { AdminContext } from "../Admin.context"
 import Button from "@/components/Button/Button"
 import Businesses from "./Businesses/Businesses"
 import Clients from "./Clients/Clients"
+import { useAdminBusiness } from "./Businesses/useAdminBusinesses"
+import { getCompleteDate } from "@/shared/utils/dates"
 
 const Tables = () => {
-    const { setAdminWindow, dashboardSelectedTable, setDashboardSelectedTable } =
-        useContext(AdminContext)
+    const {
+        setAdminWindow,
+        dashboardSelectedTable,
+        setDashboardSelectedTable,
+        isLoadingMoreAdminBusinesses,
+        lastFetchAdminBusinesses,
+    } = useContext(AdminContext)
+
+    const { getAllBusinesses } = useAdminBusiness()
+
+    const refreshData = () => {
+        if (dashboardSelectedTable === "businesses") {
+            getAllBusinesses(true)
+            return
+        }
+    }
 
     return (
         <div className={styles.tables}>
@@ -26,26 +44,66 @@ const Tables = () => {
                 </button>
             </div>
             <div className={styles.nav_btns}>
-                <Button
-                    onClick={() => {
-                        setDashboardSelectedTable("businesses")
-                    }}
-                    size="sm"
-                    type="outline"
-                    className={`${dashboardSelectedTable === "businesses" && styles.selected}`}
-                >
-                    Comercios
-                </Button>
-                <Button
-                    onClick={() => {
-                        setDashboardSelectedTable("clients")
-                    }}
-                    size="sm"
-                    type="outline"
-                    className={`${dashboardSelectedTable === "clients" && styles.selected}`}
-                >
-                    Usuarios
-                </Button>
+                <div className="flex gap-[10px] items-center">
+                    <Button
+                        onClick={() => {
+                            setDashboardSelectedTable("businesses")
+                        }}
+                        size="sm"
+                        type="outline"
+                        className={`${dashboardSelectedTable === "businesses" && styles.selected} ${styles.rounded_btn}`}
+                    >
+                        Comercios
+                    </Button>
+                    <Button
+                        onClick={() => {
+                            setDashboardSelectedTable("clients")
+                        }}
+                        size="sm"
+                        type="outline"
+                        className={`${dashboardSelectedTable === "clients" && styles.selected} ${styles.rounded_btn}`}
+                    >
+                        Usuarios
+                    </Button>
+                </div>
+                <div className="flex items-center gap-[10px]">
+                    {lastFetchAdminBusinesses !== null &&
+                        dashboardSelectedTable === "businesses" && (
+                            <div className="text-slate-400 text-[.8rem] flex items-center">
+                                * Última actualización: {getCompleteDate(lastFetchAdminBusinesses)}
+                            </div>
+                        )}
+                    <Button
+                        isLoading={isLoadingMoreAdminBusinesses}
+                        type="outline"
+                        size="sm"
+                        className={`${styles.refresh_btn} w-[111px] h-[33px]`}
+                        onClick={refreshData}
+                    >
+                        <span className="flex items-center">
+                            <RotateRightIcon
+                                width="13"
+                                height="13"
+                                className="fill-slate-200 transition-colors"
+                            />
+                        </span>
+                        <span>Actualizar</span>
+                    </Button>
+                    <Button
+                        type="primary"
+                        size="sm"
+                        className={`${styles.new_btn} w-[111px] h-[33px]`}
+                    >
+                        <span className="flex items-center">
+                            <PlusIcon
+                                width="15"
+                                height="15"
+                                className="fill-slate-200 transition-colors"
+                            />
+                        </span>
+                        <span>Nuevo</span>
+                    </Button>
+                </div>
             </div>
             <div className={styles.wrapper}>
                 {dashboardSelectedTable === "businesses" && <Businesses />}

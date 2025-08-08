@@ -21,7 +21,7 @@ export const getHourFormat = (date?: Date | number): string => {
     let dateFormat: Date
 
     try {
-        dateFormat = parseIsoDatetime(date.toString())
+        dateFormat = parseIsoDatetime(new Date(date).toISOString())
     } catch (error) {
         dateFormat = new Date()
     }
@@ -35,6 +35,10 @@ export const getHourFormat = (date?: Date | number): string => {
     }:${String(dateFormat.getMinutes()).padStart(2, "0")} ${
         dateFormat.getHours() >= 12 ? "pm" : "am"
     }`
+}
+
+export const getCompleteDate = (date: Date) => {
+    return `${getLongDateFormat(date)} a las ${getHourFormat(date)}`
 }
 
 type Moments = "year" | "month" | "week" | "day" | "hour" | "minute" | "second" | "moment"
@@ -56,7 +60,7 @@ export function getInTextMostRelevantDateInChat(unParsedDate: Date): {
         {
             miliseconds: dayInMiliseconds,
             getText: (m: number) => {
-                return `${getLongDateFormat(unParsedDate)} a las ${getHourFormat(unParsedDate)}`
+                return getCompleteDate(unParsedDate)
             },
             ref: "day",
         },
