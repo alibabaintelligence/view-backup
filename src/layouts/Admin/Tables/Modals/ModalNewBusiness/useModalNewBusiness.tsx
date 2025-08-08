@@ -9,7 +9,6 @@ import {
     updateBusinessEndpoint,
 } from "@/services/routes/businesses/businesses.routes"
 import { ENDPOINT_RESPONSE } from "@/shared/interfaces/endpoints.interfaces"
-import build from "next/dist/build"
 
 interface IUseModalNewBusinessRes {
     onSubmit: (e: FormEvent<HTMLFormElement>) => void
