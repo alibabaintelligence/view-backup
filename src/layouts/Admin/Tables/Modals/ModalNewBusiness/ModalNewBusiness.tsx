@@ -4,6 +4,8 @@ import { useContext, useEffect } from "react"
 import InputText from "@/components/InputText/Input"
 import Button from "@/components/Button/Button"
 import CircleExclamationIcon from "@/components/Icons/circle-exclamation"
+import InfoIcon from "@/components/Icons/circle-info"
+import PhoneIcon from "@/components/Icons/phone-flip"
 import { AdminContext } from "@/layouts/Admin/Admin.context"
 import { useModalNewBusiness } from "./useModalNewBusiness"
 import DropDownSearch, { IValue } from "@/components/DropdownSearch/DropdownSearch"
@@ -85,11 +87,17 @@ const ModalNewBusiness = () => {
     return (
         <PopUp clear={clear} isOpen={isOpenModalNewBusiness} setIsOpen={setIsOpenModalNewBusiness}>
             <div className="flex flex-col gap-4 min-w-[400px] max-w-[400px]">
-                <div className="text-[1.2rem]">
+                <div className="text-[1.2rem] mb-[5px]">
                     {isModeUpdate && "Editar comercio"}
                     {!isModeUpdate && "Nuevo comercio"}
                 </div>
                 <form onSubmit={onSubmit} className="flex flex-col gap-4">
+                    <div className="text-slate-200 mb-[-8px] text-[.9rem] flex gap-2 items-center">
+                        <span>
+                            <InfoIcon width="15" height="15" className="fill-slate-200" />
+                        </span>
+                        <span>Información:</span>
+                    </div>
                     <InputText
                         required
                         type="text"
@@ -162,6 +170,12 @@ const ModalNewBusiness = () => {
                         maxLength={128}
                         className={styles.input_wrapper}
                     />
+                    <div className="text-slate-200 mb-[-8px] text-[.9rem] flex gap-2 items-center mt-[5px]">
+                        <span>
+                            <PhoneIcon width="15" height="15" className="fill-slate-200" />
+                        </span>
+                        <span>Teléfono:</span>
+                    </div>
                     <DropDownSearch
                         selectedValueKey={newPhoneCountryCode}
                         list={countryCodesArray}
