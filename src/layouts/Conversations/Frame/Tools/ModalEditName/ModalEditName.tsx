@@ -60,6 +60,7 @@ const ModalEditName = () => {
                         isLoading={isLoading}
                         btnType="submit"
                         type="primary"
+                        disabled={newName.trim() === ""}
                     >
                         Cambiar nombre
                     </Button>

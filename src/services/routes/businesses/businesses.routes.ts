@@ -125,3 +125,56 @@ export const getAllBusinessesEndpoint: ENDPOINT<
         return res
     }
 }
+
+export interface INewBusinessBody {
+    name_id: string
+    nickname: string
+    phone_country_code: string
+    phone_number: string
+}
+export interface INewBusinessData {
+    business: IBusiness
+}
+
+export const newBusinessEndpoint: ENDPOINT<
+    INewBusinessBody,
+    null,
+    INewBusinessData | null
+> = async (param) => {
+    let res: ENDPOINT_RESPONSE<INewBusinessData | null> = [null, null]
+    try {
+        if (!param) {
+            const error: Error = new Error("Error al crear un nuevo comercio")
+            res = [null, error]
+            return res
+        }
+
+        const { body } = param
+        if (!body) {
+            const error: Error = new Error("Error al crear un nuevo comercio")
+            res = [null, error]
+            return res
+        }
+
+        const axiosRes = await axios.post("/v1/business/new", body, {
+            headers: {
+                "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+            },
+        })
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        const data: INewBusinessData = responseData.data
+
+        res = [data, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}

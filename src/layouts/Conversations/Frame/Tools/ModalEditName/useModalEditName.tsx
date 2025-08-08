@@ -44,6 +44,7 @@ export const useModalEditName: IUseModalEditName = () => {
 
         const doFetch = async (): Promise<void> => {
             setIsLoading(true)
+            setOnError(null)
             const [data, error] = await updateCustomerNameEndpoint({
                 body: {
                     new_name: newName,

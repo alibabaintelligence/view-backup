@@ -66,8 +66,7 @@ const Table = <T,>({ columns, rows, id, isLoading }: Props<T>): React.ReactEleme
         let classes = "text-[.9rem] w-fit"
 
         if (col.dataType === "uid")
-            classes +=
-                " text-slate-200 bg-slate-800 text-[.8rem] font-mono py-1 px-3 w-fit rounded-md"
+            classes += " text-slate-200 bg-slate-800 !text-[.8rem] font-mono py-1 px-3 rounded-md"
 
         return classes
     }

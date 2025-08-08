@@ -32,8 +32,11 @@
 }
 
 .primary:disabled {
-    @apply bg-red-400;
-    @apply text-red-200;
+    border-width: 1px;
+    border-style: solid;
+    @apply border-slate-600;
+    @apply bg-base-200;
+    @apply text-slate-400;
     cursor: not-allowed;
 }
 

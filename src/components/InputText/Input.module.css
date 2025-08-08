@@ -1,5 +1,4 @@
 .text {
-    @apply h-12;
     width: 100%;
     border-radius: 8px;
     @apply bg-base-100;

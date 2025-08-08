@@ -17,6 +17,7 @@ const Tables = () => {
         setDashboardSelectedTable,
         isLoadingMoreAdminBusinesses,
         lastFetchAdminBusinesses,
+        setIsOpenModalNewBusiness,
     } = useContext(AdminContext)
 
     const { getAllBusinesses } = useAdminBusiness()
@@ -93,6 +94,9 @@ const Tables = () => {
                         type="primary"
                         size="sm"
                         className={`${styles.new_btn} w-[111px] h-[33px]`}
+                        onClick={() => {
+                            setIsOpenModalNewBusiness(true)
+                        }}
                     >
                         <span className="flex items-center">
                             <PlusIcon

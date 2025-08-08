@@ -2,6 +2,8 @@ import { createContext, Dispatch, SetStateAction, useState } from "react"
 import Admin from "./Admin"
 import { TAdminDashboardTables, TAdminWindow } from "./Admin.types"
 import { IBusiness } from "@/shared/interfaces/businesses/businesses.interfaces"
+import { createPortal } from "react-dom"
+import ModalNewBusiness from "./Tables/Modals/ModalNewBusiness/ModalNewBusiness"
 
 export const AdminContext = createContext<IAdminContext>({} as IAdminContext)
 
@@ -18,6 +20,8 @@ interface IAdminContext {
     setIsLoadingMoreAdminBusinesses: Dispatch<SetStateAction<boolean>>
     lastFetchAdminBusinesses: Date | null
     setLastFetchAdminBusinesses: Dispatch<SetStateAction<Date | null>>
+    isOpenModalNewBusiness: boolean
+    setIsOpenModalNewBusiness: Dispatch<SetStateAction<boolean>>
 }
 
 const AdminContextWrapper = () => {
@@ -27,9 +31,11 @@ const AdminContextWrapper = () => {
 
     const [adminBusinesses, setAdminBusinesses] = useState<IBusiness[]>([])
     const [isLoadingAdminBusinesses, setIsLoadingAdminBusinesses] = useState<boolean>(true)
-    const [isLoadingMoreAdminBusinesses, setIsLoadingMoreAdminBusinesses] = useState<boolean>(true)
+    const [isLoadingMoreAdminBusinesses, setIsLoadingMoreAdminBusinesses] = useState<boolean>(false)
 
     const [lastFetchAdminBusinesses, setLastFetchAdminBusinesses] = useState<Date | null>(null)
+
+    const [isOpenModalNewBusiness, setIsOpenModalNewBusiness] = useState<boolean>(false)
 
     return (
         <AdminContext.Provider
@@ -46,8 +52,11 @@ const AdminContextWrapper = () => {
                 setIsLoadingMoreAdminBusinesses,
                 lastFetchAdminBusinesses,
                 setLastFetchAdminBusinesses,
+                isOpenModalNewBusiness,
+                setIsOpenModalNewBusiness,
             }}
         >
+            {createPortal(<ModalNewBusiness />, document.body)}
             <Admin />
         </AdminContext.Provider>
     )
