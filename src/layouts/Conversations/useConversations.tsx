@@ -21,6 +21,7 @@ export const useConversations: IUseConversations = () => {
         setCurrentConversation,
         setIsDevMode,
         pageChat,
+        canFetchMoreMessages,
     } = useContext(ConversationsContext)
 
     const getMyBusinessCustomers = () => {
@@ -29,6 +30,7 @@ export const useConversations: IUseConversations = () => {
         const doFetch = async (): Promise<void> => {
             setIsLoadingConversations(true)
             setMessages([])
+            canFetchMoreMessages.current = false
             pageChat.current = 0
             setCurrentConversation(null)
             setIsDevMode(false)

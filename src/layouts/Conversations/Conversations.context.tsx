@@ -25,6 +25,9 @@ interface IConversationsContext {
     isOpenModalEditName: boolean
     setIsOpenModalEditName: Dispatch<SetStateAction<boolean>>
     pageChat: RefObject<number>
+    canFetchMoreMessages: RefObject<boolean>
+    isLoadingMoreMessages: boolean
+    setIsLoadingMoreMessages: Dispatch<SetStateAction<boolean>>
 }
 
 const ConversationsContextWrapper = () => {
@@ -33,10 +36,12 @@ const ConversationsContextWrapper = () => {
     const [currentConversation, setCurrentConversation] = useState<ICustomer | null>(null)
     const [isLoadingConversations, setIsLoadingConversations] = useState<boolean>(true)
     const [isLoadingMessages, setIsLoadingMessages] = useState<boolean>(false)
+    const [isLoadingMoreMessages, setIsLoadingMoreMessages] = useState<boolean>(false)
     const [isDevMode, setIsDevMode] = useState<boolean>(false)
 
     const [isOpenModalEditName, setIsOpenModalEditName] = useState<boolean>(false)
     const pageChat = useRef<number>(0)
+    const canFetchMoreMessages = useRef<boolean>(false)
 
     return (
         <ConversationsContext.Provider
@@ -56,6 +61,9 @@ const ConversationsContextWrapper = () => {
                 isOpenModalEditName,
                 setIsOpenModalEditName,
                 pageChat,
+                canFetchMoreMessages,
+                isLoadingMoreMessages,
+                setIsLoadingMoreMessages,
             }}
         >
             {createPortal(<ModalEditName />, document.body)}

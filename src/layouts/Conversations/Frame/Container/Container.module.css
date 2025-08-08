@@ -3,6 +3,8 @@
     padding: 20px;
     @apply bg-base-100;
     width: 100%;
+
+    position: relative;
 }
 .container_no_conversation {
     display: flex;
@@ -23,4 +25,28 @@
     overflow-y: auto;
     padding-right: 20px;
     padding-top: 10px;
+    z-index: 1;
+}
+.more_loader {
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    z-index: 3;
+}
+.more_loader_container {
+    width: 100px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 5;
+}
+.more_loader_container > div {
+    transform: scale(0.5);
 }
