@@ -10,8 +10,13 @@ interface Props {
 }
 
 const Conversation = ({ conversation }: Props) => {
-    const { currentConversation, setCurrentConversation, isLoadingMessages, setMessages } =
-        useContext(ConversationsContext)
+    const {
+        currentConversation,
+        setCurrentConversation,
+        isLoadingMessages,
+        setMessages,
+        setIsDevMode,
+    } = useContext(ConversationsContext)
     const { getCustomerMessagesFromBusiness } = useConversation()
 
     const isCurrentConversation = (): boolean => {
@@ -23,6 +28,7 @@ const Conversation = ({ conversation }: Props) => {
         if (isCurrentConversation()) return
         if (isLoadingMessages) return
         setMessages([])
+        setIsDevMode(false)
         setCurrentConversation(conversation)
         getCustomerMessagesFromBusiness(conversation)
     }

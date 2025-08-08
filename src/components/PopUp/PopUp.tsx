@@ -6,10 +6,10 @@ interface Props {
     isOpen: boolean
     setIsOpen: Dispatch<SetStateAction<boolean>>
     children: any
-    clear: () => any
+    clear?: () => any
 }
 
-const PopUp = ({ isOpen, setIsOpen, children, clear }: Props) => {
+const PopUp = ({ isOpen, setIsOpen, children, clear = () => {} }: Props) => {
     const [isOpenLocalInstance, setIsOpenLocalInstance] = useState<boolean>(false)
 
     const delayClosing = (): void => {

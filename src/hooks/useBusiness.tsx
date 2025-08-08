@@ -1,3 +1,4 @@
+import { getPreferredBusinessUIDCache } from "@/cache/businesses"
 import { MessagesContext } from "@/context/Messages.context"
 import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
 import { getMyBusinessesEndpoint } from "@/services/routes/businesses/businesses.routes"
@@ -17,6 +18,19 @@ export const useBusiness: IUseBusiness = () => {
 
     const smartSelectOfCurrentBusiness = (businesses: IBusiness[]): void => {
         if (businesses.length === 0) return
+        const preferredBusinessUIDCache = getPreferredBusinessUIDCache()
+        if (preferredBusinessUIDCache === null) {
+            setCurrentBusiness(businesses[0])
+            return
+        }
+
+        for (let i = 0; i < businesses.length; i++) {
+            if (preferredBusinessUIDCache === businesses[i].uid) {
+                setCurrentBusiness(businesses[i])
+                return
+            }
+        }
+
         setCurrentBusiness(businesses[0])
     }
 

@@ -5,6 +5,8 @@ import Bounces from "@/components/Bounces/Bounces"
 import { useClient } from "@/hooks/useClient"
 import { useWrapper } from "./useWrapper"
 import { useBusiness } from "@/hooks/useBusiness"
+import { createPortal } from "react-dom"
+import ModalChooseBusinesses from "../Dashboard/Modals/ModalChooseBusinesses/ModalChooseBusinesses"
 
 interface Props {
     children: any
@@ -40,6 +42,7 @@ const Wrapper = ({ children }: Props) => {
     return (
         <Fragment>
             <ToastrWrapper />
+            {!isLoadingAuth && <>{createPortal(<ModalChooseBusinesses />, document.body)}</>}
             {isLoadingAuth && (
                 <div className="w-screen h-screen flex justify-center items-center">
                     <Bounces />

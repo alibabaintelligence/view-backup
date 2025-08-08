@@ -4,6 +4,7 @@ import styles from "./Nav.module.css"
 import { useContext } from "react"
 import IconUser from "@/components/Icons/user"
 import IconBriefcase from "@/components/Icons/briefcase"
+import IconRepeat from "@/components/Icons/repeat"
 import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
 
 type TStatus = "unknown" | "active" | "superadmin" | "inactive"
@@ -16,8 +17,14 @@ MapStatusText.set("unknown", "")
 const Nav = () => {
     const { logout, isLoading } = useDashboard()
 
-    const { client, currentBusiness, businesses, isLoadingBusinesses, isSuperAdmin } =
-        useContext(WrapperContext)
+    const {
+        client,
+        currentBusiness,
+        businesses,
+        isLoadingBusinesses,
+        isSuperAdmin,
+        setIsOpenModalChooseBusinesses,
+    } = useContext(WrapperContext)
 
     const getClientName = (): string => {
         if (client === null) return "N/A"
@@ -74,8 +81,20 @@ const Nav = () => {
                     <div className="p-[11px] bg-base-200 rounded-full">
                         <IconBriefcase width="12.5" height="12.5" className="fill-white" />
                     </div>
-                    <div className="py-2 px-5 bg-base-200 text-[.8rem] rounded-full">
-                        {getBusinessName()}
+                    <div
+                        className={`flex gap-2 items-center pl-5 ${businesses.length > 1 ? "pr-3" : "pr-5"} bg-base-200 text-[.8rem] rounded-full`}
+                    >
+                        <div className="py-2">{getBusinessName()}</div>
+                        {businesses.length > 1 && (
+                            <button
+                                onClick={() => {
+                                    setIsOpenModalChooseBusinesses(true)
+                                }}
+                                className="p-[6px] rounded-[6px] hover:bg-slate-600 bg-slate-700 transition-colors"
+                            >
+                                <IconRepeat width="12.5" height="12.5" className="fill-white" />
+                            </button>
+                        )}
                     </div>
                 </div>
             </div>

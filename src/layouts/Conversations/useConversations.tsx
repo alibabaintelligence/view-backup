@@ -14,13 +14,22 @@ interface IUseConversations {
 export const useConversations: IUseConversations = () => {
     const { addToastrMsg } = useContext(MessagesContext)
     const { currentBusiness } = useContext(WrapperContext)
-    const { setConversations, setIsLoadingConversations } = useContext(ConversationsContext)
+    const {
+        setConversations,
+        setIsLoadingConversations,
+        setMessages,
+        setCurrentConversation,
+        setIsDevMode,
+    } = useContext(ConversationsContext)
 
     const getMyBusinessCustomers = () => {
         if (currentBusiness === null) return
 
         const doFetch = async (): Promise<void> => {
             setIsLoadingConversations(true)
+            setMessages([])
+            setCurrentConversation(null)
+            setIsDevMode(false)
             const [data, error] = await getMyBusinessCustomersEndpoint({
                 urlArgs: {
                     buid: currentBusiness.uid,

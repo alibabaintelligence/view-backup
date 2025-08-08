@@ -17,6 +17,8 @@ interface IWrapperContext {
     currentBusiness: IBusiness | null
     setCurrentBusiness: Dispatch<SetStateAction<IBusiness | null>>
     isSuperAdmin: () => boolean
+    isOpenModalChooseBusinesses: boolean
+    setIsOpenModalChooseBusinesses: Dispatch<SetStateAction<boolean>>
 }
 
 interface Props {
@@ -29,6 +31,8 @@ const WrapperContextWrapper = ({ children }: Props) => {
     const [currentBusiness, setCurrentBusiness] = useState<IBusiness | null>(null)
     const [isLoadingAuth, setIsLoadingAuth] = useState<boolean>(true)
     const [isLoadingBusinesses, setIsLoadingBusinesses] = useState<boolean>(true)
+
+    const [isOpenModalChooseBusinesses, setIsOpenModalChooseBusinesses] = useState<boolean>(false)
 
     const isSuperAdmin = (): boolean => {
         if (client === null) return false
@@ -49,6 +53,8 @@ const WrapperContextWrapper = ({ children }: Props) => {
                 currentBusiness,
                 setCurrentBusiness,
                 isSuperAdmin,
+                isOpenModalChooseBusinesses,
+                setIsOpenModalChooseBusinesses,
             }}
         >
             <Wrapper>{children}</Wrapper>

@@ -1,0 +1,52 @@
+.businesses {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: fit-content;
+    max-height: 420px;
+    overflow-y: auto;
+}
+.business {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    border-bottom-width: 1px;
+    @apply border-b-base-200;
+    border-bottom-style: solid;
+    padding: 10px 15px;
+    @apply hover:bg-base-200-hover;
+}
+.selected {
+    @apply bg-base-200-hover;
+}
+.business_left {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    justify-content: flex-start;
+}
+.business_left_nickname {
+    width: 400px;
+    text-align: left;
+    @apply truncate;
+}
+.business_left_name_id {
+    @apply text-slate-200;
+    @apply text-[.8rem];
+    text-align: left;
+
+    width: 400px;
+    @apply truncate;
+}
+.business_right {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+    justify-content: flex-end;
+}
+.business_right_phone {
+    @apply text-[.9rem];
+    @apply text-slate-200;
+}
