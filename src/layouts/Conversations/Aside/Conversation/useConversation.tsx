@@ -15,7 +15,7 @@ interface IUseConversation {
 export const useConversation: IUseConversation = () => {
     const { addToastrMsg } = useContext(MessagesContext)
     const { currentBusiness } = useContext(WrapperContext)
-    const { setMessages, setIsLoadingMessages } = useContext(ConversationsContext)
+    const { setMessages, setIsLoadingMessages, pageChat } = useContext(ConversationsContext)
 
     const getCustomerMessagesFromBusiness = (conversation: ICustomer) => {
         if (currentBusiness === null) return
@@ -26,6 +26,7 @@ export const useConversation: IUseConversation = () => {
                 urlArgs: {
                     buid: currentBusiness.uid,
                     custuid: conversation.uid,
+                    page: pageChat.current,
                 },
             })
             setIsLoadingMessages(false)

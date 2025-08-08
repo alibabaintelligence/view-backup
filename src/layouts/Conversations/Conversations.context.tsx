@@ -1,4 +1,4 @@
-import { createContext, Dispatch, SetStateAction, useState } from "react"
+import { createContext, Dispatch, RefObject, SetStateAction, useRef, useState } from "react"
 import Conversations from "./Conversations"
 import { ICustomer } from "@/shared/interfaces/businesses/businesses.interfaces"
 import { IMessage } from "@/shared/interfaces/messages/messages.interfaces"
@@ -24,6 +24,7 @@ interface IConversationsContext {
     setIsDevMode: Dispatch<SetStateAction<boolean>>
     isOpenModalEditName: boolean
     setIsOpenModalEditName: Dispatch<SetStateAction<boolean>>
+    pageChat: RefObject<number>
 }
 
 const ConversationsContextWrapper = () => {
@@ -35,6 +36,7 @@ const ConversationsContextWrapper = () => {
     const [isDevMode, setIsDevMode] = useState<boolean>(false)
 
     const [isOpenModalEditName, setIsOpenModalEditName] = useState<boolean>(false)
+    const pageChat = useRef<number>(0)
 
     return (
         <ConversationsContext.Provider
@@ -53,6 +55,7 @@ const ConversationsContextWrapper = () => {
                 setIsDevMode,
                 isOpenModalEditName,
                 setIsOpenModalEditName,
+                pageChat,
             }}
         >
             {createPortal(<ModalEditName />, document.body)}

@@ -16,6 +16,7 @@ const Conversation = ({ conversation }: Props) => {
         isLoadingMessages,
         setMessages,
         setIsDevMode,
+        pageChat,
     } = useContext(ConversationsContext)
     const { getCustomerMessagesFromBusiness } = useConversation()
 
@@ -28,6 +29,7 @@ const Conversation = ({ conversation }: Props) => {
         if (isCurrentConversation()) return
         if (isLoadingMessages) return
         setMessages([])
+        pageChat.current = 0
         setIsDevMode(false)
         setCurrentConversation(conversation)
         getCustomerMessagesFromBusiness(conversation)

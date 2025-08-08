@@ -31,7 +31,7 @@ const Container = () => {
                     {messages.map((value: IMessage, index: number) => {
                         return (
                             <Fragment key={index}>
-                                <Message msg={value} />
+                                <Message amIFirstOne={index === 0} msg={value} />
                             </Fragment>
                         )
                     })}

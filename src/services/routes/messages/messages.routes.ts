@@ -13,6 +13,7 @@ export interface IGetCustomerMessagesFromBusinessData {
 export interface IGetCustomerMessagesFromBusinessArgs {
     buid: string
     custuid: string
+    page: number
 }
 
 export const getCustomerMessagesFromBusinessEndpoint: ENDPOINT<
@@ -36,9 +37,13 @@ export const getCustomerMessagesFromBusinessEndpoint: ENDPOINT<
             return res
         }
 
+        const params = new URLSearchParams()
+        params.append("page", urlArgs.page.toString())
+
         const axiosRes = await axios.get(
             `/v1/messages/customer/${urlArgs.buid}/${urlArgs.custuid}`,
             {
+                params,
                 headers: {
                     "X-CSRF-TOKEN": getCookie("csrf_access_token"),
                 },

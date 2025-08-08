@@ -9,9 +9,10 @@ import Log from "./Log/Log"
 
 interface Props {
     msg: IMessage
+    amIFirstOne: boolean
 }
 
-const Message = ({ msg }: Props) => {
+const Message = ({ msg, amIFirstOne }: Props) => {
     const { isDevMode } = useContext(ConversationsContext)
 
     const refLogs = useRef<HTMLDivElement | null>(null)
@@ -50,7 +51,7 @@ const Message = ({ msg }: Props) => {
     useEffect(reconsiderWrapperHeight, [isDevMode])
 
     return (
-        <div className={styles.wrapper}>
+        <div className={`${styles.wrapper} ${amIFirstOne && styles.wrapper_first_one}`}>
             <div
                 className={`${styles[msg.inception]} ${isDevMode && styles.dev_mode} ${styles.message}`}
                 style={getStyles()}
