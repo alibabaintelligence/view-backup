@@ -91,3 +91,37 @@ export const getMyBusinessCustomersEndpoint: ENDPOINT<
         return res
     }
 }
+
+export interface IGetAllBusinessesData {
+    businesses: IBusiness[]
+}
+
+export const getAllBusinessesEndpoint: ENDPOINT<
+    null,
+    null,
+    IGetAllBusinessesData | null
+> = async () => {
+    let res: ENDPOINT_RESPONSE<IGetAllBusinessesData | null> = [null, null]
+    try {
+        const axiosRes = await axios.get("/v1/business/all", {
+            headers: {
+                "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+            },
+        })
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        const data: IGetMyBusinessesData = responseData.data
+
+        res = [data, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}

@@ -1,18 +1,22 @@
 import { CSSProperties, useEffect, useState } from "react"
 import styles from "./Table.module.css"
+import TableSkeleton from "./Table.skeleton"
 
-interface IColumn {
+export interface IColumn<T> {
     name: string
     sizePx: "flex" | number
+    dataType: "uid" | "string" | "number" | "boolean" | "list"
+    key: keyof T
 }
 
 interface Props<T> {
     rows: T[]
-    columns: IColumn[]
+    columns: IColumn<T>[]
     id: string
+    isLoading?: boolean
 }
 
-const Table = <T,>({ columns, rows, id }: Props<T>): React.ReactElement => {
+const Table = <T,>({ columns, rows, id, isLoading }: Props<T>): React.ReactElement => {
     const [canDisplayRows, setCanDisplayRows] = useState<boolean>(false)
     const [_, setToggleRefresh] = useState<boolean>(false)
 
@@ -58,11 +62,18 @@ const Table = <T,>({ columns, rows, id }: Props<T>): React.ReactElement => {
         }
     }, [])
 
+    const getClasses = (col: IColumn<T>): string => {
+        if (col.dataType === "uid")
+            return "text-slate-200 bg-slate-800 text-[.8rem] font-mono py-1 px-3 w-fit rounded-md"
+
+        return ""
+    }
+
     return (
         <div className={styles.wrapper}>
             <div className={styles.table}>
                 <div className={styles.columns}>
-                    {columns.map((column: IColumn, index: number) => {
+                    {columns.map((column: IColumn<T>, index: number) => {
                         return (
                             <div
                                 id={getColumnId(index)}
@@ -77,29 +88,40 @@ const Table = <T,>({ columns, rows, id }: Props<T>): React.ReactElement => {
                 </div>
                 {canDisplayRows && (
                     <>
-                        {rows.length === 0 && (
-                            <div className="w-full flex justify-center text-center mt-4 text-slate-200">
-                                Aún no hay datos
-                            </div>
-                        )}
-                        <div className={styles.rows}>
-                            {rows.map((row: T, i: number) => {
-                                const keys: string[] = Object.keys(row as object)
-                                return (
-                                    <div key={i} className={styles.row}>
-                                        {keys.map((key: string, j: number) => {
-                                            const value: T[keyof T] = row[key as keyof T]
-
-                                            return (
-                                                <div key={j} style={getRowStyles(j)}>
-                                                    {value as any}
-                                                </div>
-                                            )
-                                        })}
+                        {isLoading && <TableSkeleton />}
+                        {!isLoading && (
+                            <>
+                                {rows.length === 0 && (
+                                    <div className="w-full flex justify-center text-center mt-4 text-slate-200 text-[.9rem]">
+                                        Aún no hay datos
                                     </div>
-                                )
-                            })}
-                        </div>
+                                )}
+                                <div className={styles.rows}>
+                                    {rows.map((row: T, i: number) => {
+                                        const keys: (keyof T)[] = columns.map(
+                                            (col_v: IColumn<T>) => col_v.key
+                                        )
+
+                                        return (
+                                            <div key={i} className={styles.row}>
+                                                {keys.map((key: keyof T, j: number) => {
+                                                    const value: T[keyof T] = row[key]
+                                                    const typeOfValue = columns[j].dataType
+
+                                                    return (
+                                                        <div key={j} style={getRowStyles(j)}>
+                                                            <div className={getClasses(columns[j])}>
+                                                                {value as any}
+                                                            </div>
+                                                        </div>
+                                                    )
+                                                })}
+                                            </div>
+                                        )
+                                    })}
+                                </div>
+                            </>
+                        )}
                     </>
                 )}
             </div>
