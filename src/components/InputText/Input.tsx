@@ -59,7 +59,7 @@ const InputText = ({
     const textAreaRef = useRef<HTMLTextAreaElement>(null)
 
     useEffect(() => {
-        if (value !== "" && !hasClicked.current) {
+        if (value !== "") {
             setOpen(true)
         }
 

@@ -1,11 +1,21 @@
 import { IBusiness } from "@/shared/interfaces/businesses/businesses.interfaces"
 import Table, { IColumn } from "../Components/Table/Table"
 import { useAdminBusiness } from "./useAdminBusinesses"
-import { useContext, useEffect, useRef } from "react"
+import { ReactElement, useContext, useEffect, useRef } from "react"
 import { AdminContext } from "../../Admin.context"
 import { formatPhoneNumber } from "@/shared/utils/phones"
+import EditIcon from "@/components/Icons/pen"
 
-interface IBusinessTable extends Omit<IBusiness, "phone_country_code" | "phone_number"> {}
+interface EditComponentProps {
+    onClick: () => any
+}
+
+interface IBusinessTable extends Omit<IBusiness, "phone_country_code" | "phone_number"> {
+    edit: {
+        Component: ({ onClick }: EditComponentProps) => ReactElement
+        props: EditComponentProps
+    }
+}
 
 const businessesTableColumns: IColumn<IBusinessTable>[] = [
     {
@@ -32,12 +42,23 @@ const businessesTableColumns: IColumn<IBusinessTable>[] = [
         dataType: "string",
         key: "full_phone_number",
     },
+    {
+        name: "",
+        sizePx: 30,
+        dataType: "component",
+        key: "edit",
+    },
 ]
 
 const Businesses = () => {
     const { getAllBusinesses } = useAdminBusiness()
 
-    const { adminBusinesses, isLoadingAdminBusinesses } = useContext(AdminContext)
+    const {
+        adminBusinesses,
+        isLoadingAdminBusinesses,
+        setIsOpenModalNewBusiness,
+        refBusinessToUpdate,
+    } = useContext(AdminContext)
 
     const controller_getAllBusinesses = useRef<boolean>(false)
 
@@ -52,6 +73,22 @@ const Businesses = () => {
         // eslint-disable-next-line
     }, [])
 
+    const editBusiness = (business: IBusiness): void => {
+        refBusinessToUpdate.current = business
+        setIsOpenModalNewBusiness(true)
+    }
+
+    const EditComponent = ({ onClick }: EditComponentProps): ReactElement => {
+        return (
+            <button
+                onClick={onClick}
+                className="bg-base-200 hover:bg-base-200-active transition-colors h-[25px] w-[25px] rounded-md flex justify-center items-center"
+            >
+                <EditIcon width="12.5" height="12.5" className="fill-slate-200" />
+            </button>
+        )
+    }
+
     const parseData = (): IBusinessTable[] => {
         const parsed: IBusinessTable[] = []
 
@@ -61,6 +98,14 @@ const Businesses = () => {
                 uid: adminBusinesses[i].uid,
                 full_phone_number: `+${adminBusinesses[i].phone_country_code} ${formatPhoneNumber(adminBusinesses[i].phone_number)}`,
                 name_id: adminBusinesses[i].name_id,
+                edit: {
+                    Component: EditComponent,
+                    props: {
+                        onClick: () => {
+                            editBusiness(adminBusinesses[i])
+                        },
+                    },
+                },
             })
         }
 

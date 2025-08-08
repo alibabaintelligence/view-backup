@@ -1,4 +1,4 @@
-import { createContext, Dispatch, SetStateAction, useState } from "react"
+import { createContext, Dispatch, RefObject, SetStateAction, useRef, useState } from "react"
 import Admin from "./Admin"
 import { TAdminDashboardTables, TAdminWindow } from "./Admin.types"
 import { IBusiness } from "@/shared/interfaces/businesses/businesses.interfaces"
@@ -22,6 +22,7 @@ interface IAdminContext {
     setLastFetchAdminBusinesses: Dispatch<SetStateAction<Date | null>>
     isOpenModalNewBusiness: boolean
     setIsOpenModalNewBusiness: Dispatch<SetStateAction<boolean>>
+    refBusinessToUpdate: RefObject<IBusiness | null>
 }
 
 const AdminContextWrapper = () => {
@@ -36,6 +37,7 @@ const AdminContextWrapper = () => {
     const [lastFetchAdminBusinesses, setLastFetchAdminBusinesses] = useState<Date | null>(null)
 
     const [isOpenModalNewBusiness, setIsOpenModalNewBusiness] = useState<boolean>(false)
+    const refBusinessToUpdate = useRef<IBusiness | null>(null)
 
     return (
         <AdminContext.Provider
@@ -54,6 +56,7 @@ const AdminContextWrapper = () => {
                 setLastFetchAdminBusinesses,
                 isOpenModalNewBusiness,
                 setIsOpenModalNewBusiness,
+                refBusinessToUpdate,
             }}
         >
             {createPortal(<ModalNewBusiness />, document.body)}

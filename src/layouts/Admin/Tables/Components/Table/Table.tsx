@@ -5,7 +5,7 @@ import TableSkeleton from "./Table.skeleton"
 export interface IColumn<T> {
     name: string
     sizePx: "flex" | number
-    dataType: "uid" | "string" | "number" | "boolean" | "list"
+    dataType: "uid" | "string" | "number" | "boolean" | "list" | "component"
     key: keyof T
 }
 
@@ -109,11 +109,21 @@ const Table = <T,>({ columns, rows, id, isLoading }: Props<T>): React.ReactEleme
                                                 {keys.map((key: keyof T, j: number) => {
                                                     const value: T[keyof T] = row[key]
                                                     const typeOfValue = columns[j].dataType
+                                                    const edit = (row as any).edit
 
                                                     return (
                                                         <div key={j} style={getRowStyles(j)}>
                                                             <div className={getClasses(columns[j])}>
-                                                                {value as any}
+                                                                {typeOfValue === "component" && (
+                                                                    <>
+                                                                        <edit.Component
+                                                                            {...edit.props}
+                                                                        />
+                                                                    </>
+                                                                )}
+                                                                {typeOfValue !== "component" && (
+                                                                    <>{value as any}</>
+                                                                )}
                                                             </div>
                                                         </div>
                                                     )

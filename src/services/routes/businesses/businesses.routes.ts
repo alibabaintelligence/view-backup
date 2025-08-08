@@ -178,3 +178,57 @@ export const newBusinessEndpoint: ENDPOINT<
         return res
     }
 }
+
+export interface IUpdateBusinessBody {
+    name_id: string
+    nickname: string
+    phone_country_code: string
+    phone_number: string
+    buid: string
+}
+export interface IUpdateBusinessData {
+    business: IBusiness
+}
+
+export const updateBusinessEndpoint: ENDPOINT<
+    IUpdateBusinessBody,
+    null,
+    IUpdateBusinessData | null
+> = async (param) => {
+    let res: ENDPOINT_RESPONSE<IUpdateBusinessData | null> = [null, null]
+    try {
+        if (!param) {
+            const error: Error = new Error("Error al actualizar el comercio")
+            res = [null, error]
+            return res
+        }
+
+        const { body } = param
+        if (!body) {
+            const error: Error = new Error("Error al actualizar el comercio")
+            res = [null, error]
+            return res
+        }
+
+        const axiosRes = await axios.put("/v1/business/update", body, {
+            headers: {
+                "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+            },
+        })
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        const data: IUpdateBusinessData = responseData.data
+
+        res = [data, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}

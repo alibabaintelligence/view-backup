@@ -1,6 +1,6 @@
 import PopUp from "@/components/PopUp/PopUp"
 import styles from "./ModalNewBusiness.module.css"
-import { useContext } from "react"
+import { useContext, useEffect } from "react"
 import InputText from "@/components/InputText/Input"
 import Button from "@/components/Button/Button"
 import CircleExclamationIcon from "@/components/Icons/circle-exclamation"
@@ -10,7 +10,8 @@ import DropDownSearch, { IValue } from "@/components/DropdownSearch/DropdownSear
 import { COUNTRY_CODE, countryCodes, countryCodesArray } from "@/shared/utils/country-code"
 
 const ModalNewBusiness = () => {
-    const { isOpenModalNewBusiness, setIsOpenModalNewBusiness } = useContext(AdminContext)
+    const { isOpenModalNewBusiness, setIsOpenModalNewBusiness, refBusinessToUpdate } =
+        useContext(AdminContext)
 
     const {
         onSubmit,
@@ -26,6 +27,8 @@ const ModalNewBusiness = () => {
         setIsLoading,
         onError,
         setOnError,
+        isModeUpdate,
+        setIsModeUpdate,
     } = useModalNewBusiness()
 
     const clear = (): void => {
@@ -35,7 +38,23 @@ const ModalNewBusiness = () => {
         setNewPhone("")
         setIsLoading(false)
         setOnError(null)
+        setIsModeUpdate(false)
+        refBusinessToUpdate.current = null
     }
+
+    const hydrateData = (): void => {
+        if (refBusinessToUpdate.current === null) return
+        setNewNameId(refBusinessToUpdate.current.name_id)
+        setNewName(refBusinessToUpdate.current.nickname)
+        setNewPhoneCountryCode(refBusinessToUpdate.current.phone_country_code)
+        setNewPhone(refBusinessToUpdate.current.phone_number)
+        setIsModeUpdate(true)
+    }
+
+    useEffect(() => {
+        if (!isOpenModalNewBusiness) return
+        hydrateData()
+    }, [isOpenModalNewBusiness])
 
     const getCodeObject = (): COUNTRY_CODE | null => {
         for (let i = 0; i < Object.keys(countryCodes).length; i++) {
@@ -66,7 +85,10 @@ const ModalNewBusiness = () => {
     return (
         <PopUp clear={clear} isOpen={isOpenModalNewBusiness} setIsOpen={setIsOpenModalNewBusiness}>
             <div className="flex flex-col gap-4 min-w-[400px] max-w-[400px]">
-                <div className="text-[1.2rem]">Nuevo comercio</div>
+                <div className="text-[1.2rem]">
+                    {isModeUpdate && "Editar comercio"}
+                    {!isModeUpdate && "Nuevo comercio"}
+                </div>
                 <form onSubmit={onSubmit} className="flex flex-col gap-4">
                     <InputText
                         required
@@ -180,7 +202,8 @@ const ModalNewBusiness = () => {
                         type="primary"
                         disabled={isDisabled()}
                     >
-                        Añadir comercio
+                        {isModeUpdate && "Editar"}
+                        {!isModeUpdate && "Añadir comercio"}
                     </Button>
                 </form>
             </div>
