@@ -67,9 +67,24 @@ const Container = () => {
                         }}
                     >
                         {messages.map((value: IMessage, index: number) => {
+                            const needToAddNewMsgsBanner: boolean =
+                                (currentConversation?.msgs_unread || 0) === index + 1
+                            const lastCharInPlurals: string =
+                                (currentConversation?.msgs_unread || 0) != 1 ? "s" : ""
+
                             return (
                                 <Fragment key={index}>
                                     <Message amIFirstOne={index === 0} msg={value} />
+                                    {needToAddNewMsgsBanner && (
+                                        <div className="w-full flex justify-center">
+                                            <div className="w-full h-[50px] flex items-center justify-center my-4 bg-base-300">
+                                                <div className="w-fit py-1 px-3 bg-base-200 rounded-full text-slate-200 text-[.8rem]">
+                                                    {currentConversation?.msgs_unread || 0} mensaje
+                                                    {lastCharInPlurals} no leído{lastCharInPlurals}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )}
                                 </Fragment>
                             )
                         })}

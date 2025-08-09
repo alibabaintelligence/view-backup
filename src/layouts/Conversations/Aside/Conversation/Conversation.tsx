@@ -5,6 +5,7 @@ import { formatPhoneNumber } from "@/shared/utils/phones"
 import { useContext } from "react"
 import { ConversationsContext } from "../../Conversations.context"
 import { useConversation } from "./useConversation"
+import { getCompleteDateForConversations } from "@/shared/utils/dates"
 
 interface Props {
     conversation: ICustomer
@@ -19,6 +20,7 @@ const Conversation = ({ conversation }: Props) => {
         setIsDevMode,
         pageChat,
         canFetchMoreMessages,
+        setConversations,
     } = useContext(ConversationsContext)
     const { getCustomerMessagesFromBusiness } = useConversation()
 
@@ -35,6 +37,22 @@ const Conversation = ({ conversation }: Props) => {
         pageChat.current = 0
         setIsDevMode(false)
         setCurrentConversation(conversation)
+        setConversations((prev) => {
+            const newC: ICustomer[] = []
+
+            for (let i = 0; i < prev.length; i++) {
+                if (prev[i].uid === conversation.uid) {
+                    newC.push({
+                        ...conversation,
+                        msgs_unread: 0,
+                    })
+                    continue
+                }
+                newC.push(prev[i])
+            }
+
+            return newC
+        })
         getCustomerMessagesFromBusiness(conversation)
     }
 
@@ -68,6 +86,9 @@ const Conversation = ({ conversation }: Props) => {
                     +{conversation.phone_country_code}{" "}
                     {formatPhoneNumber(conversation.phone_number)}
                 </div>
+            </div>
+            <div className="w-full flex gap-1 text-[.8rem] items-center">
+                {getCompleteDateForConversations(conversation.last_message_at).text}
             </div>
         </button>
     )
