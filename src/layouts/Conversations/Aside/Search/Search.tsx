@@ -3,12 +3,15 @@ import MagnifyingGlassIcon from "@/components/Icons/magnifying-glass"
 import styles from "./Search.module.css"
 import { ConversationsContext } from "../../Conversations.context"
 import { useConversations } from "../../useConversations"
+import { TIMER_SEARCH_CUSTOMERS_MILISECONDS } from "@/config/customers"
+import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
 
 const Search = () => {
     const [search, setSearch] = useState<string>("")
     const [isFocus, setIsFocus] = useState<boolean>(false)
 
-    const { pageConversations } = useContext(ConversationsContext)
+    const { pageConversations, isLoadingConversations } = useContext(ConversationsContext)
+    const { currentBusiness } = useContext(WrapperContext)
 
     const { getMyBusinessCustomers } = useConversations()
 
@@ -29,13 +32,24 @@ const Search = () => {
         const t = setTimeout(() => {
             clearTimeout(t)
             isTimerOn.current = false
+
+            if (isLoadingConversations) return
             if (currentSearchState.current !== lastSearchCountedToFetch.current) {
                 initTimer()
                 return
             }
             loadCustomersWithSearch()
-        }, 1000)
+        }, TIMER_SEARCH_CUSTOMERS_MILISECONDS)
     }
+
+    const clear = (): void => {
+        lastSearchCountedToFetch.current = ""
+        currentSearchState.current = ""
+        setIsFocus(false)
+        setSearch("")
+    }
+
+    useEffect(clear, [currentBusiness])
 
     return (
         <div className={styles.container}>
