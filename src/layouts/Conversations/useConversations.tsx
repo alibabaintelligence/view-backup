@@ -17,11 +17,8 @@ export const useConversations: IUseConversations = () => {
     const {
         setConversations,
         setIsLoadingConversations,
-        setMessages,
         setCurrentConversation,
-        setIsDevMode,
-        pageChat,
-        canFetchMoreMessages,
+        clearWhenChangeConversation,
     } = useContext(ConversationsContext)
 
     const getMyBusinessCustomers = () => {
@@ -29,11 +26,8 @@ export const useConversations: IUseConversations = () => {
 
         const doFetch = async (): Promise<void> => {
             setIsLoadingConversations(true)
-            setMessages([])
-            canFetchMoreMessages.current = false
-            pageChat.current = 0
             setCurrentConversation(null)
-            setIsDevMode(false)
+            clearWhenChangeConversation()
             const [data, error] = await getMyBusinessCustomersEndpoint({
                 urlArgs: {
                     buid: currentBusiness.uid,

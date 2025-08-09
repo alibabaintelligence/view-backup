@@ -28,6 +28,7 @@ interface IConversationsContext {
     canFetchMoreMessages: RefObject<boolean>
     isLoadingMoreMessages: boolean
     setIsLoadingMoreMessages: Dispatch<SetStateAction<boolean>>
+    clearWhenChangeConversation: () => void
 }
 
 const ConversationsContextWrapper = () => {
@@ -42,6 +43,13 @@ const ConversationsContextWrapper = () => {
     const [isOpenModalEditName, setIsOpenModalEditName] = useState<boolean>(false)
     const pageChat = useRef<number>(0)
     const canFetchMoreMessages = useRef<boolean>(false)
+
+    const clearWhenChangeConversation = () => {
+        setMessages([])
+        canFetchMoreMessages.current = false
+        pageChat.current = 0
+        setIsDevMode(false)
+    }
 
     return (
         <ConversationsContext.Provider
@@ -64,6 +72,7 @@ const ConversationsContextWrapper = () => {
                 canFetchMoreMessages,
                 isLoadingMoreMessages,
                 setIsLoadingMoreMessages,
+                clearWhenChangeConversation,
             }}
         >
             {createPortal(<ModalEditName />, document.body)}
