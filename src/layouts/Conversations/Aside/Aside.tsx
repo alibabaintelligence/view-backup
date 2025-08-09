@@ -27,15 +27,15 @@ const Aside = () => {
     useEffect(unLock, [conversations])
 
     return (
-        <aside
-            className={styles.aside}
-            onScroll={() => {
-                onScroll(refScroller, checkIfCanFetchMoreCustomers)
-            }}
-            ref={refScroller}
-        >
+        <aside className={styles.aside}>
             <Search />
-            <div className={styles.scroller}>
+            <div
+                ref={refScroller}
+                onScroll={() => {
+                    onScroll(refScroller, checkIfCanFetchMoreCustomers)
+                }}
+                className={styles.scroller}
+            >
                 {isLoadingConversations && <AsideSkeleton />}
                 {!isLoadingConversations && (
                     <>

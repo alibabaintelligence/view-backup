@@ -46,6 +46,7 @@ export interface IGetMyBusinessCustomersData {
 }
 export interface IGetMyBusinessCustomersArgs {
     buid: string
+    page: number
 }
 
 export const getMyBusinessCustomersEndpoint: ENDPOINT<
@@ -69,7 +70,11 @@ export const getMyBusinessCustomersEndpoint: ENDPOINT<
             return res
         }
 
+        const params = new URLSearchParams()
+        params.append("page", urlArgs.page.toString())
+
         const axiosRes = await axios.get(`/v1/business/customers/${urlArgs.buid}`, {
+            params,
             headers: {
                 "X-CSRF-TOKEN": getCookie("csrf_access_token"),
             },

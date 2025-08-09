@@ -68,6 +68,7 @@ export const useConversations: IUseConversations = () => {
             const [data, error] = await getMyBusinessCustomersEndpoint({
                 urlArgs: {
                     buid: currentBusiness.uid,
+                    page: pageConversations.current,
                 },
             })
             setIsLoadingConversations(false)
