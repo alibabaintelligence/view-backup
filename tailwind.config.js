@@ -13,6 +13,7 @@ module.exports = {
                 "base-400": "#0C0E1C",
                 "base-500": "#111725",
                 "base-600": "#37579C",
+                "pill-indigo-100": "#565184",
             },
         },
     },

@@ -8,8 +8,15 @@ import { IClient, TClientPrivileges } from "@/shared/interfaces/clients/clients.
 
 type TPillStatus = TClientPrivileges | "user"
 
+const MAP_PILL_STATUS = new Map<TPillStatus, string>()
+MAP_PILL_STATUS.set("superadmin", "superadmin")
+MAP_PILL_STATUS.set("user", "usuario")
+
 interface EditComponentProps {
     onClick: () => any
+}
+interface PillComponentProps {
+    pill: TPillStatus
 }
 
 interface IClientsTable
@@ -28,7 +35,10 @@ interface IClientsTable
         props: EditComponentProps
     }
     full_name: string
-    pill_status: TPillStatus
+    pill: {
+        Component: ({ pill }: PillComponentProps) => ReactElement
+        props: PillComponentProps
+    }
 }
 
 const businessesTableColumns: IColumn<IClientsTable>[] = [
@@ -41,8 +51,8 @@ const businessesTableColumns: IColumn<IClientsTable>[] = [
     {
         name: "Tipo",
         sizePx: 150,
-        dataType: "string",
-        key: "pill_status",
+        dataType: "component",
+        key: "pill",
     },
     {
         name: "Email",
@@ -105,6 +115,23 @@ const Clients = () => {
         )
     }
 
+    const PillComponent = ({ pill }: PillComponentProps): ReactElement => {
+        const getClasses = (): string => {
+            let classes = "rounded-full px-3 py-[2px]"
+
+            if (pill === "user") {
+                classes += " bg-slate-700"
+            }
+            if (pill === "superadmin") {
+                classes += " bg-pill-indigo-100"
+            }
+
+            return classes
+        }
+
+        return <div className={getClasses()}>{MAP_PILL_STATUS.get(pill)}</div>
+    }
+
     const getClientFullName = (client: IClient): string => {
         let name = ""
         name += client.first_name
@@ -136,7 +163,12 @@ const Clients = () => {
                 email: adminClients[i].email,
                 full_name: getClientFullName(adminClients[i]),
                 full_phone_number: `+${adminClients[i].phone_country_code} ${formatPhoneNumber(adminClients[i].phone_number)}`,
-                pill_status: getPillStatus(adminClients[i]),
+                pill: {
+                    Component: PillComponent,
+                    props: {
+                        pill: getPillStatus(adminClients[i]),
+                    },
+                },
                 edit: {
                     Component: EditComponent,
                     props: {

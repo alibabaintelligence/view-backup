@@ -110,17 +110,27 @@ const Table = <T,>({ columns, rows, id, isLoading }: Props<T>): React.ReactEleme
                                                     const value: T[keyof T] = row[key]
                                                     const typeOfValue = columns[j].dataType
                                                     const edit = (row as any).edit
+                                                    const pill = (row as any).pill
 
                                                     return (
                                                         <div key={j} style={getRowStyles(j)}>
                                                             <div className={getClasses(columns[j])}>
-                                                                {typeOfValue === "component" && (
-                                                                    <>
-                                                                        <edit.Component
-                                                                            {...edit.props}
-                                                                        />
-                                                                    </>
-                                                                )}
+                                                                {typeOfValue === "component" &&
+                                                                    key === "edit" && (
+                                                                        <>
+                                                                            <edit.Component
+                                                                                {...edit.props}
+                                                                            />
+                                                                        </>
+                                                                    )}
+                                                                {typeOfValue === "component" &&
+                                                                    key === "pill" && (
+                                                                        <>
+                                                                            <pill.Component
+                                                                                {...pill.props}
+                                                                            />
+                                                                        </>
+                                                                    )}
                                                                 {typeOfValue !== "component" && (
                                                                     <>{value as any}</>
                                                                 )}
