@@ -1,8 +1,8 @@
 import { logInEndpoint } from "@/services/routes/clients/clients.routes"
 import { Dispatch, FormEvent, SetStateAction, useContext, useState } from "react"
-import { WrapperContext } from "../Wrapper/Wrapper.context"
+import { WrapperContext } from "../../Wrapper/Wrapper.context"
 
-interface IUseAuthRes {
+interface IUseLogInRes {
     onSubmit: (e: FormEvent<HTMLFormElement>) => void
 
     email: string
@@ -13,11 +13,11 @@ interface IUseAuthRes {
     onErrorEmail: string | null
     onErrorPassword: string | null
 }
-interface IUseAuth {
-    (): IUseAuthRes
+interface IUseLogIn {
+    (): IUseLogInRes
 }
 
-export const useAuth: IUseAuth = () => {
+export const useLogIn: IUseLogIn = () => {
     const { setClient } = useContext(WrapperContext)
 
     const [email, setEmail] = useState<string>("")

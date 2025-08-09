@@ -13,13 +13,6 @@
     max-width: 400px;
 }
 
-.form {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-    margin: 50px 0;
-}
-
 @media screen and (max-width: 500px) {
     .card {
         box-shadow: none;
