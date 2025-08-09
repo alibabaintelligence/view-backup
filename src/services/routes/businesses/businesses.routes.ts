@@ -47,6 +47,7 @@ export interface IGetMyBusinessCustomersData {
 export interface IGetMyBusinessCustomersArgs {
     buid: string
     page: number
+    search: string
 }
 
 export const getMyBusinessCustomersEndpoint: ENDPOINT<
@@ -72,6 +73,7 @@ export const getMyBusinessCustomersEndpoint: ENDPOINT<
 
         const params = new URLSearchParams()
         params.append("page", urlArgs.page.toString())
+        params.append("search", urlArgs.search)
 
         const axiosRes = await axios.get(`/v1/business/customers/${urlArgs.buid}`, {
             params,

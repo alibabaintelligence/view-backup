@@ -10,7 +10,7 @@ import { MAX_NUMBER_OF_CUSTOMERS_PER_CALL } from "@/config/customers"
 import { ICustomer } from "@/shared/interfaces/businesses/businesses.interfaces"
 
 interface IUseConversationsRes {
-    getMyBusinessCustomers: () => void
+    getMyBusinessCustomers: (search?: string) => void
 }
 interface IUseConversations {
     (): IUseConversationsRes
@@ -54,7 +54,7 @@ export const useConversations: IUseConversations = () => {
         })
     }
 
-    const getMyBusinessCustomers = () => {
+    const getMyBusinessCustomers = (search: string = "") => {
         if (currentBusiness === null) return
 
         const doFetch = async (): Promise<void> => {
@@ -69,6 +69,7 @@ export const useConversations: IUseConversations = () => {
                 urlArgs: {
                     buid: currentBusiness.uid,
                     page: pageConversations.current,
+                    search,
                 },
             })
             setIsLoadingConversations(false)
