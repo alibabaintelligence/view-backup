@@ -4,10 +4,12 @@ import styles from "./Conversations.module.css"
 import { useConversations } from "./useConversations"
 import Frame from "./Frame/Frame"
 import { WrapperContext } from "../Wrapper/Wrapper.context"
+import { ConversationsContext } from "./Conversations.context"
 
 const Comments = () => {
     const { getMyBusinessCustomers } = useConversations()
     const { currentBusiness } = useContext(WrapperContext)
+    const { pageConversations } = useContext(ConversationsContext)
 
     const _controller_getMyBusinessCustomers = useRef<boolean>(false)
     const _controller_lastCurrentBusinessUid = useRef<string | null>(null)
@@ -23,6 +25,7 @@ const Comments = () => {
             _controller_lastCurrentBusinessUid.current = currentBusiness?.uid
         }
 
+        pageConversations.current = 0
         getMyBusinessCustomers()
         // eslint-disable-next-line
     }, [currentBusiness])

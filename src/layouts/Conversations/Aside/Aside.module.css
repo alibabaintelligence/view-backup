@@ -13,3 +13,17 @@
     @apply gap-2;
     overflow-y: auto;
 }
+.loading_more_wrapper {
+    width: 100%;
+    height: 60px;
+}
+.loading_more {
+    width: 100%;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+.loading_more > div {
+    transform: scale(0.5);
+}

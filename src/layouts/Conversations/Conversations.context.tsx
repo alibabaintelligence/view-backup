@@ -64,6 +64,7 @@ const ConversationsContextWrapper = () => {
         pageConversations.current = 0
         canFetchMoreConversations.current = false
         setCurrentConversation(null)
+        setConversations([])
     }
 
     return (

@@ -7,10 +7,16 @@ import { ConversationsContext } from "../Conversations.context"
 import { ICustomer } from "@/shared/interfaces/businesses/businesses.interfaces"
 import { useScroll } from "@/hooks/useScroll"
 import { useConversations } from "../useConversations"
+import Bounces from "@/components/Bounces/Bounces"
 
 const Aside = () => {
-    const { conversations, isLoadingConversations, pageConversations, canFetchMoreConversations } =
-        useContext(ConversationsContext)
+    const {
+        conversations,
+        isLoadingConversations,
+        pageConversations,
+        canFetchMoreConversations,
+        isLoadingMoreConversations,
+    } = useContext(ConversationsContext)
     const { onScroll, unLock } = useScroll()
     const { getMyBusinessCustomers } = useConversations()
 
@@ -51,6 +57,13 @@ const Aside = () => {
                                 </Fragment>
                             )
                         })}
+                        {isLoadingMoreConversations && (
+                            <div className={styles.loading_more_wrapper}>
+                                <div className={styles.loading_more}>
+                                    <Bounces />
+                                </div>
+                            </div>
+                        )}
                     </>
                 )}
             </div>
