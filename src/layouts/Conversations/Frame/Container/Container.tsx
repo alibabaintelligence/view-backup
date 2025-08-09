@@ -1,4 +1,4 @@
-import { Fragment, useContext, useEffect, useRef } from "react"
+import { Fragment, RefObject, useContext, useEffect, useRef } from "react"
 import styles from "./Container.module.css"
 import CustomChooseConversationIcon from "@/components/Icons/custom/choose-conversation"
 import { ConversationsContext } from "../../Conversations.context"
@@ -8,6 +8,42 @@ import Message from "./Message/Message"
 import { useScroll } from "@/hooks/useScroll"
 import { useConversation } from "../../Aside/Conversation/useConversation"
 import Bounces from "@/components/Bounces/Bounces"
+
+interface MsgsUnreadProps {
+    refContainerMessages: RefObject<HTMLDivElement | null>
+}
+
+const MsgsUnread = ({ refContainerMessages }: MsgsUnreadProps) => {
+    const { currentConversation } = useContext(ConversationsContext)
+
+    const refPositionedScroll = useRef<boolean>(false)
+    const refContainerMessagesUnread = useRef<HTMLDivElement | null>(null)
+
+    const positionScroll = (): void => {
+        if (refPositionedScroll.current) return
+        refPositionedScroll.current = true
+        if (refContainerMessagesUnread.current === null) return
+        if (refContainerMessages.current === null) return
+
+        const GAP = 50
+        refContainerMessages.current.scrollTop = refContainerMessagesUnread.current.offsetTop - GAP
+    }
+
+    useEffect(positionScroll, [])
+
+    const lastCharInPlurals: string = (currentConversation?.msgs_unread || 0) != 1 ? "s" : ""
+
+    return (
+        <div ref={refContainerMessagesUnread} className="w-full flex justify-center">
+            <div className="w-full h-[50px] flex items-center justify-center my-4 bg-base-300">
+                <div className="w-fit py-1 px-3 bg-base-200 rounded-full text-slate-200 text-[.8rem]">
+                    {currentConversation?.msgs_unread || 0} mensaje
+                    {lastCharInPlurals} no leído{lastCharInPlurals}
+                </div>
+            </div>
+        </div>
+    )
+}
 
 const Container = () => {
     const {
@@ -69,21 +105,12 @@ const Container = () => {
                         {messages.map((value: IMessage, index: number) => {
                             const needToAddNewMsgsBanner: boolean =
                                 (currentConversation?.msgs_unread || 0) === index + 1
-                            const lastCharInPlurals: string =
-                                (currentConversation?.msgs_unread || 0) != 1 ? "s" : ""
 
                             return (
                                 <Fragment key={index}>
                                     <Message amIFirstOne={index === 0} msg={value} />
                                     {needToAddNewMsgsBanner && (
-                                        <div className="w-full flex justify-center">
-                                            <div className="w-full h-[50px] flex items-center justify-center my-4 bg-base-300">
-                                                <div className="w-fit py-1 px-3 bg-base-200 rounded-full text-slate-200 text-[.8rem]">
-                                                    {currentConversation?.msgs_unread || 0} mensaje
-                                                    {lastCharInPlurals} no leído{lastCharInPlurals}
-                                                </div>
-                                            </div>
-                                        </div>
+                                        <MsgsUnread refContainerMessages={refContainerMessages} />
                                     )}
                                 </Fragment>
                             )

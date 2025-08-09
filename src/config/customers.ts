@@ -1,0 +1,1 @@
+export const MAX_NUMBER_OF_CUSTOMERS_PER_CALL = 100

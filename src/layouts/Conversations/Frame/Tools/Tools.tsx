@@ -46,7 +46,7 @@ const Tools = () => {
                         <div className="flex flex-col justify-between">
                             <div
                                 onClick={clickEditName}
-                                className="flex gap-[5px] items-center hover:bg-base-200 cursor-pointer px-[5px] ml-[-5px] rounded-[3px]"
+                                className="flex gap-[5px] items-center hover:bg-base-200 cursor-pointer px-[5px] ml-[-5px] rounded-[3px] w-fit"
                             >
                                 <div className="text-[.76rem] text-slate-200">
                                     {getCurrentConversationName()}
