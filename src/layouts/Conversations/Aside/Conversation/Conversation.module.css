@@ -1,0 +1,6 @@
+.name {
+    width: calc(100% - 30px);
+}
+.name_full {
+    width: calc(100%) !important;
+}

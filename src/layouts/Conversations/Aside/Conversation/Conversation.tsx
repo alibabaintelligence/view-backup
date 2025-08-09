@@ -1,3 +1,4 @@
+import styles from "./Conversation.module.css"
 import PhoneFlipIcon from "@/components/Icons/phone-flip"
 import { ICustomer } from "@/shared/interfaces/businesses/businesses.interfaces"
 import { formatPhoneNumber } from "@/shared/utils/phones"
@@ -47,8 +48,17 @@ const Conversation = ({ conversation }: Props) => {
             onClick={chooseConversation}
             className={`flex w-full flex-col p-2 bg-base-300 border-base-300 rounded-[6px] gap-2 items-start hover:bg-base-300-hover border hover:border-base-200-active ${isCurrentConversation() ? "!bg-base-200-active" : ""}`}
         >
-            <div className="text-[.8rem] truncate w-full pr-2 text-left text-slate-200">
-                {getName()}
+            <div className="w-full flex justify-between">
+                <div
+                    className={`text-[.8rem] truncate pr-2 text-left text-slate-200 ${styles.name} ${conversation.msgs_unread === 0 && styles.name_full}`}
+                >
+                    {getName()}
+                </div>
+                {conversation.msgs_unread > 0 && (
+                    <div className="min-w-[18px] px-[6px] w-fit h-[18px] bg-base-600 text-slate-100 rounded-full text-[.75rem] flex justify-center items-center">
+                        {conversation.msgs_unread}
+                    </div>
+                )}
             </div>
             <div className="w-full flex gap-1 items-center">
                 <div className="flex items-center">

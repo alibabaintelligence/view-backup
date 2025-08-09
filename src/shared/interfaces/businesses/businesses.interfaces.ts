@@ -12,4 +12,6 @@ export interface ICustomer {
     phone_country_code: string
     phone_number: string
     full_phone_number: string
+    msgs_unread: number
+    last_message_at: Date
 }
