@@ -44,16 +44,6 @@ const LogIn = () => {
                     Iniciar sesión
                 </Button>
             </form>
-            <div className="w-full flex flex-col gap-2 mt-[-30px]">
-                <div className="w-full flex items-center gap-2">
-                    <div className="w-[50%] h-[2px] bg-base-200"></div>
-                    <div className="text-base-200 text-[1rem]">O</div>
-                    <div className="w-[50%] h-[2px] bg-base-200"></div>
-                </div>
-                <Button type="outline" className="w-full mt-[10px]">
-                    Crear cuenta
-                </Button>
-            </div>
         </>
     )
 }
