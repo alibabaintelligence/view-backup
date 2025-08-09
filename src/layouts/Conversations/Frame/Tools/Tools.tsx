@@ -7,6 +7,7 @@ import styles from "./Tools.module.css"
 import { useContext } from "react"
 import { ConversationsContext } from "../../Conversations.context"
 import { formatPhoneNumber } from "@/shared/utils/phones"
+import { useConversation } from "../../Aside/Conversation/useConversation"
 
 const PlaceHolderSelectedCustomer = () => {
     return (
@@ -21,8 +22,17 @@ const PlaceHolderSelectedCustomer = () => {
 }
 
 const Tools = () => {
-    const { messages, currentConversation, isDevMode, setIsDevMode, setIsOpenModalEditName } =
-        useContext(ConversationsContext)
+    const {
+        messages,
+        currentConversation,
+        isDevMode,
+        setIsDevMode,
+        setIsOpenModalEditName,
+        clearWhenChangeConversation,
+        setCurrentConversation,
+    } = useContext(ConversationsContext)
+
+    const { getCustomerMessagesFromBusiness } = useConversation()
 
     const areToolsDisabled = messages.length === 0
 
@@ -34,6 +44,21 @@ const Tools = () => {
 
     const clickEditName = (): void => {
         setIsOpenModalEditName(true)
+    }
+
+    const refreshMsgs = (): void => {
+        if (currentConversation === null) return
+
+        clearWhenChangeConversation()
+        setCurrentConversation((prev) => {
+            if (prev === null) return null
+
+            return {
+                ...prev,
+                msgs_unread: 0,
+            }
+        })
+        getCustomerMessagesFromBusiness(currentConversation)
     }
 
     return (
@@ -86,6 +111,7 @@ const Tools = () => {
                     size="sm"
                     className={styles.refresh_btn}
                     disabled={areToolsDisabled}
+                    onClick={refreshMsgs}
                 >
                     <span className="flex items-center">
                         <RotateRightIcon
