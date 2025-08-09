@@ -7,7 +7,7 @@ import {
     IUpdateBusinessData,
     newBusinessEndpoint,
     updateBusinessEndpoint,
-} from "@/services/routes/businesses/businesses.routes"
+} from "@/services/routes/businesses/businesses.admin.routes"
 import { ENDPOINT_RESPONSE } from "@/shared/interfaces/endpoints.interfaces"
 
 interface IUseModalNewBusinessRes {

@@ -1,5 +1,5 @@
 import { MessagesContext } from "@/context/Messages.context"
-import { getAllBusinessesEndpoint } from "@/services/routes/businesses/businesses.routes"
+import { getAllBusinessesEndpoint } from "@/services/routes/businesses/businesses.admin.routes"
 import { useContext } from "react"
 import { AdminContext } from "../../Admin.context"
 

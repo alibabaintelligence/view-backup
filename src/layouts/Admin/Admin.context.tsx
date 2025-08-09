@@ -4,6 +4,7 @@ import { TAdminDashboardTables, TAdminWindow } from "./Admin.types"
 import { IBusiness } from "@/shared/interfaces/businesses/businesses.interfaces"
 import { createPortal } from "react-dom"
 import ModalNewBusiness from "./Tables/Modals/ModalNewBusiness/ModalNewBusiness"
+import { IClient } from "@/shared/interfaces/clients/clients.interfaces"
 
 export const AdminContext = createContext<IAdminContext>({} as IAdminContext)
 
@@ -23,6 +24,17 @@ interface IAdminContext {
     isOpenModalNewBusiness: boolean
     setIsOpenModalNewBusiness: Dispatch<SetStateAction<boolean>>
     refBusinessToUpdate: RefObject<IBusiness | null>
+    adminClients: IClient[]
+    setAdminClients: Dispatch<SetStateAction<IClient[]>>
+    isLoadingAdminClients: boolean
+    setIsLoadingAdminClients: Dispatch<SetStateAction<boolean>>
+    isLoadingMoreAdminClients: boolean
+    setIsLoadingMoreAdminClients: Dispatch<SetStateAction<boolean>>
+    lastFetchAdminClients: Date | null
+    setLastFetchAdminClients: Dispatch<SetStateAction<Date | null>>
+    isOpenModalNewClient: boolean
+    setIsOpenModalNewClient: Dispatch<SetStateAction<boolean>>
+    refClientToUpdate: RefObject<IClient | null>
 }
 
 const AdminContextWrapper = () => {
@@ -33,11 +45,16 @@ const AdminContextWrapper = () => {
     const [adminBusinesses, setAdminBusinesses] = useState<IBusiness[]>([])
     const [isLoadingAdminBusinesses, setIsLoadingAdminBusinesses] = useState<boolean>(true)
     const [isLoadingMoreAdminBusinesses, setIsLoadingMoreAdminBusinesses] = useState<boolean>(false)
-
     const [lastFetchAdminBusinesses, setLastFetchAdminBusinesses] = useState<Date | null>(null)
-
     const [isOpenModalNewBusiness, setIsOpenModalNewBusiness] = useState<boolean>(false)
     const refBusinessToUpdate = useRef<IBusiness | null>(null)
+
+    const [adminClients, setAdminClients] = useState<IClient[]>([])
+    const [isLoadingAdminClients, setIsLoadingAdminClients] = useState<boolean>(true)
+    const [isLoadingMoreAdminClients, setIsLoadingMoreAdminClients] = useState<boolean>(false)
+    const [lastFetchAdminClients, setLastFetchAdminClients] = useState<Date | null>(null)
+    const [isOpenModalNewClient, setIsOpenModalNewClient] = useState<boolean>(false)
+    const refClientToUpdate = useRef<IClient | null>(null)
 
     return (
         <AdminContext.Provider
@@ -57,6 +74,17 @@ const AdminContextWrapper = () => {
                 isOpenModalNewBusiness,
                 setIsOpenModalNewBusiness,
                 refBusinessToUpdate,
+                adminClients,
+                setAdminClients,
+                isLoadingAdminClients,
+                setIsLoadingAdminClients,
+                isLoadingMoreAdminClients,
+                setIsLoadingMoreAdminClients,
+                lastFetchAdminClients,
+                setLastFetchAdminClients,
+                isOpenModalNewClient,
+                setIsOpenModalNewClient,
+                refClientToUpdate,
             }}
         >
             {createPortal(<ModalNewBusiness />, document.body)}
