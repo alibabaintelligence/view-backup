@@ -26,9 +26,25 @@ export const useConversation: IUseConversation = () => {
         pageChat,
         canFetchMoreMessages,
         setIsLoadingMoreMessages,
+        refMessageUidOfLastRefresh,
+        setCurrentConversation,
     } = useContext(ConversationsContext)
 
     const mergeSmartMessages = (data: IGetCustomerMessagesFromBusinessData): void => {
+        let msgsInFrontOfLastMsgRefresh: number = 0
+        const setOfUids = new Set<string>()
+
+        for (let i = 0; i < data.messages.length; i++) {
+            if (setOfUids.has(data.messages[i].uid)) continue
+
+            if (refMessageUidOfLastRefresh.current !== null) {
+                if (data.messages[i].uid === refMessageUidOfLastRefresh.current) {
+                    msgsInFrontOfLastMsgRefresh = i
+                }
+            }
+            setOfUids.add(data.messages[i].uid)
+        }
+
         setMessages((prev) => {
             const newMsgs: IMessage[] = []
 
@@ -43,12 +59,22 @@ export const useConversation: IUseConversation = () => {
 
             for (let i = 0; i < data.messages.length; i++) {
                 if (setOfUids.has(data.messages[i].uid)) continue
-
                 setOfUids.add(data.messages[i].uid)
                 newMsgs.push(data.messages[i])
             }
 
             return newMsgs
+        })
+
+        refMessageUidOfLastRefresh.current = null
+
+        if (msgsInFrontOfLastMsgRefresh === 0) return
+        setCurrentConversation((prev) => {
+            if (prev === null) return null
+            return {
+                ...prev,
+                msgs_unread: msgsInFrontOfLastMsgRefresh,
+            }
         })
     }
 

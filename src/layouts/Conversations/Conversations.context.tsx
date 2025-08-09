@@ -34,6 +34,7 @@ interface IConversationsContext {
     pageConversations: RefObject<number>
     canFetchMoreConversations: RefObject<boolean>
     clearWhenChangeBusiness: () => void
+    refMessageUidOfLastRefresh: RefObject<string | null>
 }
 
 const ConversationsContextWrapper = () => {
@@ -52,11 +53,13 @@ const ConversationsContextWrapper = () => {
 
     const pageConversations = useRef<number>(0)
     const canFetchMoreConversations = useRef<boolean>(false)
+    const refMessageUidOfLastRefresh = useRef<string | null>(null)
 
     const clearWhenChangeConversation = () => {
         setMessages([])
         canFetchMoreMessages.current = false
         pageChat.current = 0
+        refMessageUidOfLastRefresh.current = null
         setIsDevMode(false)
     }
 
@@ -94,6 +97,7 @@ const ConversationsContextWrapper = () => {
                 pageConversations,
                 canFetchMoreConversations,
                 clearWhenChangeBusiness,
+                refMessageUidOfLastRefresh,
             }}
         >
             {createPortal(<ModalEditName />, document.body)}

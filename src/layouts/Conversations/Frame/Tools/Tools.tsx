@@ -8,6 +8,7 @@ import { useContext } from "react"
 import { ConversationsContext } from "../../Conversations.context"
 import { formatPhoneNumber } from "@/shared/utils/phones"
 import { useConversation } from "../../Aside/Conversation/useConversation"
+import { ICustomer } from "@/shared/interfaces/businesses/businesses.interfaces"
 
 const PlaceHolderSelectedCustomer = () => {
     return (
@@ -30,6 +31,7 @@ const Tools = () => {
         setIsOpenModalEditName,
         clearWhenChangeConversation,
         setCurrentConversation,
+        refMessageUidOfLastRefresh,
     } = useContext(ConversationsContext)
 
     const { getCustomerMessagesFromBusiness } = useConversation()
@@ -49,7 +51,9 @@ const Tools = () => {
     const refreshMsgs = (): void => {
         if (currentConversation === null) return
 
+        const aux: string | null = messages.length === 0 ? null : messages[0].uid
         clearWhenChangeConversation()
+        refMessageUidOfLastRefresh.current = aux
         setCurrentConversation((prev) => {
             if (prev === null) return null
 
