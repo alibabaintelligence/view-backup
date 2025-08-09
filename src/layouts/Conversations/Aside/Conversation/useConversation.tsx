@@ -30,7 +30,7 @@ export const useConversation: IUseConversation = () => {
 
     const mergeSmartMessages = (data: IGetCustomerMessagesFromBusinessData): void => {
         setMessages((prev) => {
-            const newMesgs: IMessage[] = []
+            const newMsgs: IMessage[] = []
 
             const setOfUids = new Set<string>()
 
@@ -38,17 +38,17 @@ export const useConversation: IUseConversation = () => {
                 if (setOfUids.has(prev[i].uid)) continue
 
                 setOfUids.add(prev[i].uid)
-                newMesgs.push(prev[i])
+                newMsgs.push(prev[i])
             }
 
             for (let i = 0; i < data.messages.length; i++) {
                 if (setOfUids.has(data.messages[i].uid)) continue
 
                 setOfUids.add(data.messages[i].uid)
-                newMesgs.push(data.messages[i])
+                newMsgs.push(data.messages[i])
             }
 
-            return newMesgs
+            return newMsgs
         })
     }
 

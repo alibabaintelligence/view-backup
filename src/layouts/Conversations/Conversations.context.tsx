@@ -29,6 +29,11 @@ interface IConversationsContext {
     isLoadingMoreMessages: boolean
     setIsLoadingMoreMessages: Dispatch<SetStateAction<boolean>>
     clearWhenChangeConversation: () => void
+    isLoadingMoreConversations: boolean
+    setIsLoadingMoreConversations: Dispatch<SetStateAction<boolean>>
+    pageConversations: RefObject<number>
+    canFetchMoreConversations: RefObject<boolean>
+    clearWhenChangeBusiness: () => void
 }
 
 const ConversationsContextWrapper = () => {
@@ -36,6 +41,7 @@ const ConversationsContextWrapper = () => {
     const [messages, setMessages] = useState<IMessage[]>([])
     const [currentConversation, setCurrentConversation] = useState<ICustomer | null>(null)
     const [isLoadingConversations, setIsLoadingConversations] = useState<boolean>(true)
+    const [isLoadingMoreConversations, setIsLoadingMoreConversations] = useState<boolean>(false)
     const [isLoadingMessages, setIsLoadingMessages] = useState<boolean>(false)
     const [isLoadingMoreMessages, setIsLoadingMoreMessages] = useState<boolean>(false)
     const [isDevMode, setIsDevMode] = useState<boolean>(false)
@@ -44,11 +50,20 @@ const ConversationsContextWrapper = () => {
     const pageChat = useRef<number>(0)
     const canFetchMoreMessages = useRef<boolean>(false)
 
+    const pageConversations = useRef<number>(0)
+    const canFetchMoreConversations = useRef<boolean>(false)
+
     const clearWhenChangeConversation = () => {
         setMessages([])
         canFetchMoreMessages.current = false
         pageChat.current = 0
         setIsDevMode(false)
+    }
+
+    const clearWhenChangeBusiness = () => {
+        pageConversations.current = 0
+        canFetchMoreConversations.current = false
+        setCurrentConversation(null)
     }
 
     return (
@@ -73,6 +88,11 @@ const ConversationsContextWrapper = () => {
                 isLoadingMoreMessages,
                 setIsLoadingMoreMessages,
                 clearWhenChangeConversation,
+                isLoadingMoreConversations,
+                setIsLoadingMoreConversations,
+                pageConversations,
+                canFetchMoreConversations,
+                clearWhenChangeBusiness,
             }}
         >
             {createPortal(<ModalEditName />, document.body)}

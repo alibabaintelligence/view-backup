@@ -1,16 +1,39 @@
-import { Fragment, useContext } from "react"
+import { Fragment, useContext, useEffect, useRef } from "react"
 import styles from "./Aside.module.css"
 import AsideSkeleton from "./Aside.skeleton"
 import Conversation from "./Conversation/Conversation"
 import Search from "./Search/Search"
 import { ConversationsContext } from "../Conversations.context"
 import { ICustomer } from "@/shared/interfaces/businesses/businesses.interfaces"
+import { useScroll } from "@/hooks/useScroll"
+import { useConversations } from "../useConversations"
 
 const Aside = () => {
-    const { conversations, isLoadingConversations } = useContext(ConversationsContext)
+    const { conversations, isLoadingConversations, pageConversations, canFetchMoreConversations } =
+        useContext(ConversationsContext)
+    const { onScroll, unLock } = useScroll()
+    const { getMyBusinessCustomers } = useConversations()
+
+    const refScroller = useRef<HTMLDivElement | null>(null)
+
+    const checkIfCanFetchMoreCustomers = (): void => {
+        if (!canFetchMoreConversations.current) return
+        pageConversations.current = pageConversations.current + 1
+
+        // Fetch
+        getMyBusinessCustomers()
+    }
+
+    useEffect(unLock, [conversations])
 
     return (
-        <aside className={styles.aside}>
+        <aside
+            className={styles.aside}
+            onScroll={() => {
+                onScroll(refScroller, checkIfCanFetchMoreCustomers)
+            }}
+            ref={refScroller}
+        >
             <Search />
             <div className={styles.scroller}>
                 {isLoadingConversations && <AsideSkeleton />}
