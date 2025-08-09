@@ -83,7 +83,7 @@ const businessesTableColumns: IColumn<IClientsTable>[] = [
 const Clients = () => {
     const { getAllClients } = useAdminClients()
 
-    const { adminClients, isLoadingAdminClients, setIsOpenModalNewClient, refClientToUpdate } =
+    const { adminClients, isLoadingAdminClients, setIsOpenModalEditClient, refClientToUpdate } =
         useContext(AdminContext)
 
     const controller_getAllClients = useRef<boolean>(false)
@@ -101,7 +101,7 @@ const Clients = () => {
 
     const editClient = (client: IClient): void => {
         refClientToUpdate.current = client
-        setIsOpenModalNewClient(true)
+        setIsOpenModalEditClient(true)
     }
 
     const EditComponent = ({ onClick }: EditComponentProps): ReactElement => {

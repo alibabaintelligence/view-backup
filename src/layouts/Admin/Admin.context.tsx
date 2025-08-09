@@ -5,6 +5,7 @@ import { IBusiness } from "@/shared/interfaces/businesses/businesses.interfaces"
 import { createPortal } from "react-dom"
 import ModalNewBusiness from "./Tables/Modals/ModalNewBusiness/ModalNewBusiness"
 import { IClient } from "@/shared/interfaces/clients/clients.interfaces"
+import ModalEditClient from "./Tables/Modals/ModalEditClient/ModalEditClient"
 
 export const AdminContext = createContext<IAdminContext>({} as IAdminContext)
 
@@ -32,8 +33,8 @@ interface IAdminContext {
     setIsLoadingMoreAdminClients: Dispatch<SetStateAction<boolean>>
     lastFetchAdminClients: Date | null
     setLastFetchAdminClients: Dispatch<SetStateAction<Date | null>>
-    isOpenModalNewClient: boolean
-    setIsOpenModalNewClient: Dispatch<SetStateAction<boolean>>
+    isOpenModalEditClient: boolean
+    setIsOpenModalEditClient: Dispatch<SetStateAction<boolean>>
     refClientToUpdate: RefObject<IClient | null>
 }
 
@@ -53,7 +54,7 @@ const AdminContextWrapper = () => {
     const [isLoadingAdminClients, setIsLoadingAdminClients] = useState<boolean>(true)
     const [isLoadingMoreAdminClients, setIsLoadingMoreAdminClients] = useState<boolean>(false)
     const [lastFetchAdminClients, setLastFetchAdminClients] = useState<Date | null>(null)
-    const [isOpenModalNewClient, setIsOpenModalNewClient] = useState<boolean>(false)
+    const [isOpenModalEditClient, setIsOpenModalEditClient] = useState<boolean>(false)
     const refClientToUpdate = useRef<IClient | null>(null)
 
     return (
@@ -82,12 +83,13 @@ const AdminContextWrapper = () => {
                 setIsLoadingMoreAdminClients,
                 lastFetchAdminClients,
                 setLastFetchAdminClients,
-                isOpenModalNewClient,
-                setIsOpenModalNewClient,
+                isOpenModalEditClient,
+                setIsOpenModalEditClient,
                 refClientToUpdate,
             }}
         >
             {createPortal(<ModalNewBusiness />, document.body)}
+            {createPortal(<ModalEditClient />, document.body)}
             <Admin />
         </AdminContext.Provider>
     )
