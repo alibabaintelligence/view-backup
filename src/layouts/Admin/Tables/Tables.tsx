@@ -90,23 +90,25 @@ const Tables = () => {
                         </span>
                         <span>Actualizar</span>
                     </Button>
-                    <Button
-                        type="primary"
-                        size="sm"
-                        className={`${styles.new_btn} w-[111px] h-[33px]`}
-                        onClick={() => {
-                            setIsOpenModalNewBusiness(true)
-                        }}
-                    >
-                        <span className="flex items-center">
-                            <PlusIcon
-                                width="15"
-                                height="15"
-                                className="fill-slate-200 transition-colors"
-                            />
-                        </span>
-                        <span>Nuevo</span>
-                    </Button>
+                    {dashboardSelectedTable === "businesses" && (
+                        <Button
+                            type="primary"
+                            size="sm"
+                            className={`${styles.new_btn} w-[111px] h-[33px]`}
+                            onClick={() => {
+                                setIsOpenModalNewBusiness(true)
+                            }}
+                        >
+                            <span className="flex items-center">
+                                <PlusIcon
+                                    width="15"
+                                    height="15"
+                                    className="fill-slate-200 transition-colors"
+                                />
+                            </span>
+                            <span>Nuevo</span>
+                        </Button>
+                    )}
                 </div>
             </div>
             <div className={styles.wrapper}>
