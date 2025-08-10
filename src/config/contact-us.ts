@@ -1,1 +1,0 @@
-export const CONTACT_PHONE = "+524423723456"
