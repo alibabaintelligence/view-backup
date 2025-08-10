@@ -29,12 +29,14 @@ const businessesTableColumns: IColumn<IBusinessTable>[] = [
         sizePx: "flex",
         dataType: "string",
         key: "name_id",
+        minSizePx: 208,
     },
     {
         name: "Nombre",
         sizePx: "flex",
         dataType: "string",
         key: "nickname",
+        minSizePx: 208,
     },
     {
         name: "Teléfono",

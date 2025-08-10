@@ -5,6 +5,7 @@ import TableSkeleton from "./Table.skeleton"
 export interface IColumn<T> {
     name: string
     sizePx: "flex" | number
+    minSizePx?: null | number
     dataType: "uid" | "string" | "number" | "boolean" | "list" | "component"
     key: keyof T
 }
@@ -24,6 +25,7 @@ const Table = <T,>({ columns, rows, id, isLoading }: Props<T>): React.ReactEleme
         if (columns[i].sizePx === "flex")
             return {
                 flex: `1 1 0%`,
+                minWidth: columns[i].minSizePx !== null ? columns[i].minSizePx : 0,
                 paddingLeft: i === 0 ? "10px" : "0",
             }
 
@@ -63,7 +65,7 @@ const Table = <T,>({ columns, rows, id, isLoading }: Props<T>): React.ReactEleme
     }, [])
 
     const getClasses = (col: IColumn<T>): string => {
-        let classes = "text-[.9rem] w-fit"
+        let classes = "text-[.9rem] w-fit break-all"
 
         if (col.dataType === "uid")
             classes += " text-slate-200 bg-slate-800 !text-[.8rem] font-mono py-1 px-3 rounded-md"
