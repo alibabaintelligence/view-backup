@@ -9,6 +9,7 @@ import Businesses from "./Businesses/Businesses"
 import Clients from "./Clients/Clients"
 import { useAdminBusiness } from "./Businesses/useAdminBusinesses"
 import { getCompleteDate } from "@/shared/utils/dates"
+import { useAdminClients } from "./Clients/useAdminClients"
 
 const Tables = () => {
     const {
@@ -17,14 +18,21 @@ const Tables = () => {
         setDashboardSelectedTable,
         isLoadingMoreAdminBusinesses,
         lastFetchAdminBusinesses,
+        lastFetchAdminClients,
         setIsOpenModalNewBusiness,
+        isLoadingMoreAdminClients,
     } = useContext(AdminContext)
 
     const { getAllBusinesses } = useAdminBusiness()
+    const { getAllClients } = useAdminClients()
 
     const refreshData = () => {
         if (dashboardSelectedTable === "businesses") {
             getAllBusinesses(true)
+            return
+        }
+        if (dashboardSelectedTable === "clients") {
+            getAllClients(true)
             return
         }
     }
@@ -74,8 +82,13 @@ const Tables = () => {
                                 * Última actualización: {getCompleteDate(lastFetchAdminBusinesses)}
                             </div>
                         )}
+                    {lastFetchAdminClients !== null && dashboardSelectedTable === "clients" && (
+                        <div className="text-slate-400 text-[.8rem] flex items-center">
+                            * Última actualización: {getCompleteDate(lastFetchAdminClients)}
+                        </div>
+                    )}
                     <Button
-                        isLoading={isLoadingMoreAdminBusinesses}
+                        isLoading={isLoadingMoreAdminBusinesses || isLoadingMoreAdminClients}
                         type="outline"
                         size="sm"
                         className={`${styles.refresh_btn} w-[111px] h-[33px]`}
