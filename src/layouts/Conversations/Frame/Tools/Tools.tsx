@@ -31,7 +31,7 @@ const Tools = () => {
         setIsOpenModalEditName,
         clearWhenChangeConversation,
         setCurrentConversation,
-        refMessageUidOfLastRefresh,
+        currentConversationRef,
     } = useContext(ConversationsContext)
 
     const { getCustomerMessagesFromBusiness } = useConversation()
@@ -50,18 +50,17 @@ const Tools = () => {
 
     const refreshMsgs = (): void => {
         if (currentConversation === null) return
-
-        const aux: string | null = messages.length === 0 ? null : messages[0].uid
         clearWhenChangeConversation()
-        refMessageUidOfLastRefresh.current = aux
-        setCurrentConversation((prev) => {
-            if (prev === null) return null
 
-            return {
-                ...prev,
+        let newCRef: ICustomer | null = null
+        if (currentConversationRef.current !== null) {
+            newCRef = {
+                ...currentConversationRef.current,
                 msgs_unread: 0,
             }
-        })
+        }
+        currentConversationRef.current = newCRef
+        setCurrentConversation(newCRef)
         getCustomerMessagesFromBusiness(currentConversation)
     }
 

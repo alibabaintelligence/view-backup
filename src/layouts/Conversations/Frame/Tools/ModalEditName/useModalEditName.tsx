@@ -28,6 +28,7 @@ export const useModalEditName: IUseModalEditName = () => {
         setConversations,
         setIsOpenModalEditName,
         setCurrentConversation,
+        currentConversationRef,
     } = useContext(ConversationsContext)
     const [onError, setOnError] = useState<string | null>(null)
 
@@ -82,6 +83,7 @@ export const useModalEditName: IUseModalEditName = () => {
 
                 return newConversations
             })
+            currentConversationRef.current = data.customer
             setCurrentConversation(data.customer)
             addToastrMsg("Nombre actualizado con éxito", "success")
             setIsOpenModalEditName(false)

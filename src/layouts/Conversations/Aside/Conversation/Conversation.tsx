@@ -18,6 +18,7 @@ const Conversation = ({ conversation }: Props) => {
         isLoadingMessages,
         clearWhenChangeConversation,
         setConversations,
+        currentConversationRef,
     } = useContext(ConversationsContext)
     const { getCustomerMessagesFromBusiness } = useConversation()
 
@@ -31,6 +32,7 @@ const Conversation = ({ conversation }: Props) => {
         if (isLoadingMessages) return
         clearWhenChangeConversation()
         setCurrentConversation(conversation)
+        currentConversationRef.current = conversation
         setConversations((prev) => {
             const newC: ICustomer[] = []
 

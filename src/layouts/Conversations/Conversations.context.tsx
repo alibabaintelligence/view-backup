@@ -34,13 +34,14 @@ interface IConversationsContext {
     pageConversations: RefObject<number>
     canFetchMoreConversations: RefObject<boolean>
     clearWhenChangeBusiness: () => void
-    refMessageUidOfLastRefresh: RefObject<string | null>
+    currentConversationRef: RefObject<ICustomer | null>
 }
 
 const ConversationsContextWrapper = () => {
     const [conversations, setConversations] = useState<ICustomer[]>([])
     const [messages, setMessages] = useState<IMessage[]>([])
     const [currentConversation, setCurrentConversation] = useState<ICustomer | null>(null)
+    const currentConversationRef = useRef<ICustomer | null>(null)
     const [isLoadingConversations, setIsLoadingConversations] = useState<boolean>(true)
     const [isLoadingMoreConversations, setIsLoadingMoreConversations] = useState<boolean>(false)
     const [isLoadingMessages, setIsLoadingMessages] = useState<boolean>(false)
@@ -53,13 +54,11 @@ const ConversationsContextWrapper = () => {
 
     const pageConversations = useRef<number>(0)
     const canFetchMoreConversations = useRef<boolean>(false)
-    const refMessageUidOfLastRefresh = useRef<string | null>(null)
 
     const clearWhenChangeConversation = () => {
         setMessages([])
         canFetchMoreMessages.current = false
         pageChat.current = 0
-        refMessageUidOfLastRefresh.current = null
         setIsDevMode(false)
     }
 
@@ -67,6 +66,7 @@ const ConversationsContextWrapper = () => {
         pageConversations.current = 0
         canFetchMoreConversations.current = false
         setCurrentConversation(null)
+        currentConversationRef.current = null
         setConversations([])
     }
 
@@ -97,7 +97,7 @@ const ConversationsContextWrapper = () => {
                 pageConversations,
                 canFetchMoreConversations,
                 clearWhenChangeBusiness,
-                refMessageUidOfLastRefresh,
+                currentConversationRef,
             }}
         >
             {createPortal(<ModalEditName />, document.body)}

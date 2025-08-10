@@ -26,23 +26,31 @@ export const useConversation: IUseConversation = () => {
         pageChat,
         canFetchMoreMessages,
         setIsLoadingMoreMessages,
-        refMessageUidOfLastRefresh,
         setCurrentConversation,
+        setConversations,
+        currentConversationRef,
     } = useContext(ConversationsContext)
 
     const mergeSmartMessages = (data: IGetCustomerMessagesFromBusinessData): void => {
         let msgsInFrontOfLastMsgRefresh: number = 0
+        let maxLastMessageAtOfNewMsgs: Date | null = null
         const setOfUids = new Set<string>()
 
         for (let i = 0; i < data.messages.length; i++) {
             if (setOfUids.has(data.messages[i].uid)) continue
 
-            if (refMessageUidOfLastRefresh.current !== null) {
-                if (data.messages[i].uid === refMessageUidOfLastRefresh.current) {
-                    msgsInFrontOfLastMsgRefresh = i
+            if (currentConversationRef.current !== null) {
+                if (data.messages[i].cat > currentConversationRef.current.last_message_at) {
+                    msgsInFrontOfLastMsgRefresh = msgsInFrontOfLastMsgRefresh + 1
                 }
             }
             setOfUids.add(data.messages[i].uid)
+
+            if (maxLastMessageAtOfNewMsgs === null) {
+                maxLastMessageAtOfNewMsgs = data.messages[i].cat
+            } else if (data.messages[i].cat > maxLastMessageAtOfNewMsgs) {
+                maxLastMessageAtOfNewMsgs = data.messages[i].cat
+            }
         }
 
         setMessages((prev) => {
@@ -66,15 +74,51 @@ export const useConversation: IUseConversation = () => {
             return newMsgs
         })
 
-        refMessageUidOfLastRefresh.current = null
+        let newCRef: ICustomer | null = null
 
-        if (msgsInFrontOfLastMsgRefresh === 0) return
-        setCurrentConversation((prev) => {
-            if (prev === null) return null
-            return {
-                ...prev,
-                msgs_unread: msgsInFrontOfLastMsgRefresh,
+        let newLastMsgAt: any = null
+
+        if (maxLastMessageAtOfNewMsgs === null) {
+            newLastMsgAt = (currentConversationRef.current as any).last_message_at
+        } else if (
+            maxLastMessageAtOfNewMsgs > (currentConversationRef.current as any).last_message_at
+        ) {
+            newLastMsgAt = maxLastMessageAtOfNewMsgs
+        } else {
+            newLastMsgAt = (currentConversationRef.current as any).last_message_at
+        }
+
+        if (currentConversationRef.current !== null) {
+            newCRef = {
+                ...currentConversationRef.current,
+                msgs_unread:
+                    msgsInFrontOfLastMsgRefresh + currentConversationRef.current.msgs_unread,
+                last_message_at: newLastMsgAt,
             }
+        }
+
+        currentConversationRef.current = newCRef
+
+        setCurrentConversation(newCRef)
+        setConversations((prev) => {
+            const newC: ICustomer[] = []
+            const setOfUids = new Set<string>()
+
+            for (let i = 0; i < prev.length; i++) {
+                if (setOfUids.has(prev[i].uid)) continue
+                setOfUids.add(prev[i].uid)
+
+                if (prev[i].uid === currentConversationRef.current?.uid) {
+                    newC.push({
+                        ...prev[i],
+                        last_message_at: newLastMsgAt,
+                    })
+                    continue
+                }
+                newC.push(prev[i])
+            }
+
+            return newC
         })
     }
 
