@@ -1,6 +1,7 @@
 import { ILog } from "@/shared/interfaces/messages/messages.interfaces"
 import styles from "./Log.module.css"
 import { useEffect, useState } from "react"
+import JSONRenderer from "./JSONRenderer/JSONRenderer"
 
 interface Props {
     log: ILog
@@ -32,7 +33,11 @@ const Log = ({ log, clickOnLog }: Props) => {
                 {log.type === "system" && <span className={styles.log_sys}>SYSTEM</span>}
                 <span className="text-[.9rem] truncate text-slate-200">{log.title}</span>
             </div>
-            {open && <div className={styles.log_body}>{log.body}</div>}
+            {open && (
+                <div className={styles.log_body}>
+                    <JSONRenderer>{log.body || ""}</JSONRenderer>
+                </div>
+            )}
         </div>
     )
 }
