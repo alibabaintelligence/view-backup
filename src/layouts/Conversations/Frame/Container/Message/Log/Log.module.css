@@ -42,4 +42,5 @@
     @apply text-slate-200;
     @apply whitespace-pre-wrap;
     font-family: monospace;
+    overflow-x: auto;
 }
