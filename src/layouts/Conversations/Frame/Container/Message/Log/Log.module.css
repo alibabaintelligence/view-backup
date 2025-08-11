@@ -26,9 +26,9 @@
 .log_clickeable {
     display: flex;
     @apply gap-2;
-    align-items: center;
     padding: 5px;
     border-radius: 6px;
+    padding-right: 10px;
 }
 .log_yes_click {
     @apply hover:bg-base-400;

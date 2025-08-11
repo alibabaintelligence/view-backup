@@ -88,13 +88,19 @@ const Message = ({ msg, amIFirstOne }: Props) => {
                     )}
                     {!zeroLogs && (
                         <>
-                            {msg.logs.map((value: ILog, index: number) => {
-                                return (
-                                    <Fragment key={index}>
-                                        <Log log={value} clickOnLog={reconsiderWrapperHeight} />
-                                    </Fragment>
-                                )
-                            })}
+                            {msg.logs
+                                .sort((a: ILog, b: ILog) => {
+                                    if (a.cat < b.cat) return -1
+                                    if (a.cat > b.cat) return 1
+                                    return 0
+                                })
+                                .map((value: ILog, index: number) => {
+                                    return (
+                                        <Fragment key={index}>
+                                            <Log log={value} clickOnLog={reconsiderWrapperHeight} />
+                                        </Fragment>
+                                    )
+                                })}
                         </>
                     )}
                 </div>

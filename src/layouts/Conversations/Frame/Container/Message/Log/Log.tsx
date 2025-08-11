@@ -25,13 +25,21 @@ const Log = ({ log, clickOnLog }: Props) => {
     return (
         <div className={styles.log}>
             <div
-                className={`${styles.log_clickeable} ${canDoClick && styles.log_yes_click}`}
+                className={`${styles.log_clickeable} ${open ? "items-start" : "items-center"} ${canDoClick && styles.log_yes_click}`}
                 onClick={onClick}
             >
-                {log.type === "info" && <span className={styles.log_info}>INFO</span>}
-                {log.type === "error" && <span className={styles.log_error}>ERROR</span>}
-                {log.type === "system" && <span className={styles.log_sys}>SYSTEM</span>}
-                <span className="text-[.9rem] truncate text-slate-200">{log.title}</span>
+                {log.type === "info" && (
+                    <span className={`${styles.log_info} ${open ? "mt-[1px]" : ""}`}>INFO</span>
+                )}
+                {log.type === "error" && (
+                    <span className={`${styles.log_error} ${open ? "mt-[1px]" : ""}`}>ERROR</span>
+                )}
+                {log.type === "system" && (
+                    <span className={`${styles.log_sys} ${open ? "mt-[1px]" : ""}`}>SYSTEM</span>
+                )}
+                <span className={`text-[.9rem] ${open ? "" : "truncate"}  text-slate-200`}>
+                    {log.title}
+                </span>
             </div>
             {open && (
                 <div className={styles.log_body}>
