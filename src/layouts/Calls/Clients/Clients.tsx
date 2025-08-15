@@ -130,10 +130,7 @@ const Clients = () => {
                         continue
                     }
 
-                    nc.push({
-                        ...prev[i],
-                        is_call_finalized: true,
-                    })
+                    nc.push(msg.call)
                 }
 
                 return nc
