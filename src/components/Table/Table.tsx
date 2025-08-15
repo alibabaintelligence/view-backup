@@ -113,6 +113,9 @@ const Table = <T,>({ columns, rows, id, isLoading }: Props<T>): React.ReactEleme
                                                     const typeOfValue = columns[j].dataType
                                                     const edit = (row as any).edit
                                                     const view = (row as any).view
+                                                    const seen = (row as any).seen
+                                                    const is_call_finalized = (row as any)
+                                                        .is_call_finalized
                                                     const pill = (row as any).pill
 
                                                     return (
@@ -123,6 +126,22 @@ const Table = <T,>({ columns, rows, id, isLoading }: Props<T>): React.ReactEleme
                                                                         <>
                                                                             <edit.Component
                                                                                 {...edit.props}
+                                                                            />
+                                                                        </>
+                                                                    )}
+                                                                {typeOfValue === "component" &&
+                                                                    key === "seen" && (
+                                                                        <>
+                                                                            <seen.Component
+                                                                                {...seen.props}
+                                                                            />
+                                                                        </>
+                                                                    )}
+                                                                {typeOfValue === "component" &&
+                                                                    key === "is_call_finalized" && (
+                                                                        <>
+                                                                            <is_call_finalized.Component
+                                                                                {...is_call_finalized.props}
                                                                             />
                                                                         </>
                                                                     )}

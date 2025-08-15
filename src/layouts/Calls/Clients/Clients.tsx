@@ -1,3 +1,4 @@
+import styles from "./Clients.module.css"
 import Table, { IColumn } from "@/components/Table/Table"
 import { useCallsClients } from "./useCallsClients"
 import { ReactElement, useContext, useEffect, useRef } from "react"
@@ -7,15 +8,35 @@ import EyeIcon from "@/components/Icons/eye"
 import { ICallReduced } from "@/shared/interfaces/calls/calls.interfaces"
 import { getCompleteDateForConversations } from "@/shared/utils/dates"
 import { ICallMessage } from "../useWebSocketsCalls"
+import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
 
+interface FinalizedComponentProps {
+    is_call_finalized: boolean
+}
+interface SeenComponentProps {
+    seen: boolean
+    is_call_finalized: boolean
+}
 interface ViewComponentProps {
+    is_call_finalized: boolean
     onClick: () => any
 }
 
 interface ICallsTable
-    extends Omit<ICallReduced, "customer_phone_country_code" | "customer_phone_number"> {
+    extends Omit<
+        ICallReduced,
+        "customer_phone_country_code" | "customer_phone_number" | "is_call_finalized" | "seen"
+    > {
+    is_call_finalized: {
+        Component: ({}: FinalizedComponentProps) => ReactElement
+        props: FinalizedComponentProps
+    }
+    seen: {
+        Component: ({}: SeenComponentProps) => ReactElement
+        props: SeenComponentProps
+    }
     view: {
-        Component: ({ onClick }: ViewComponentProps) => ReactElement
+        Component: ({}: ViewComponentProps) => ReactElement
         props: ViewComponentProps
     }
 }
@@ -29,7 +50,7 @@ const businessesTableColumns: IColumn<ICallsTable>[] = [
     },
     {
         name: "Creada el",
-        sizePx: 230,
+        sizePx: 200,
         dataType: "string",
         key: "cat",
     },
@@ -47,19 +68,19 @@ const businessesTableColumns: IColumn<ICallsTable>[] = [
     },
     {
         name: "¿Finalizada?",
-        sizePx: 150,
-        dataType: "boolean",
+        sizePx: 130,
+        dataType: "component",
         key: "is_call_finalized",
     },
     {
         name: "¿Vista?",
-        sizePx: 150,
-        dataType: "boolean",
+        sizePx: 130,
+        dataType: "component",
         key: "seen",
     },
     {
         name: "",
-        sizePx: 30,
+        sizePx: 35,
         dataType: "component",
         key: "view",
     },
@@ -76,18 +97,25 @@ const Clients = () => {
         setAllCalls,
     } = useContext(CallsContext)
 
-    const controller_getMyBusinessCall = useRef<boolean>(false)
+    const { currentBusiness } = useContext(WrapperContext)
+
+    const controller_getMyBusinessCall = useRef<string | null>(null)
 
     useEffect(() => {
-        if (controller_getMyBusinessCall.current) return
-        controller_getMyBusinessCall.current = true
+        if (currentBusiness === null) return
 
-        if (allCalls.length > 0) return // Here is just first time
+        if (
+            controller_getMyBusinessCall.current !== null &&
+            controller_getMyBusinessCall.current === currentBusiness.uid
+        )
+            return
+
+        controller_getMyBusinessCall.current = currentBusiness.uid
 
         getMyBusinessCall()
 
         // eslint-disable-next-line
-    }, [])
+    }, [currentBusiness])
 
     const addIntoCurrList = (msg: ICallMessage): void => {
         if (msg.event === "call_created") {
@@ -126,14 +154,42 @@ const Clients = () => {
         // eslint-disable-next-line
     }, [socketMessages])
 
-    const ViewComponent = ({ onClick }: ViewComponentProps): ReactElement => {
+    const ViewComponent = ({ onClick, is_call_finalized }: ViewComponentProps): ReactElement => {
         return (
             <button
                 onClick={onClick}
-                className="bg-base-200 hover:bg-base-200-active transition-colors h-[25px] w-[25px] rounded-md flex justify-center items-center"
+                className={`${is_call_finalized ? "" : "cursor-not-allowed"} bg-base-200 hover:bg-base-200-active transition-colors h-[27.5px] w-[27.5px] rounded-md flex justify-center items-center`}
             >
-                <EyeIcon width="12.5" height="12.5" className="fill-slate-200" />
+                <EyeIcon width="15px" height="15px" className={styles.eye} />
             </button>
+        )
+    }
+
+    const FinalizedComponent = ({ is_call_finalized }: FinalizedComponentProps): ReactElement => {
+        return (
+            <div
+                className={`py-[2px] px-4 rounded-full ${is_call_finalized ? "bg-emerald-600" : "bg-slate-600"} text-[.8rem]`}
+            >
+                {is_call_finalized ? "Sí" : "En proceso..."}
+            </div>
+        )
+    }
+
+    const SeenComponent = ({ seen, is_call_finalized }: SeenComponentProps): ReactElement => {
+        const getStatus = (): "yes" | "available" | "waiting" => {
+            if (seen) return "yes"
+            if (!seen && is_call_finalized) return "available"
+            return "waiting"
+        }
+
+        return (
+            <div
+                className={`py-[2px] px-4 rounded-full ${getStatus() === "yes" && "bg-emerald-600"} ${getStatus() === "available" && "bg-cyan-900"} ${getStatus() === "waiting" && "bg-slate-600"} text-[.8rem]`}
+            >
+                {getStatus() === "yes" && "Sí"}
+                {getStatus() === "available" && "Disponible"}
+                {getStatus() === "waiting" && "En espera..."}
+            </div>
         )
     }
 
@@ -153,15 +209,27 @@ const Clients = () => {
             parsed.push({
                 cat: getCompleteDateForConversations(allCalls[i].cat).text as any,
                 uid: allCalls[i].uid,
-                is_call_finalized: allCalls[i].is_call_finalized,
-                seen: allCalls[i].seen,
+                is_call_finalized: {
+                    Component: FinalizedComponent,
+                    props: {
+                        is_call_finalized: allCalls[i].is_call_finalized,
+                    },
+                },
+                seen: {
+                    Component: SeenComponent,
+                    props: {
+                        seen: allCalls[i].seen,
+                        is_call_finalized: allCalls[i].is_call_finalized,
+                    },
+                },
                 customer_name: allCalls[i].customer_name ? allCalls[i].customer_name : "---",
                 customer_full_phone_number: getClientFullPhoneNumber(allCalls[i]),
                 view: {
                     Component: ViewComponent,
                     props: {
+                        is_call_finalized: allCalls[i].is_call_finalized,
                         onClick: () => {
-                            console.log("view")
+                            if (!allCalls[i].is_call_finalized) return
                         },
                     },
                 },

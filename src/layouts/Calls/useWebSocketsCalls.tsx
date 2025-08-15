@@ -37,12 +37,15 @@ export const useWebSocketsCalls: IUseWebSocketsCalls = () => {
 
         ws.onopen = () => {
             if (ENVIRONMENT === "dev") {
-                console.log("Conectado al WebSocket para business:", businessUid)
+                console.log("[WS]: Conectado al WebSocket para business:", businessUid)
             }
         }
 
         ws.onmessage = (event) => {
             const data: ICallMessage = JSON.parse(event.data)
+            if (ENVIRONMENT === "dev") {
+                console.log("[WS]: Event:", data)
+            }
             setMessages((prev) => [
                 ...prev,
                 {
@@ -59,7 +62,7 @@ export const useWebSocketsCalls: IUseWebSocketsCalls = () => {
 
         ws.onclose = () => {
             if (ENVIRONMENT === "dev") {
-                console.log("WebSocket cerrado para business:", businessUid)
+                console.log("[WS]: WebSocket cerrado para business:", businessUid)
             }
         }
 
