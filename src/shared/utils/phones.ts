@@ -1,5 +1,6 @@
 export const formatPhoneNumber = (phone: string): string => {
     if (phone === null) return "---"
+    if (phone.trim() === "") return "---"
 
     const digits = phone.replace(/\D/g, "")
 

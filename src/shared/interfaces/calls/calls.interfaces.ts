@@ -8,6 +8,18 @@ export interface ICallReduced {
     customer_phone_number: string | null
     customer_full_phone_number: string | null
 }
+
+export interface ICallContentConversation {
+    message: string
+    speaker: "assistant" | "user"
+    timestamp: Date
+    elapsed_time: number
+}
+export interface ICallContent {
+    conversation: ICallContentConversation[]
+}
+
 export interface ICall extends ICallReduced {
-    content: object | null
+    content: ICallContent | null
+    custuid: string
 }

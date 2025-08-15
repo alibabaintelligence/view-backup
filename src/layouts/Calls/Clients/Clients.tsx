@@ -95,6 +95,7 @@ const Clients = () => {
         socketMessages,
         setOfSocketMessagesUidReviewed,
         setAllCalls,
+        setSelectedCallUid,
     } = useContext(CallsContext)
 
     const { currentBusiness } = useContext(WrapperContext)
@@ -227,6 +228,7 @@ const Clients = () => {
                         is_call_finalized: allCalls[i].is_call_finalized,
                         onClick: () => {
                             if (!allCalls[i].is_call_finalized) return
+                            setSelectedCallUid(allCalls[i].uid)
                         },
                     },
                 },

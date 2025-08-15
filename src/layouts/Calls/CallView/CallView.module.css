@@ -1,0 +1,21 @@
+.wrapper {
+    width: 100%;
+    height: calc(100vh - 60px);
+    display: flex;
+    padding: 0 20px;
+}
+.wrapper_left {
+    width: 350px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    border-right-width: 1px;
+    @apply border-r-slate-900;
+}
+.wrapper_left_bottom {
+    width: 100%;
+    padding-right: 20px;
+    height: calc(100% - 102.5px);
+}
+.wrapper_right {
+    width: calc(100% - 350px);
+}

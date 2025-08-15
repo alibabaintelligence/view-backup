@@ -1,6 +1,5 @@
 import { v4 as uuidv4 } from "uuid"
 import { WS_BASE_URL } from "@/config/api"
-import { ENVIRONMENT } from "@/config/rules"
 import { useEffect, useState, useRef, useContext } from "react"
 import { WrapperContext } from "../Wrapper/Wrapper.context"
 import { ICallReduced } from "@/shared/interfaces/calls/calls.interfaces"
@@ -36,16 +35,12 @@ export const useWebSocketsCalls: IUseWebSocketsCalls = () => {
         wsRef.current = ws
 
         ws.onopen = () => {
-            if (ENVIRONMENT === "dev") {
-                console.log("[WS]: Conectado al WebSocket para business:", businessUid)
-            }
+            console.log("[WS]: Conectado al WebSocket para business:", businessUid)
         }
 
         ws.onmessage = (event) => {
             const data: ICallMessage = JSON.parse(event.data)
-            if (ENVIRONMENT === "dev") {
-                console.log("[WS]: Event:", data)
-            }
+            console.log("[WS]: Event:", data)
             setMessages((prev) => [
                 ...prev,
                 {
@@ -61,9 +56,7 @@ export const useWebSocketsCalls: IUseWebSocketsCalls = () => {
         }
 
         ws.onclose = () => {
-            if (ENVIRONMENT === "dev") {
-                console.log("[WS]: WebSocket cerrado para business:", businessUid)
-            }
+            console.log("[WS]: WebSocket cerrado para business:", businessUid)
         }
 
         // Cleanup cuando el componente se desmonte o cambie businessUid
