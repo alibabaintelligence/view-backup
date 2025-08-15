@@ -1,1 +1,1 @@
-export type TAsideLinkIcon = "overview" | "comments" | "admin"
+export type TAsideLinkIcon = "overview" | "comments" | "calls" | "admin"

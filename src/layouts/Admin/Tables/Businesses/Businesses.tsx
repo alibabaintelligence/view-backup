@@ -1,5 +1,5 @@
 import { IBusiness } from "@/shared/interfaces/businesses/businesses.interfaces"
-import Table, { IColumn } from "../Components/Table/Table"
+import Table, { IColumn } from "../../../../components/Table/Table"
 import { useAdminBusiness } from "./useAdminBusinesses"
 import { ReactElement, useContext, useEffect, useRef } from "react"
 import { AdminContext } from "../../Admin.context"

@@ -112,6 +112,7 @@ const Table = <T,>({ columns, rows, id, isLoading }: Props<T>): React.ReactEleme
                                                     const value: T[keyof T] = row[key]
                                                     const typeOfValue = columns[j].dataType
                                                     const edit = (row as any).edit
+                                                    const view = (row as any).view
                                                     const pill = (row as any).pill
 
                                                     return (
@@ -122,6 +123,14 @@ const Table = <T,>({ columns, rows, id, isLoading }: Props<T>): React.ReactEleme
                                                                         <>
                                                                             <edit.Component
                                                                                 {...edit.props}
+                                                                            />
+                                                                        </>
+                                                                    )}
+                                                                {typeOfValue === "component" &&
+                                                                    key === "view" && (
+                                                                        <>
+                                                                            <view.Component
+                                                                                {...view.props}
                                                                             />
                                                                         </>
                                                                     )}

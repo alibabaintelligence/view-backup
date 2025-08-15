@@ -1,4 +1,4 @@
-import Table, { IColumn } from "../Components/Table/Table"
+import Table, { IColumn } from "../../../../components/Table/Table"
 import { useAdminClients } from "./useAdminClients"
 import { ReactElement, useContext, useEffect, useRef } from "react"
 import { AdminContext } from "../../Admin.context"

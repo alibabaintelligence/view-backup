@@ -1,6 +1,7 @@
 import HouseIcon from "@/components/Icons/house"
 import CommentsIcon from "@/components/Icons/comments"
 import UserTieIcon from "@/components/Icons/user-tie"
+import PhoneVolumeIcon from "@/components/Icons/phone-volume"
 import { SVGProps } from "react"
 import { TAsideLinkIcon } from "./AsideLink.types"
 
@@ -13,6 +14,7 @@ const AsideLinkIcons = ({ type, ...props }: Props) => {
         <>
             {type === "overview" && <HouseIcon {...props} />}
             {type === "comments" && <CommentsIcon {...props} />}
+            {type === "calls" && <PhoneVolumeIcon {...props} />}
             {type === "admin" && <UserTieIcon {...props} />}
         </>
     )
