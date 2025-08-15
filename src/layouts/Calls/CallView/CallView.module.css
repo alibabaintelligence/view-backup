@@ -3,6 +3,7 @@
     height: calc(100vh - 60px);
     display: flex;
     padding: 0 20px;
+    padding-right: 0;
 }
 .wrapper_left {
     width: 350px;

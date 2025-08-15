@@ -5,10 +5,13 @@ import ChevronLeftIcon from "@/components/Icons/chevron-left"
 import { CallsContext } from "../Calls.context"
 import Frame from "./Frame/Frame"
 import { useCallView } from "./useCallView"
+import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
 
 const CallView = () => {
     const { setSelectedCallUid, setSelectedCompleteCall, setIsLoadingGetCompleteCall } =
         useContext(CallsContext)
+
+    const { currentBusiness } = useContext(WrapperContext)
 
     const clearAndReturn = (): void => {
         setIsLoadingGetCompleteCall(true)
@@ -28,6 +31,27 @@ const CallView = () => {
 
         // eslint-disable-next-line
     }, [])
+
+    const controller_businessReturn = useRef<string | null>(null)
+
+    useEffect(() => {
+        if (currentBusiness === null) return
+
+        if (controller_businessReturn.current === null) {
+            controller_businessReturn.current = currentBusiness.uid
+            return
+        }
+
+        if (
+            controller_businessReturn.current !== null &&
+            controller_businessReturn.current === currentBusiness.uid
+        )
+            return
+
+        clearAndReturn()
+
+        // eslint-disable-next-line
+    }, [currentBusiness])
 
     return (
         <div className={styles.wrapper}>
