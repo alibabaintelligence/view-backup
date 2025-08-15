@@ -10,6 +10,7 @@
     animation-iteration-count: 1;
     animation-fill-mode: forwards;
     animation-direction: normal;
+    padding-bottom: 20px;
 }
 @keyframes fade_in_wrapper_msg {
     from {
