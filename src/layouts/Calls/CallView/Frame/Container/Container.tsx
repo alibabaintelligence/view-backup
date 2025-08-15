@@ -10,10 +10,14 @@ const Container = () => {
     const { isLoadingGetCompleteCall, selectedCompleteCall } = useContext(CallsContext)
 
     const getConversation = (): ICallContentConversation[] => {
-        if (selectedCompleteCall === null) return []
-        if (selectedCompleteCall.content === null) return []
+        try {
+            if (selectedCompleteCall === null) return []
+            if (selectedCompleteCall.content === null) return []
 
-        return selectedCompleteCall.content.conversation.slice().reverse()
+            return selectedCompleteCall.content.conversation.slice().reverse()
+        } catch {
+            return []
+        }
     }
 
     const displayNoConversation = selectedCompleteCall?.content === null

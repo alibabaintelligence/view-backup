@@ -2,8 +2,6 @@
     width: 100%;
     height: calc(100vh - 60px);
     display: flex;
-    padding: 0 20px;
-    padding-right: 0;
 }
 .wrapper_left {
     width: 350px;
@@ -12,9 +10,13 @@
     border-right-width: 1px;
     @apply border-r-slate-900;
 }
+.wrapper_left_top {
+    padding: 20px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
 .wrapper_left_bottom {
     width: 100%;
-    padding-right: 20px;
     height: calc(100% - 102.5px);
 }
 .wrapper_right {

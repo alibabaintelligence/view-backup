@@ -6,6 +6,7 @@ import { CallsContext } from "../Calls.context"
 import Frame from "./Frame/Frame"
 import { useCallView } from "./useCallView"
 import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
+import Order from "./Order/Order"
 
 const CallView = () => {
     const { setSelectedCallUid, setSelectedCompleteCall, setIsLoadingGetCompleteCall } =
@@ -79,7 +80,9 @@ const CallView = () => {
                         </button>
                     </div>
                 </div>
-                <div className={styles.wrapper_left_bottom}>bottom</div>
+                <div className={styles.wrapper_left_bottom}>
+                    <Order />
+                </div>
             </div>
             <div className={styles.wrapper_right}>
                 <Frame />

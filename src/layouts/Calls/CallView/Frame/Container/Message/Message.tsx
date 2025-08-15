@@ -28,7 +28,6 @@ const Message = ({ msg, amIFirstOne }: Props) => {
                         {msg.speaker === "assistant" && <RikoLogo width="25" height="25" />}
                     </div>
                 </div>
-                <div></div>
             </div>
         </div>
     )

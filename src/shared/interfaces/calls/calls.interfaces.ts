@@ -15,8 +15,18 @@ export interface ICallContentConversation {
     timestamp: Date
     elapsed_time: number
 }
+export interface ICallContentFinalOrderItem {
+    name: string
+    quantity: number
+    description: string | null
+}
+export interface ICallContentFinalOrder {
+    items: ICallContentFinalOrderItem[]
+}
+
 export interface ICallContent {
     conversation: ICallContentConversation[]
+    final_order: ICallContentFinalOrder
 }
 
 export interface ICall extends ICallReduced {

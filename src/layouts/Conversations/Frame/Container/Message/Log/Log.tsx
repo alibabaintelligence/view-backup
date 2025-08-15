@@ -1,7 +1,7 @@
 import { ILog } from "@/shared/interfaces/messages/messages.interfaces"
 import styles from "./Log.module.css"
 import { useEffect, useState } from "react"
-import JSONRenderer from "./JSONRenderer/JSONRenderer"
+import JSONRenderer from "@/components/JSONRenderer/JSONRenderer"
 
 interface Props {
     log: ILog
