@@ -59,6 +59,7 @@ const businessesTableColumns: IColumn<ICallsTable>[] = [
         sizePx: "flex",
         dataType: "string",
         key: "customer_name",
+        minSizePx: 175,
     },
     {
         name: "Teléfono",
