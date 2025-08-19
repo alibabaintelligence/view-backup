@@ -3,11 +3,13 @@ import Nav from "../Nav/Nav"
 import styles from "./Body.module.css"
 import ConversationsContextWrapper from "../../Conversations/Conversations.context"
 import CallsContextWrapper from "../../Calls/Calls.context"
+import MenuContextWrapper from "../../Menu/Menu.context"
 import AdminContextWrapper from "../../Admin/Admin.context"
 import {
     DASHBOARD_ADMIN_ROUTE,
     DASHBOARD_CONVERSATIONS_ROUTE,
     DASHBOARD_CALLS_ROUTE,
+    DASHBOARD_ROUTE,
 } from "@/utils/routes"
 import { useContext } from "react"
 import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
@@ -38,6 +40,7 @@ const Body = () => {
                             {router.pathname === DASHBOARD_CONVERSATIONS_ROUTE && (
                                 <ConversationsContextWrapper />
                             )}
+                            {router.pathname === DASHBOARD_ROUTE && <MenuContextWrapper />}
                             {router.pathname === DASHBOARD_CALLS_ROUTE && <CallsContextWrapper />}
                         </>
                     )}

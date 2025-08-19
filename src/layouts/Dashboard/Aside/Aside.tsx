@@ -15,7 +15,7 @@ const Aside = () => {
     return (
         <aside className={styles.aside}>
             <AsideLink type="overview" link={DASHBOARD_ROUTE}>
-                General
+                Menú
             </AsideLink>
             <AsideLink type="calls" link={DASHBOARD_CALLS_ROUTE}>
                 Llamadas

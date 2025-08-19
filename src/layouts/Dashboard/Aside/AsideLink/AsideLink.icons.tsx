@@ -1,4 +1,4 @@
-import HouseIcon from "@/components/Icons/house"
+import UtensilsIcon from "@/components/Icons/utensils"
 import CommentsIcon from "@/components/Icons/comments"
 import UserTieIcon from "@/components/Icons/user-tie"
 import PhoneVolumeIcon from "@/components/Icons/phone-volume"
@@ -12,7 +12,7 @@ interface Props extends SVGProps<SVGSVGElement> {
 const AsideLinkIcons = ({ type, ...props }: Props) => {
     return (
         <>
-            {type === "overview" && <HouseIcon {...props} />}
+            {type === "overview" && <UtensilsIcon {...props} />}
             {type === "comments" && <CommentsIcon {...props} />}
             {type === "calls" && <PhoneVolumeIcon {...props} />}
             {type === "admin" && <UserTieIcon {...props} />}
