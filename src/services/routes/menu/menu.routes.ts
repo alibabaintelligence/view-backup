@@ -5,7 +5,7 @@ import {
 } from "@/shared/interfaces/endpoints.interfaces"
 import axios from "../../index"
 import { getCookie } from "@/shared/utils/token"
-import { ICategory } from "@/shared/interfaces/menu/menu.interfaces"
+import { ICategory, ICategoryItemReduced } from "@/shared/interfaces/menu/menu.interfaces"
 
 export interface IGetBusinessMenuArgs {
     buid: string
@@ -22,7 +22,7 @@ export const getBusinessMenuEndpoint: ENDPOINT<
     let res: ENDPOINT_RESPONSE<IGetBusinessMenuData | null> = [null, null]
     try {
         if (!param) {
-            const error: Error = new Error("Error al añadir la categoría")
+            const error: Error = new Error("Error al traer el menú")
             res = [null, error]
             return res
         }
@@ -30,7 +30,7 @@ export const getBusinessMenuEndpoint: ENDPOINT<
         const { urlArgs } = param
 
         if (!urlArgs) {
-            const error: Error = new Error("Error al añadir la categoría")
+            const error: Error = new Error("Error al traer el menú")
             res = [null, error]
             return res
         }
@@ -108,6 +108,68 @@ export const addNewCategoryEndpoint: ENDPOINT<
         }
 
         const data: IAddNewCategoryData = responseData.data
+
+        res = [data, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}
+
+interface IAddNewCategoryItemArgs {
+    buid: string
+}
+interface IAddNewCategoryItemBody {
+    catuid: string
+    item_name: string
+    item_price: string
+    item_description: string
+}
+interface IAddNewCategoryItemData {
+    item: ICategoryItemReduced
+}
+
+export const addNewCategoryItemEndpoint: ENDPOINT<
+    IAddNewCategoryItemBody,
+    IAddNewCategoryItemArgs,
+    IAddNewCategoryItemData | null
+> = async (param) => {
+    let res: ENDPOINT_RESPONSE<IAddNewCategoryItemData | null> = [null, null]
+    try {
+        if (!param) {
+            const error: Error = new Error("Error al añadir el platillo")
+            res = [null, error]
+            return res
+        }
+
+        const { urlArgs, body } = param
+
+        if (!urlArgs) {
+            const error: Error = new Error("Error al añadir el platillo")
+            res = [null, error]
+            return res
+        }
+        if (!body) {
+            const error: Error = new Error("Error al añadir el platillo")
+            res = [null, error]
+            return res
+        }
+
+        const axiosRes = await axios.post(`/v1/menus/category-item/${urlArgs.buid}`, body, {
+            headers: {
+                "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+            },
+        })
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        const data: IAddNewCategoryItemData = responseData.data
 
         res = [data, null]
         return res
