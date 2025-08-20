@@ -1,8 +1,11 @@
+import PlusIcon from "@/components/Icons/plus"
+import Button from "@/components/Button/Button"
 import styles from "./Categories.module.css"
 import EyeIcon from "@/components/Icons/eye"
 import Table, { IColumn } from "@/components/Table/Table"
 import { ICategory, ICategoryItemReduced } from "@/shared/interfaces/menu/menu.interfaces"
-import { ReactElement } from "react"
+import { ReactElement, useContext } from "react"
+import { MenuContext } from "../../Menu.context"
 
 interface ViewComponentProps {
     onClick: () => any
@@ -30,13 +33,6 @@ const categoryItemsTableColumns: IColumn<ICategoriesItemsTable>[] = [
         sizePx: 330,
         dataType: "uid",
         key: "uid",
-    },
-    {
-        name: "Nombre único",
-        sizePx: "flex",
-        dataType: "string",
-        minSizePx: 190,
-        key: "human_id",
     },
     {
         name: "Nombre",
@@ -94,7 +90,16 @@ const Categories = ({ value }: Props) => {
     const parseData = (): ICategoriesItemsTable[] => {
         const parsed: ICategoriesItemsTable[] = []
 
-        for (let i = 0; i < value.items.length; i++) {
+        for (
+            let i = 0;
+            i <
+            value.items.sort((a: ICategoryItemReduced, b: ICategoryItemReduced) => {
+                if (a.cat < b.cat) return 1
+                if (a.cat > b.cat) return -1
+                return 0
+            }).length;
+            i++
+        ) {
             parsed.push({
                 uid: value.items[i].uid,
                 is_active: {
@@ -103,7 +108,6 @@ const Categories = ({ value }: Props) => {
                         is_active: value.items[i].is_active,
                     },
                 },
-                human_id: value.items[i].human_id,
                 name: value.items[i].name,
                 price: `$${value.items[i].price.toLocaleString("en-us").toString()}`,
                 view: {
@@ -118,9 +122,28 @@ const Categories = ({ value }: Props) => {
         return parsed
     }
 
+    const { setIsNewCategoryItemModalOpen, refNewCategoryItemTocategoryUid } =
+        useContext(MenuContext)
+
     return (
         <div className={styles.category}>
-            <div className="text-[1.1rem] mb-4 text-slate-200">{value.name}</div>
+            <div className="w-full flex items-center justify-between mb-4">
+                <div className="text-[1.1rem] text-slate-200">{value.name}</div>
+                <div>
+                    <Button
+                        onClick={() => {
+                            setIsNewCategoryItemModalOpen(true)
+                            refNewCategoryItemTocategoryUid.current = value.uid
+                        }}
+                        type="outline"
+                        size="sm"
+                        className={styles.btn_icon}
+                    >
+                        <PlusIcon width="12.5px" height="12.5px" className="fill-slate-200" />
+                        Añadir platillo
+                    </Button>
+                </div>
+            </div>
             <div>
                 <Table<ICategoriesItemsTable>
                     id={`table-category-items-menu-${value.uid}`}

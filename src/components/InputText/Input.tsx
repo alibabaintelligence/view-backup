@@ -147,7 +147,7 @@ const InputText = ({
                         id={id}
                         maxLength={maxLength}
                         value={value}
-                        className={styles.text}
+                        className={`${styles.text} ${classNameValue}`}
                         onBlur={onBlurCallback}
                         onChange={(e) => {
                             setValue(e.target.value)
