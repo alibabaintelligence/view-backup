@@ -1,35 +1,58 @@
+import styles from "./Items.module.css"
 import { Fragment, useContext, useEffect, useRef } from "react"
+import CustomChooseConversationIcon from "@/components/Icons/custom/choose-conversation"
 import { useItems } from "./useItems"
 import { MenuContext } from "../Menu.context"
 import ItemsSkeleton from "./Items.skeleton"
 import { ICategory } from "@/shared/interfaces/menu/menu.interfaces"
 import Categories from "./Categories/Categories"
+import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
 
 const Items = () => {
+    const { currentBusiness } = useContext(WrapperContext)
+
     const { getBusinessMenu } = useItems()
 
-    const controller_getBusinessMenu = useRef<boolean>(false)
+    const controller_lastCurrentBusinessUid = useRef<string | null>(null)
 
     useEffect(() => {
-        if (controller_getBusinessMenu.current) return
-        controller_getBusinessMenu.current = true
+        if (currentBusiness === null) return
+
+        if (
+            controller_lastCurrentBusinessUid.current !== null &&
+            controller_lastCurrentBusinessUid.current === currentBusiness.uid
+        ) {
+            return
+        }
+
+        controller_lastCurrentBusinessUid.current = currentBusiness.uid
 
         getBusinessMenu()
 
         // eslint-disable-next-line
-    }, [])
+    }, [currentBusiness])
 
     const { businessMenu, isLoadingBusinessMenu } = useContext(MenuContext)
 
     return (
-        <div>
+        <div className="pt-4 pb-10 flex flex-col gap-[60px] pr-[20px]">
             {isLoadingBusinessMenu && <ItemsSkeleton />}
             {!isLoadingBusinessMenu && (
                 <>
+                    {businessMenu.length === 0 && (
+                        <div
+                            className={`w-full ${styles.wrapper_no_data} flex justify-center items-center flex-col gap-2`}
+                        >
+                            <CustomChooseConversationIcon />
+                            <div>Aún no hay datos</div>
+                        </div>
+                    )}
                     {businessMenu.map((value: ICategory, index: number) => {
-                        ;<Fragment key={index}>
-                            <Categories value={value} />
-                        </Fragment>
+                        return (
+                            <Fragment key={index}>
+                                <Categories value={value} />
+                            </Fragment>
+                        )
                     })}
                 </>
             )}

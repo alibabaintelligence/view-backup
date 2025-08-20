@@ -33,16 +33,17 @@ const categoryItemsTableColumns: IColumn<ICategoriesItemsTable>[] = [
     },
     {
         name: "Nombre único",
-        sizePx: 250,
+        sizePx: "flex",
         dataType: "string",
+        minSizePx: 190,
         key: "human_id",
     },
     {
         name: "Nombre",
         sizePx: "flex",
         dataType: "string",
+        minSizePx: 190,
         key: "name",
-        minSizePx: 175,
     },
     {
         name: "¿Activa?",
@@ -119,7 +120,7 @@ const Categories = ({ value }: Props) => {
 
     return (
         <div className={styles.category}>
-            <div>{value.name}</div>
+            <div className="text-[1.1rem] mb-4 text-slate-200">{value.name}</div>
             <div>
                 <Table<ICategoriesItemsTable>
                     id={`table-category-items-menu-${value.uid}`}

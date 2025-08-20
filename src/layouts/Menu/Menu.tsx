@@ -8,7 +8,8 @@ import Items from "./Items/Items"
 import Modifiers from "./Modifiers/Modifiers"
 
 const Menu = () => {
-    const { currentView, setCurrentView, setIsNewCategoryModalOpen } = useContext(MenuContext)
+    const { currentView, setCurrentView, setIsNewCategoryModalOpen, setIsLoadingBusinessMenu } =
+        useContext(MenuContext)
 
     return (
         <div className={styles.menu}>
@@ -34,6 +35,9 @@ const Menu = () => {
                         <Button
                             onClick={() => {
                                 setCurrentView("modifiers")
+
+                                // put loader true of other
+                                setIsLoadingBusinessMenu(true)
                             }}
                             type="outline"
                             size="sm"
