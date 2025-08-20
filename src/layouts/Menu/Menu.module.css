@@ -24,11 +24,25 @@
 }
 .wrapper_selection {
     display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+.wrapper_selection_left {
+    display: flex;
     align-items: center;
     @apply gap-2;
+}
+.wrapper_selection_right {
+    padding-right: 20px;
 }
 .wrapper_content {
     width: 100%;
     height: calc(100% - 34px - 15px);
     overflow-y: auto;
+}
+.btn_icon span {
+    display: flex;
+    @apply gap-2;
+    @apply items-center;
 }

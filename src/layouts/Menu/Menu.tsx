@@ -1,4 +1,5 @@
 import UtensilsIcon from "@/components/Icons/utensils"
+import PlusIcon from "@/components/Icons/plus"
 import styles from "./Menu.module.css"
 import Button from "@/components/Button/Button"
 import { useContext } from "react"
@@ -7,7 +8,7 @@ import Items from "./Items/Items"
 import Modifiers from "./Modifiers/Modifiers"
 
 const Menu = () => {
-    const { currentView, setCurrentView } = useContext(MenuContext)
+    const { currentView, setCurrentView, setIsNewCategoryModalOpen } = useContext(MenuContext)
 
     return (
         <div className={styles.menu}>
@@ -19,26 +20,44 @@ const Menu = () => {
             </h1>
             <div className={styles.wrapper}>
                 <div className={styles.wrapper_selection}>
-                    <Button
-                        onClick={() => {
-                            setCurrentView("items")
-                        }}
-                        type="outline"
-                        size="sm"
-                        className={`${styles.rounded_btn} ${currentView === "items" && styles.selected}`}
-                    >
-                        Platillos
-                    </Button>
-                    <Button
-                        onClick={() => {
-                            setCurrentView("modifiers")
-                        }}
-                        type="outline"
-                        size="sm"
-                        className={`${styles.rounded_btn} ${currentView === "modifiers" && styles.selected}`}
-                    >
-                        Opciones
-                    </Button>
+                    <div className={styles.wrapper_selection_left}>
+                        <Button
+                            onClick={() => {
+                                setCurrentView("items")
+                            }}
+                            type="outline"
+                            size="sm"
+                            className={`${styles.rounded_btn} ${currentView === "items" && styles.selected}`}
+                        >
+                            Platillos
+                        </Button>
+                        <Button
+                            onClick={() => {
+                                setCurrentView("modifiers")
+                            }}
+                            type="outline"
+                            size="sm"
+                            className={`${styles.rounded_btn} ${currentView === "modifiers" && styles.selected}`}
+                        >
+                            Opciones
+                        </Button>
+                    </div>
+                    <div className={styles.wrapper_selection_right}>
+                        <Button
+                            onClick={() => {
+                                if (currentView === "items") {
+                                    setIsNewCategoryModalOpen(true)
+                                    return
+                                }
+                            }}
+                            type="outline"
+                            size="sm"
+                            className={styles.btn_icon}
+                        >
+                            <PlusIcon width="12.5px" height="12.5px" className="fill-slate-200" />
+                            Crear {currentView === "items" ? "Categoría" : "Modificador"}
+                        </Button>
+                    </div>
                 </div>
                 <div className={styles.wrapper_content}>
                     {currentView === "items" && <Items />}
