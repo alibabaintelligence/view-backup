@@ -123,7 +123,7 @@ interface IAddNewCategoryItemArgs {
 interface IAddNewCategoryItemBody {
     catuid: string
     item_name: string
-    item_price: string
+    item_price: number
     item_description: string
 }
 interface IAddNewCategoryItemData {

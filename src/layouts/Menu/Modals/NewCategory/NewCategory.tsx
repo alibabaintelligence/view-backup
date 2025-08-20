@@ -40,10 +40,10 @@ const NewCategoryModal = () => {
                         type="text"
                         value={newName}
                         setValue={setNewName}
-                        id="new-name-business"
+                        id="new-name-category"
                         label="Nombre"
-                        name="business-name"
-                        maxLength={128}
+                        name="category-name"
+                        maxLength={254}
                         className={styles.input_wrapper}
                     />
                     {onError !== null && (

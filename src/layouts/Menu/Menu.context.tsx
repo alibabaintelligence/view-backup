@@ -1,9 +1,10 @@
-import { createContext, Dispatch, SetStateAction, useState } from "react"
+import { createContext, Dispatch, RefObject, SetStateAction, useRef, useState } from "react"
 import Menu from "./Menu"
 import { TMenuViews } from "./Menu.types"
 import { ICategory } from "@/shared/interfaces/menu/menu.interfaces"
 import { createPortal } from "react-dom"
 import NewCategoryModal from "./Modals/NewCategory/NewCategory"
+import NewCategoryItemModal from "./Modals/NewCategoryItem/NewCategoryItem"
 
 export const MenuContext = createContext<IMenuContext>({} as IMenuContext)
 
@@ -16,6 +17,9 @@ interface IMenuContext {
     setIsLoadingBusinessMenu: Dispatch<SetStateAction<boolean>>
     isNewCategoryModalOpen: boolean
     setIsNewCategoryModalOpen: Dispatch<SetStateAction<boolean>>
+    isNewCategoryItemModalOpen: boolean
+    setIsNewCategoryItemModalOpen: Dispatch<SetStateAction<boolean>>
+    refNewCategoryItemTocategoryUid: RefObject<string | null>
 }
 
 const MenuContextWrapper = () => {
@@ -24,6 +28,8 @@ const MenuContextWrapper = () => {
     const [isLoadingBusinessMenu, setIsLoadingBusinessMenu] = useState<boolean>(true)
 
     const [isNewCategoryModalOpen, setIsNewCategoryModalOpen] = useState<boolean>(false)
+    const [isNewCategoryItemModalOpen, setIsNewCategoryItemModalOpen] = useState<boolean>(false)
+    const refNewCategoryItemTocategoryUid = useRef<string | null>(null)
 
     return (
         <MenuContext.Provider
@@ -36,9 +42,13 @@ const MenuContextWrapper = () => {
                 setIsLoadingBusinessMenu,
                 isNewCategoryModalOpen,
                 setIsNewCategoryModalOpen,
+                isNewCategoryItemModalOpen,
+                setIsNewCategoryItemModalOpen,
+                refNewCategoryItemTocategoryUid,
             }}
         >
             {createPortal(<NewCategoryModal />, document.body)}
+            {createPortal(<NewCategoryItemModal />, document.body)}
             <Menu />
         </MenuContext.Provider>
     )
