@@ -7,7 +7,7 @@ export interface ICategoryModifierReduced {
     max_select: number
 }
 
-type TModItemRelation = "modify" | "exclude"
+export type TModItemRelation = "modify" | "exclude"
 
 export interface ICategoryModifierItemComplete {
     uid: string

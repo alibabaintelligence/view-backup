@@ -1,0 +1,117 @@
+import styles from "./CompleteModifierItems.module.css"
+import PenIcon from "@/components/Icons/pen"
+import Table, { IColumn } from "@/components/Table/Table"
+import {
+    ICategoryModifierComplete,
+    ICategoryModifierItemComplete,
+    ICategoryModifierReduced,
+} from "@/shared/interfaces/menu/menu.interfaces"
+import { ReactElement } from "react"
+
+interface EditComponentProps {
+    onClick: () => any
+}
+
+interface ICompleteModifierItemsTable
+    extends Omit<ICategoryModifierItemComplete, "cat" | "price" | "condition"> {
+    price: string
+    edit: {
+        Component: ({}: EditComponentProps) => ReactElement
+        props: EditComponentProps
+    }
+}
+
+const categoryModifierItemsTableColumns: IColumn<ICompleteModifierItemsTable>[] = [
+    {
+        name: "ID",
+        sizePx: 330,
+        dataType: "uid",
+        key: "uid",
+    },
+    {
+        name: "Nombre",
+        sizePx: "flex",
+        dataType: "string",
+        minSizePx: 190,
+        key: "name",
+    },
+    {
+        name: "Precio",
+        sizePx: 130,
+        dataType: "string",
+        key: "price",
+    },
+    {
+        name: "",
+        sizePx: 35,
+        dataType: "component",
+        key: "edit",
+    },
+]
+
+interface Props {
+    value: ICategoryModifierComplete
+}
+
+const CompleteModifierItems = ({ value }: Props) => {
+    const EditComponent = ({ onClick }: EditComponentProps): ReactElement => {
+        return (
+            <button
+                onClick={onClick}
+                className={`bg-base-200 hover:bg-base-200-active transition-colors h-[27.5px] w-[27.5px] rounded-md flex justify-center items-center`}
+            >
+                <PenIcon width="15px" height="15px" className={styles.eye} />
+            </button>
+        )
+    }
+
+    const parseData = (): ICompleteModifierItemsTable[] => {
+        const parsed: ICompleteModifierItemsTable[] = []
+        if (value.items === null) return []
+
+        const items: ICategoryModifierItemComplete[] = value.items
+
+        for (
+            let i = 0;
+            i <
+            items.sort((a: ICategoryModifierItemComplete, b: ICategoryModifierItemComplete) => {
+                if (a.cat < b.cat) return 1
+                if (a.cat > b.cat) return -1
+                return 0
+            }).length;
+            i++
+        ) {
+            parsed.push({
+                uid: items[i].uid,
+                name: items[i].name,
+                price: `$${items[i].price.toLocaleString("en-us").toString()}`,
+                edit: {
+                    Component: EditComponent,
+                    props: {
+                        onClick: () => {},
+                    },
+                },
+            })
+        }
+
+        return parsed
+    }
+
+    return (
+        <div className={styles.category}>
+            <div className="w-full flex items-center justify-between mb-4">
+                <div className="text-[1.1rem] flex gap-2 items-center text-slate-200">Opciones</div>
+            </div>
+            <div>
+                <Table<ICompleteModifierItemsTable>
+                    id={`table-category-complete-modifier-items-menu-${value.uid}`}
+                    rows={parseData()}
+                    columns={categoryModifierItemsTableColumns}
+                    isLoading={false}
+                />
+            </div>
+        </div>
+    )
+}
+
+export default CompleteModifierItems

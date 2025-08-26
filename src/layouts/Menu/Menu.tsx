@@ -87,12 +87,6 @@ const Menu = () => {
                         <span className="!text-[1.3rem] text-slate-300">
                             {selectedCategoryModifier.name}
                         </span>
-                        <button
-                            onClick={() => {}}
-                            className="hover:bg-base-200-active bg-base-200 items-center justify-center p-[6px] flex rounded"
-                        >
-                            <PenIcon width="12.5px" height="12.5px" className="fill-indigo-300" />
-                        </button>
                     </>
                 )}
                 {selectedCategoryItem !== null && (
@@ -107,12 +101,6 @@ const Menu = () => {
                         <span className="!text-[1.3rem] text-slate-300">
                             {selectedCategoryItem.name}
                         </span>
-                        <button
-                            onClick={() => {}}
-                            className="hover:bg-base-200-active bg-base-200 items-center justify-center p-[6px] flex rounded"
-                        >
-                            <PenIcon width="12.5px" height="12.5px" className="fill-indigo-300" />
-                        </button>
                     </>
                 )}
             </h1>

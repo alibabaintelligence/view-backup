@@ -9,6 +9,7 @@ import {
     ICategory,
     ICategoryItemComplete,
     ICategoryItemReduced,
+    ICategoryModifierComplete,
     ICategoryModifierReduced,
 } from "@/shared/interfaces/menu/menu.interfaces"
 
@@ -406,6 +407,61 @@ export const getBusinessCategoryItemInfoEndpoint: ENDPOINT<
         }
 
         const data: IGetBusinessCategoryItemInfoData = responseData.data
+
+        res = [data, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}
+
+export interface IGetBusinessCategoryModifierInfoArgs {
+    buid: string
+    moduid: string
+}
+export interface IGetBusinessCategoryModifierInfoData {
+    modifier: ICategoryModifierComplete
+}
+
+export const getBusinessCategoryModifierInfoEndpoint: ENDPOINT<
+    null,
+    IGetBusinessCategoryModifierInfoArgs,
+    IGetBusinessCategoryModifierInfoData | null
+> = async (param) => {
+    let res: ENDPOINT_RESPONSE<IGetBusinessCategoryModifierInfoData | null> = [null, null]
+    try {
+        if (!param) {
+            const error: Error = new Error("Error al traer la información del modificador")
+            res = [null, error]
+            return res
+        }
+
+        const { urlArgs } = param
+
+        if (!urlArgs) {
+            const error: Error = new Error("Error al traer la información del modificador")
+            res = [null, error]
+            return res
+        }
+
+        const axiosRes = await axios.get(
+            `/v1/menus/modifier-info/${urlArgs.buid}/${urlArgs.moduid}`,
+            {
+                headers: {
+                    "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+                },
+            }
+        )
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        const data: IGetBusinessCategoryModifierInfoData = responseData.data
 
         res = [data, null]
         return res
