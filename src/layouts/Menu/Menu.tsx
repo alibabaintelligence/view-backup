@@ -1,15 +1,23 @@
 import UtensilsIcon from "@/components/Icons/utensils"
+import ChevronleftIcon from "@/components/Icons/chevron-left"
+import PenIcon from "@/components/Icons/pen"
 import PlusIcon from "@/components/Icons/plus"
 import styles from "./Menu.module.css"
 import Button from "@/components/Button/Button"
 import { useContext } from "react"
 import { MenuContext } from "./Menu.context"
 import Items from "./Items/Items"
-import Modifiers from "./Modifiers/Modifiers"
+import Modifiers from "./Wansoft/Wansoft"
+import CategoryView from "./CategoryView/CategoryView"
 
 const Menu = () => {
-    const { currentView, setCurrentView, setIsNewCategoryModalOpen, setIsLoadingBusinessMenu } =
-        useContext(MenuContext)
+    const {
+        currentView,
+        setCurrentView,
+        setIsNewCategoryModalOpen,
+        setIsLoadingBusinessMenu,
+        selectedCategory,
+    } = useContext(MenuContext)
 
     return (
         <div className={styles.menu}>
@@ -18,56 +26,79 @@ const Menu = () => {
                     <UtensilsIcon width="25" height="25" className="fill-slate-200" />
                 </span>
                 Menú
+                {selectedCategory !== null && (
+                    <>
+                        <span className="flex items-center">
+                            <ChevronleftIcon
+                                width="17.5"
+                                height="17.5"
+                                className="fill-slate-300 rotate-180"
+                            />
+                        </span>
+                        <span className="!text-[1.3rem] text-slate-300">
+                            {selectedCategory.name}
+                        </span>
+                        <button className="hover:bg-base-200-active bg-base-200 items-center justify-center p-[6px] flex rounded">
+                            <PenIcon width="12.5px" height="12.5px" className="fill-indigo-300" />
+                        </button>
+                    </>
+                )}
             </h1>
-            <div className={styles.wrapper}>
-                <div className={styles.wrapper_selection}>
-                    <div className={styles.wrapper_selection_left}>
-                        <Button
-                            onClick={() => {
-                                setCurrentView("items")
-                            }}
-                            type="outline"
-                            size="sm"
-                            className={`${styles.rounded_btn} ${currentView === "items" && styles.selected}`}
-                        >
-                            Platillos
-                        </Button>
-                        <Button
-                            onClick={() => {
-                                setCurrentView("modifiers")
+            {selectedCategory !== null && <CategoryView />}
+            {selectedCategory === null && (
+                <div className={styles.wrapper}>
+                    <div className={styles.wrapper_selection}>
+                        <div className={styles.wrapper_selection_left}>
+                            <Button
+                                onClick={() => {
+                                    setCurrentView("items")
+                                }}
+                                type="outline"
+                                size="sm"
+                                className={`${styles.rounded_btn} ${currentView === "items" && styles.selected}`}
+                            >
+                                Platillos
+                            </Button>
+                            <Button
+                                onClick={() => {
+                                    setCurrentView("wansoft")
 
-                                // put loader true of other
-                                setIsLoadingBusinessMenu(true)
-                            }}
-                            type="outline"
-                            size="sm"
-                            className={`${styles.rounded_btn} ${currentView === "modifiers" && styles.selected}`}
-                        >
-                            Opciones
-                        </Button>
+                                    // put loader true of other
+                                    setIsLoadingBusinessMenu(true)
+                                }}
+                                type="outline"
+                                size="sm"
+                                className={`${styles.rounded_btn} ${currentView === "wansoft" && styles.selected}`}
+                            >
+                                Wansoft
+                            </Button>
+                        </div>
+                        <div className={styles.wrapper_selection_right}>
+                            {currentView === "items" && (
+                                <Button
+                                    onClick={() => {
+                                        setIsNewCategoryModalOpen(true)
+                                    }}
+                                    type="outline"
+                                    size="sm"
+                                    className={styles.btn_icon}
+                                >
+                                    <PlusIcon
+                                        width="12.5px"
+                                        height="12.5px"
+                                        className="fill-slate-200"
+                                    />
+                                    Crear Categoría
+                                </Button>
+                            )}
+                        </div>
                     </div>
-                    <div className={styles.wrapper_selection_right}>
-                        <Button
-                            onClick={() => {
-                                if (currentView === "items") {
-                                    setIsNewCategoryModalOpen(true)
-                                    return
-                                }
-                            }}
-                            type="outline"
-                            size="sm"
-                            className={styles.btn_icon}
-                        >
-                            <PlusIcon width="12.5px" height="12.5px" className="fill-slate-200" />
-                            Crear {currentView === "items" ? "Categoría" : "Modificador"}
-                        </Button>
+                    <div className={styles.wrapper_content}>
+                        {currentView === "items" && <Items />}
+                        {currentView === "wansoft" && <Modifiers />}
                     </div>
                 </div>
-                <div className={styles.wrapper_content}>
-                    {currentView === "items" && <Items />}
-                    {currentView === "modifiers" && <Modifiers />}
-                </div>
-            </div>
+            )}
         </div>
     )
 }

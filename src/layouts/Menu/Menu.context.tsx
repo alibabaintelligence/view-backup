@@ -20,12 +20,18 @@ interface IMenuContext {
     isNewCategoryItemModalOpen: boolean
     setIsNewCategoryItemModalOpen: Dispatch<SetStateAction<boolean>>
     refNewCategoryItemTocategoryUid: RefObject<string | null>
+    selectedCategory: ICategory | null
+    setSelectedCategory: Dispatch<SetStateAction<ICategory | null>>
+    selectedCategoryDataInfo: ICategory | null
+    setSelectedCategoryDataInfo: Dispatch<SetStateAction<ICategory | null>>
 }
 
 const MenuContextWrapper = () => {
     const [currentView, setCurrentView] = useState<TMenuViews>("items")
     const [businessMenu, setBusinessMenu] = useState<ICategory[]>([])
     const [isLoadingBusinessMenu, setIsLoadingBusinessMenu] = useState<boolean>(true)
+    const [selectedCategory, setSelectedCategory] = useState<ICategory | null>(null)
+    const [selectedCategoryDataInfo, setSelectedCategoryDataInfo] = useState<ICategory | null>(null)
 
     const [isNewCategoryModalOpen, setIsNewCategoryModalOpen] = useState<boolean>(false)
     const [isNewCategoryItemModalOpen, setIsNewCategoryItemModalOpen] = useState<boolean>(false)
@@ -45,6 +51,10 @@ const MenuContextWrapper = () => {
                 isNewCategoryItemModalOpen,
                 setIsNewCategoryItemModalOpen,
                 refNewCategoryItemTocategoryUid,
+                selectedCategory,
+                setSelectedCategory,
+                selectedCategoryDataInfo,
+                setSelectedCategoryDataInfo,
             }}
         >
             {createPortal(<NewCategoryModal />, document.body)}

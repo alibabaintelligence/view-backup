@@ -16,7 +16,7 @@ interface IUseNewCategoryItemModalRes {
     setIsLoadingAddNewCategoryItem: Dispatch<SetStateAction<boolean>>
     onError: string | null
     setOnError: Dispatch<SetStateAction<string | null>>
-    addNewCategory: (e: FormEvent<HTMLFormElement>) => void
+    addNewCategoryItem: (e: FormEvent<HTMLFormElement>) => void
 }
 
 interface IUseNewCategoryItemModal {
@@ -25,8 +25,13 @@ interface IUseNewCategoryItemModal {
 
 export const useNewCategoryItemModal: IUseNewCategoryItemModal = () => {
     const { currentBusiness } = useContext(WrapperContext)
-    const { setBusinessMenu, setIsNewCategoryItemModalOpen, refNewCategoryItemTocategoryUid } =
-        useContext(MenuContext)
+    const {
+        setBusinessMenu,
+        setIsNewCategoryItemModalOpen,
+        refNewCategoryItemTocategoryUid,
+        selectedCategoryDataInfo,
+        setSelectedCategoryDataInfo,
+    } = useContext(MenuContext)
 
     const [itemName, setItemName] = useState<string>("")
     const [itemPrice, setItemPrice] = useState<string>("")
@@ -35,7 +40,7 @@ export const useNewCategoryItemModal: IUseNewCategoryItemModal = () => {
     const [isLoadingAddNewCategoryItem, setIsLoadingAddNewCategoryItem] = useState<boolean>(false)
     const [onError, setOnError] = useState<string | null>(null)
 
-    const addNewCategory = (e: FormEvent<HTMLFormElement>): void => {
+    const addNewCategoryItem = (e: FormEvent<HTMLFormElement>): void => {
         e.preventDefault()
 
         const catuid = refNewCategoryItemTocategoryUid.current
@@ -80,6 +85,17 @@ export const useNewCategoryItemModal: IUseNewCategoryItemModal = () => {
                 return np
             })
             setIsNewCategoryItemModalOpen(false)
+
+            if (selectedCategoryDataInfo !== null) {
+                setSelectedCategoryDataInfo((prev) => {
+                    if (prev === null) return null
+
+                    return {
+                        ...prev,
+                        items: [data.item, ...prev.items],
+                    }
+                })
+            }
         }
         void doFetch()
     }
@@ -95,6 +111,6 @@ export const useNewCategoryItemModal: IUseNewCategoryItemModal = () => {
         setIsLoadingAddNewCategoryItem,
         onError,
         setOnError,
-        addNewCategory,
+        addNewCategoryItem,
     }
 }

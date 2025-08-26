@@ -1,0 +1,8 @@
+.wrapper {
+    height: calc(100% - 60px);
+}
+.wrapper_container {
+    overflow-y: auto;
+    overflow-x: hidden;
+    height: calc(100% - 44px);
+}

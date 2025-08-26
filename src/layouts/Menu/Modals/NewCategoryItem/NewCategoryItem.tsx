@@ -26,7 +26,7 @@ const NewCategoryItemModal = () => {
         setIsLoadingAddNewCategoryItem,
         onError,
         setOnError,
-        addNewCategory,
+        addNewCategoryItem,
     } = useNewCategoryItemModal()
 
     const isDisabled = (): boolean => {
@@ -50,7 +50,7 @@ const NewCategoryItemModal = () => {
         >
             <div className="flex flex-col gap-4 min-w-[400px] max-w-[400px]">
                 <div className="text-[1.2rem] mb-[5px]">Nuevo platillo</div>
-                <form onSubmit={addNewCategory} className="flex flex-col gap-4">
+                <form onSubmit={addNewCategoryItem} className="flex flex-col gap-4">
                     <InputText
                         required
                         type="text"

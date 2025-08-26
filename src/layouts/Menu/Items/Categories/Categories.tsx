@@ -1,4 +1,5 @@
 import PlusIcon from "@/components/Icons/plus"
+import PenIcon from "@/components/Icons/pen"
 import Button from "@/components/Button/Button"
 import styles from "./Categories.module.css"
 import EyeIcon from "@/components/Icons/eye"
@@ -63,9 +64,11 @@ const categoryItemsTableColumns: IColumn<ICategoriesItemsTable>[] = [
 
 interface Props {
     value: ICategory
+
+    isInfoView?: boolean
 }
 
-const Categories = ({ value }: Props) => {
+const Categories = ({ value, isInfoView = false }: Props) => {
     const ViewComponent = ({ onClick }: ViewComponentProps): ReactElement => {
         return (
             <button
@@ -122,13 +125,32 @@ const Categories = ({ value }: Props) => {
         return parsed
     }
 
-    const { setIsNewCategoryItemModalOpen, refNewCategoryItemTocategoryUid } =
+    const { setIsNewCategoryItemModalOpen, refNewCategoryItemTocategoryUid, setSelectedCategory } =
         useContext(MenuContext)
 
     return (
         <div className={styles.category}>
             <div className="w-full flex items-center justify-between mb-4">
-                <div className="text-[1.1rem] text-slate-200">{value.name}</div>
+                <div className="text-[1.1rem] flex gap-2 items-center text-slate-200">
+                    {!isInfoView && (
+                        <>
+                            {value.name}
+                            <button
+                                onClick={() => {
+                                    setSelectedCategory(value)
+                                }}
+                                className="hover:bg-base-200-active bg-base-200 items-center justify-center p-[6px] flex rounded"
+                            >
+                                <PenIcon
+                                    width="12.5px"
+                                    height="12.5px"
+                                    className="fill-indigo-300"
+                                />
+                            </button>
+                        </>
+                    )}
+                    {isInfoView && "Platillos"}
+                </div>
                 <div>
                     <Button
                         onClick={() => {

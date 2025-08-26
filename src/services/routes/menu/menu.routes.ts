@@ -178,3 +178,58 @@ export const addNewCategoryItemEndpoint: ENDPOINT<
         return res
     }
 }
+
+export interface IGetBusinessCategoryInfoArgs {
+    buid: string
+    catuid: string
+}
+export interface IGetBusinessCategoryInfoData {
+    category: ICategory
+}
+
+export const getBusinessCategoryInfoEndpoint: ENDPOINT<
+    null,
+    IGetBusinessCategoryInfoArgs,
+    IGetBusinessCategoryInfoData | null
+> = async (param) => {
+    let res: ENDPOINT_RESPONSE<IGetBusinessCategoryInfoData | null> = [null, null]
+    try {
+        if (!param) {
+            const error: Error = new Error("Error al traer la información de la categoría")
+            res = [null, error]
+            return res
+        }
+
+        const { urlArgs } = param
+
+        if (!urlArgs) {
+            const error: Error = new Error("Error al traer la información de la categoría")
+            res = [null, error]
+            return res
+        }
+
+        const axiosRes = await axios.get(
+            `/v1/menus/category-info/${urlArgs.buid}/${urlArgs.catuid}`,
+            {
+                headers: {
+                    "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+                },
+            }
+        )
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        const data: IGetBusinessCategoryInfoData = responseData.data
+
+        res = [data, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}

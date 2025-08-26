@@ -1,1 +1,1 @@
-export type TMenuViews = "items" | "modifiers"
+export type TMenuViews = "items" | "wansoft"
