@@ -1,5 +1,6 @@
 import styles from "./CompleteModifiers.module.css"
 import EyeIcon from "@/components/Icons/eye"
+import CheckIcon from "@/components/Icons/check"
 import Table, { IColumn } from "@/components/Table/Table"
 import {
     ICategoryItemComplete,
@@ -147,12 +148,31 @@ const CompleteModifiers = ({ value }: Props) => {
     }
 
     const ItemsComponent = ({ items }: ModItemsProps): ReactElement => {
+        const toggleItem = (): void => {}
+
+        const amISelected = (v: ICategoryModifierItemComplete): boolean => {
+            if (v.condition === null) return true
+            return v.condition === "modify"
+        }
+
         return (
-            <div className={`py-[2px] px-4 rounded-full text-[.8rem]`}>
+            <div className={`py-[2px] px-4 rounded-full text-[.9rem] flex flex-col gap-1`}>
                 {items === null && "---"}
                 {items !== null &&
                     items.map((value: ICategoryModifierItemComplete, index: number) => {
-                        return <div key={index}>{value.name}</div>
+                        return (
+                            <div key={index} className="flex items-center gap-2">
+                                <button
+                                    onClick={toggleItem}
+                                    className={`w-[14.5px] h-[14.5px] ${amISelected(value) ? "bg-blue-500 hover:bg-blue-700" : "bg-base-200-hover hover:bg-slate-600"} rounded-sm flex justify-center items-center`}
+                                >
+                                    {amISelected(value) && (
+                                        <CheckIcon className="w-[12px] h-[12px] fill-white" />
+                                    )}
+                                </button>
+                                {value.name}
+                            </div>
+                        )
                     })}
             </div>
         )
