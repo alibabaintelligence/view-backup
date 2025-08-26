@@ -116,6 +116,9 @@ const Table = <T,>({ columns, rows, id, isLoading }: Props<T>): React.ReactEleme
                                                     const seen = (row as any).seen
                                                     const is_active = (row as any).is_active
                                                     const required = (row as any).required
+                                                    const relation_exception = (row as any)
+                                                        .relation_exception
+                                                    const items = (row as any).items
                                                     const is_call_finalized = (row as any)
                                                         .is_call_finalized
                                                     const pill = (row as any).pill
@@ -136,6 +139,23 @@ const Table = <T,>({ columns, rows, id, isLoading }: Props<T>): React.ReactEleme
                                                                         <>
                                                                             <is_active.Component
                                                                                 {...is_active.props}
+                                                                            />
+                                                                        </>
+                                                                    )}
+                                                                {typeOfValue === "component" &&
+                                                                    key ===
+                                                                        "relation_exception" && (
+                                                                        <>
+                                                                            <relation_exception.Component
+                                                                                {...relation_exception.props}
+                                                                            />
+                                                                        </>
+                                                                    )}
+                                                                {typeOfValue === "component" &&
+                                                                    key === "items" && (
+                                                                        <>
+                                                                            <items.Component
+                                                                                {...items.props}
                                                                             />
                                                                         </>
                                                                     )}

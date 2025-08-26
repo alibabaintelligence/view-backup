@@ -7,25 +7,39 @@ export interface ICategoryModifierReduced {
     max_select: number
 }
 
-type TModItemRelation = "include" | "modify" | "exclude"
+type TModItemRelation = "modify" | "exclude"
 
 export interface ICategoryModifierItemComplete {
     uid: string
+    cat: Date
     name: string
     price: number
     condition: TModItemRelation | null
 }
 
-type TModExceptionRelation = "include" | "modify" | "exclude"
+export type TModExceptionRelation = "include" | "modify" | "exclude"
 
 export interface ICategoryModifierComplete {
     uid: string
     name: string
+    cat: Date
     required: boolean
     min_select: number
     max_select: number
     relation_exception: TModExceptionRelation | null
     items: ICategoryModifierItemComplete[] | null
+}
+
+export interface ICategorySubItemComplete extends Omit<ICategoryItemComplete, "multi_families"> {
+    conditions: ICategoryModifierItemComplete[] | null
+}
+
+export interface ICategoryItemFamiliComplete {
+    uid: string
+    name: string
+    min_select: number
+    max_select: number
+    items: ICategorySubItemComplete[]
 }
 
 export interface ICategoryItemComplete {
@@ -37,6 +51,7 @@ export interface ICategoryItemComplete {
     is_active: boolean
     is_multi_item: boolean
     modifiers: ICategoryModifierComplete[] | null
+    multi_families: ICategoryItemFamiliComplete[] | null
 }
 
 export interface ICategoryItemReduced {

@@ -4,6 +4,7 @@ import styles from "./ItemView.module.css"
 import { MenuContext } from "../Menu.context"
 import ItemViewSkeleton from "./ItemView.skeleton"
 import { useItemView } from "./useItemView"
+import CompleteModifiers from "./CompleteModifiers/CompleteModifiers"
 
 const ItemView = () => {
     const {
@@ -45,7 +46,11 @@ const ItemView = () => {
             </div>
             <div className={styles.wrapper_container}>
                 {isLoading && <ItemViewSkeleton />}
-                {!isLoading && selectedCategoryItemDataInfo !== null && <>xd</>}
+                {!isLoading && selectedCategoryItemDataInfo !== null && (
+                    <>
+                        <CompleteModifiers value={selectedCategoryItemDataInfo} />
+                    </>
+                )}
             </div>
         </div>
     )

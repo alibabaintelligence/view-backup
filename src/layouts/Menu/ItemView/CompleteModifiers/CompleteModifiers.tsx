@@ -1,0 +1,232 @@
+import styles from "./CompleteModifiers.module.css"
+import EyeIcon from "@/components/Icons/eye"
+import Table, { IColumn } from "@/components/Table/Table"
+import {
+    ICategoryItemComplete,
+    ICategoryModifierComplete,
+    ICategoryModifierItemComplete,
+    ICategoryModifierReduced,
+    TModExceptionRelation,
+} from "@/shared/interfaces/menu/menu.interfaces"
+import { ReactElement } from "react"
+
+interface ViewComponentProps {
+    onClick: () => any
+}
+
+interface IsRequiredComponentProps {
+    required: boolean
+}
+interface RelationExceptionProps {
+    relation_exception: TModExceptionRelation | null
+}
+interface ModItemsProps {
+    items: ICategoryModifierItemComplete[] | null
+}
+
+interface ICompleteModifiersItemsTable
+    extends Omit<
+        ICategoryModifierComplete,
+        "cat" | "required" | "min_select" | "max_select" | "relation_exception" | "items"
+    > {
+    min_select: string
+    max_select: string
+    required: {
+        Component: ({}: IsRequiredComponentProps) => ReactElement
+        props: IsRequiredComponentProps
+    }
+    relation_exception: {
+        Component: ({}: RelationExceptionProps) => ReactElement
+        props: RelationExceptionProps
+    }
+    items: {
+        Component: ({}: ModItemsProps) => ReactElement
+        props: ModItemsProps
+    }
+    view: {
+        Component: ({}: ViewComponentProps) => ReactElement
+        props: ViewComponentProps
+    }
+}
+
+const categoryModifiersTableColumns: IColumn<ICompleteModifiersItemsTable>[] = [
+    {
+        name: "ID",
+        sizePx: 330,
+        dataType: "uid",
+        key: "uid",
+    },
+    {
+        name: "Nombre",
+        sizePx: "flex",
+        dataType: "string",
+        minSizePx: 190,
+        key: "name",
+    },
+    {
+        name: "¿Requerido?",
+        sizePx: 130,
+        dataType: "component",
+        key: "required",
+    },
+    {
+        name: "Mínimo",
+        sizePx: 130,
+        dataType: "string",
+        key: "min_select",
+    },
+    {
+        name: "Máximo",
+        sizePx: 130,
+        dataType: "string",
+        key: "max_select",
+    },
+    {
+        name: "Relación",
+        sizePx: 130,
+        dataType: "component",
+        key: "relation_exception",
+    },
+    {
+        name: "Opciones",
+        sizePx: 300,
+        dataType: "component",
+        key: "items",
+    },
+    {
+        name: "",
+        sizePx: 35,
+        dataType: "component",
+        key: "view",
+    },
+]
+
+interface Props {
+    value: ICategoryItemComplete
+}
+
+const CompleteModifiers = ({ value }: Props) => {
+    const ViewComponent = ({ onClick }: ViewComponentProps): ReactElement => {
+        return (
+            <button
+                onClick={onClick}
+                className={`bg-base-200 hover:bg-base-200-active transition-colors h-[27.5px] w-[27.5px] rounded-md flex justify-center items-center`}
+            >
+                <EyeIcon width="15px" height="15px" className={styles.eye} />
+            </button>
+        )
+    }
+
+    const IsRequiredComponent = ({ required }: IsRequiredComponentProps): ReactElement => {
+        return (
+            <div
+                className={`py-[2px] px-4 rounded-full ${required ? "bg-emerald-600" : "bg-slate-600"} text-[.8rem]`}
+            >
+                {required ? "Sí" : "No"}
+            </div>
+        )
+    }
+
+    const RelationExceptionComponent = ({
+        relation_exception,
+    }: RelationExceptionProps): ReactElement => {
+        const getColor = (): string => {
+            if (relation_exception === null && "Categoría") return "bg-blue-900"
+            if (relation_exception === "include" && "Nuevo") return "bg-emerald-900"
+            if (relation_exception === "modify" && "Editado") return "bg-pink-900"
+            return ""
+        }
+
+        return (
+            <div className={`py-[2px] px-4 rounded-full ${getColor()} text-[.8rem]`}>
+                {relation_exception === null && "Categoría"}
+                {relation_exception === "include" && "Nuevo"}
+                {relation_exception === "modify" && "Editado"}
+            </div>
+        )
+    }
+
+    const ItemsComponent = ({ items }: ModItemsProps): ReactElement => {
+        return (
+            <div className={`py-[2px] px-4 rounded-full text-[.8rem]`}>
+                {items === null && "---"}
+                {items !== null &&
+                    items.map((value: ICategoryModifierItemComplete, index: number) => {
+                        return <div key={index}>{value.name}</div>
+                    })}
+            </div>
+        )
+    }
+
+    const parseData = (): ICompleteModifiersItemsTable[] => {
+        const parsed: ICompleteModifiersItemsTable[] = []
+        if (value.modifiers === null) return []
+
+        const modifiers: ICategoryModifierComplete[] = value.modifiers
+
+        for (
+            let i = 0;
+            i <
+            modifiers.sort((a: ICategoryModifierComplete, b: ICategoryModifierReduced) => {
+                if (a.cat < b.cat) return 1
+                if (a.cat > b.cat) return -1
+                return 0
+            }).length;
+            i++
+        ) {
+            parsed.push({
+                uid: modifiers[i].uid,
+                name: modifiers[i].name,
+                required: {
+                    Component: IsRequiredComponent,
+                    props: {
+                        required: modifiers[i].required,
+                    },
+                },
+                relation_exception: {
+                    Component: RelationExceptionComponent,
+                    props: {
+                        relation_exception: modifiers[i].relation_exception,
+                    },
+                },
+                items: {
+                    Component: ItemsComponent,
+                    props: {
+                        items: modifiers[i].items,
+                    },
+                },
+                min_select: `${modifiers[i].min_select.toString()}`,
+                max_select: `${modifiers[i].max_select.toString()}`,
+
+                view: {
+                    Component: ViewComponent,
+                    props: {
+                        onClick: () => {},
+                    },
+                },
+            })
+        }
+
+        return parsed
+    }
+
+    return (
+        <div className={styles.category}>
+            <div className="w-full flex items-center justify-between mb-4">
+                <div className="text-[1.1rem] flex gap-2 items-center text-slate-200">
+                    Modificadores
+                </div>
+            </div>
+            <div>
+                <Table<ICompleteModifiersItemsTable>
+                    id={`table-category-complete-modifiers-menu-${value.uid}`}
+                    rows={parseData()}
+                    columns={categoryModifiersTableColumns}
+                    isLoading={false}
+                />
+            </div>
+        </div>
+    )
+}
+
+export default CompleteModifiers
