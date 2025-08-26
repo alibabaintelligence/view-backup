@@ -10,6 +10,7 @@ import {
     ICategoryItemComplete,
     ICategoryItemReduced,
     ICategoryModifierComplete,
+    ICategoryModifierItemComplete,
     ICategoryModifierReduced,
 } from "@/shared/interfaces/menu/menu.interfaces"
 
@@ -462,6 +463,67 @@ export const getBusinessCategoryModifierInfoEndpoint: ENDPOINT<
         }
 
         const data: IGetBusinessCategoryModifierInfoData = responseData.data
+
+        res = [data, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}
+
+interface IAddNewCategoryModifierItemArgs {
+    buid: string
+}
+interface IAddNewCategoryModifierItemBody {
+    moduid: string
+    mod_item_name: string
+    mod_item_price: number
+}
+interface IAddNewCategoryModifierItemData {
+    item: ICategoryModifierItemComplete
+}
+
+export const addNewCategoryModifierItemEndpoint: ENDPOINT<
+    IAddNewCategoryModifierItemBody,
+    IAddNewCategoryModifierItemArgs,
+    IAddNewCategoryModifierItemData | null
+> = async (param) => {
+    let res: ENDPOINT_RESPONSE<IAddNewCategoryModifierItemData | null> = [null, null]
+    try {
+        if (!param) {
+            const error: Error = new Error("Error al añadir la opción")
+            res = [null, error]
+            return res
+        }
+
+        const { urlArgs, body } = param
+
+        if (!urlArgs) {
+            const error: Error = new Error("Error al añadir la opción")
+            res = [null, error]
+            return res
+        }
+        if (!body) {
+            const error: Error = new Error("Error al añadir la opción")
+            res = [null, error]
+            return res
+        }
+
+        const axiosRes = await axios.post(`/v1/menus/modifier-item/${urlArgs.buid}`, body, {
+            headers: {
+                "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+            },
+        })
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        const data: IAddNewCategoryModifierItemData = responseData.data
 
         res = [data, null]
         return res

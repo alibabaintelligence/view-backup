@@ -23,6 +23,7 @@ import NewCategoryItemModal from "./Modals/NewCategoryItem/NewCategoryItem"
 import { WrapperContext } from "../Wrapper/Wrapper.context"
 import NewCategoryModifierModal from "./Modals/NewCategoryModifier/NewCategoryModifier"
 import EditCategoryModal from "./Modals/EditCategory/EditCategory"
+import NewModifierItemModal from "./Modals/NewModifierItem/NewModifierItem"
 
 export const MenuContext = createContext<IMenuContext>({} as IMenuContext)
 
@@ -54,6 +55,8 @@ interface IMenuContext {
     setSelectedCategoryModifier: Dispatch<SetStateAction<ICategoryModifierReduced | null>>
     selectedCategoryModifierDataInfo: ICategoryModifierComplete | null
     setSelectedCategoryModifierDataInfo: Dispatch<SetStateAction<ICategoryModifierComplete | null>>
+    isNewCategoryModifierItemModalOpen: boolean
+    setIsNewCategoryModifierItemModalOpen: Dispatch<SetStateAction<boolean>>
 }
 
 const MenuContextWrapper = () => {
@@ -77,6 +80,8 @@ const MenuContextWrapper = () => {
     const [isNewCategoryItemModalOpen, setIsNewCategoryItemModalOpen] = useState<boolean>(false)
     const [isNewCategoryModifierModalOpen, setIsNewCategoryModifierModalOpen] =
         useState<boolean>(false)
+    const [isNewCategoryModifierItemModalOpen, setIsNewCategoryModifierItemModalOpen] =
+        useState<boolean>(false)
     const refNewCategoryItemTocategoryUid = useRef<string | null>(null)
 
     const { currentBusiness } = useContext(WrapperContext)
@@ -94,6 +99,7 @@ const MenuContextWrapper = () => {
         setSelectedCategoryModifierDataInfo(null)
         setSelectedCategoryItemDataInfo(null)
         setIsNewCategoryModalOpen(false)
+        setIsNewCategoryModifierItemModalOpen(false)
         setIsNewCategoryItemModalOpen(false)
         setIsEditCategoryModalOpen(false)
         setIsNewCategoryModifierModalOpen(false)
@@ -152,12 +158,15 @@ const MenuContextWrapper = () => {
                 setSelectedCategoryModifier,
                 selectedCategoryModifierDataInfo,
                 setSelectedCategoryModifierDataInfo,
+                isNewCategoryModifierItemModalOpen,
+                setIsNewCategoryModifierItemModalOpen,
             }}
         >
             {createPortal(<NewCategoryModal />, document.body)}
             {createPortal(<EditCategoryModal />, document.body)}
             {createPortal(<NewCategoryItemModal />, document.body)}
             {createPortal(<NewCategoryModifierModal />, document.body)}
+            {createPortal(<NewModifierItemModal />, document.body)}
             <Menu />
         </MenuContext.Provider>
     )

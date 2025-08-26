@@ -1,12 +1,14 @@
+import Button from "@/components/Button/Button"
 import styles from "./CompleteModifierItems.module.css"
 import PenIcon from "@/components/Icons/pen"
+import PlusIcon from "@/components/Icons/plus"
 import Table, { IColumn } from "@/components/Table/Table"
 import {
     ICategoryModifierComplete,
     ICategoryModifierItemComplete,
-    ICategoryModifierReduced,
 } from "@/shared/interfaces/menu/menu.interfaces"
-import { ReactElement } from "react"
+import { ReactElement, useContext } from "react"
+import { MenuContext } from "../../Menu.context"
 
 interface EditComponentProps {
     onClick: () => any
@@ -54,6 +56,8 @@ interface Props {
 }
 
 const CompleteModifierItems = ({ value }: Props) => {
+    const { setIsNewCategoryModifierItemModalOpen } = useContext(MenuContext)
+
     const EditComponent = ({ onClick }: EditComponentProps): ReactElement => {
         return (
             <button
@@ -101,6 +105,19 @@ const CompleteModifierItems = ({ value }: Props) => {
         <div className={styles.category}>
             <div className="w-full flex items-center justify-between mb-4">
                 <div className="text-[1.1rem] flex gap-2 items-center text-slate-200">Opciones</div>
+                <div>
+                    <Button
+                        onClick={() => {
+                            setIsNewCategoryModifierItemModalOpen(true)
+                        }}
+                        type="outline"
+                        size="sm"
+                        className={styles.btn_icon}
+                    >
+                        <PlusIcon width="12.5px" height="12.5px" className="fill-slate-200" />
+                        Añadir opción
+                    </Button>
+                </div>
             </div>
             <div>
                 <Table<ICompleteModifierItemsTable>
