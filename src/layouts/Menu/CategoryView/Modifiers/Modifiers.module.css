@@ -1,0 +1,11 @@
+.category {
+    width: 100%;
+}
+.eye path {
+    @apply fill-slate-200;
+}
+.btn_icon span {
+    display: flex;
+    @apply gap-2;
+    @apply items-center;
+}

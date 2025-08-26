@@ -5,6 +5,7 @@ import { MenuContext } from "../Menu.context"
 import { useCategoryView } from "./useCategoryView"
 import CategoryViewSkeleton from "./CategoryView.skeleton"
 import Categories from "../Items/Categories/Categories"
+import Modifiers from "./Modifiers/Modifiers"
 
 const CategoryView = () => {
     const {
@@ -50,6 +51,7 @@ const CategoryView = () => {
                 {isLoading && <CategoryViewSkeleton />}
                 {!isLoading && selectedCategoryDataInfo !== null && (
                     <>
+                        <Modifiers value={selectedCategoryDataInfo} />
                         <Categories isInfoView value={selectedCategoryDataInfo} />
                     </>
                 )}

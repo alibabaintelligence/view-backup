@@ -1,10 +1,20 @@
-import { createContext, Dispatch, RefObject, SetStateAction, useRef, useState } from "react"
+import {
+    createContext,
+    Dispatch,
+    RefObject,
+    SetStateAction,
+    useContext,
+    useEffect,
+    useRef,
+    useState,
+} from "react"
 import Menu from "./Menu"
 import { TMenuViews } from "./Menu.types"
 import { ICategory } from "@/shared/interfaces/menu/menu.interfaces"
 import { createPortal } from "react-dom"
 import NewCategoryModal from "./Modals/NewCategory/NewCategory"
 import NewCategoryItemModal from "./Modals/NewCategoryItem/NewCategoryItem"
+import { WrapperContext } from "../Wrapper/Wrapper.context"
 
 export const MenuContext = createContext<IMenuContext>({} as IMenuContext)
 
@@ -36,6 +46,43 @@ const MenuContextWrapper = () => {
     const [isNewCategoryModalOpen, setIsNewCategoryModalOpen] = useState<boolean>(false)
     const [isNewCategoryItemModalOpen, setIsNewCategoryItemModalOpen] = useState<boolean>(false)
     const refNewCategoryItemTocategoryUid = useRef<string | null>(null)
+
+    const { currentBusiness } = useContext(WrapperContext)
+
+    const controller_lastCurrentBusinessUid = useRef<string | null>(null)
+
+    const clearAll = (): void => {
+        setCurrentView("items")
+        setBusinessMenu([])
+        setIsLoadingBusinessMenu(true)
+        setSelectedCategory(null)
+        setSelectedCategoryDataInfo(null)
+        setIsNewCategoryModalOpen(false)
+        setIsNewCategoryItemModalOpen(false)
+        refNewCategoryItemTocategoryUid.current = null
+    }
+
+    useEffect(() => {
+        if (currentBusiness === null) return
+
+        if (
+            controller_lastCurrentBusinessUid.current !== null &&
+            controller_lastCurrentBusinessUid.current === currentBusiness.uid
+        ) {
+            return
+        }
+
+        if (controller_lastCurrentBusinessUid.current === null) {
+            controller_lastCurrentBusinessUid.current = currentBusiness.uid
+            return
+        }
+
+        controller_lastCurrentBusinessUid.current = currentBusiness.uid
+
+        clearAll()
+
+        // eslint-disable-next-line
+    }, [currentBusiness])
 
     return (
         <MenuContext.Provider

@@ -7,7 +7,7 @@ import Button from "@/components/Button/Button"
 import { useContext } from "react"
 import { MenuContext } from "./Menu.context"
 import Items from "./Items/Items"
-import Modifiers from "./Wansoft/Wansoft"
+import Wansoft from "./Wansoft/Wansoft"
 import CategoryView from "./CategoryView/CategoryView"
 
 const Menu = () => {
@@ -95,7 +95,7 @@ const Menu = () => {
                     </div>
                     <div className={styles.wrapper_content}>
                         {currentView === "items" && <Items />}
-                        {currentView === "wansoft" && <Modifiers />}
+                        {currentView === "wansoft" && <Wansoft />}
                     </div>
                 </div>
             )}
