@@ -95,6 +95,20 @@ const Modifiers = ({ value }: Props) => {
         )
     }
 
+    const {
+        setIsNewCategoryModifierModalOpen,
+        setSelectedCategoryItem,
+        setSelectedCategoryItemDataInfo,
+        setSelectedCategoryModifier,
+    } = useContext(MenuContext)
+
+    const selectCategoryModifier = (item: ICategoryModifierReduced): void => {
+        setSelectedCategoryItem(null)
+        setSelectedCategoryItemDataInfo(null)
+
+        setSelectedCategoryModifier(item)
+    }
+
     const parseData = (): IModifiersItemsTable[] => {
         const parsed: IModifiersItemsTable[] = []
 
@@ -122,7 +136,9 @@ const Modifiers = ({ value }: Props) => {
                 view: {
                     Component: ViewComponent,
                     props: {
-                        onClick: () => {},
+                        onClick: () => {
+                            selectCategoryModifier(value.modifiers[i])
+                        },
                     },
                 },
             })
@@ -130,8 +146,6 @@ const Modifiers = ({ value }: Props) => {
 
         return parsed
     }
-
-    const { setIsNewCategoryModifierModalOpen } = useContext(MenuContext)
 
     return (
         <div className={styles.category}>

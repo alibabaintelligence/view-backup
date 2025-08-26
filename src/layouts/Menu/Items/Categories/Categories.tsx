@@ -74,6 +74,8 @@ const Categories = ({ value, isInfoView = false }: Props) => {
         refNewCategoryItemTocategoryUid,
         setSelectedCategory,
         setSelectedCategoryItem,
+        setSelectedCategoryModifier,
+        setSelectedCategoryModifierDataInfo,
     } = useContext(MenuContext)
 
     const ViewComponent = ({ onClick }: ViewComponentProps): ReactElement => {
@@ -100,6 +102,8 @@ const Categories = ({ value, isInfoView = false }: Props) => {
     const selectCategoryItem = (item: ICategoryItemReduced): void => {
         setSelectedCategory(value)
         setSelectedCategoryItem(item)
+        setSelectedCategoryModifier(null)
+        setSelectedCategoryModifierDataInfo(null)
     }
 
     const parseData = (): ICategoriesItemsTable[] => {

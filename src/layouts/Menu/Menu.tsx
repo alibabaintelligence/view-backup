@@ -10,6 +10,7 @@ import Items from "./Items/Items"
 import Wansoft from "./Wansoft/Wansoft"
 import CategoryView from "./CategoryView/CategoryView"
 import ItemView from "./ItemView/ItemView"
+import ModifierView from "./ModifierView/ModifierView"
 
 const Menu = () => {
     const {
@@ -22,6 +23,9 @@ const Menu = () => {
         selectedCategoryItem,
         setSelectedCategoryItem,
         setSelectedCategoryItemDataInfo,
+        selectedCategoryModifier,
+        setSelectedCategoryModifier,
+        setSelectedCategoryModifierDataInfo,
     } = useContext(MenuContext)
 
     return (
@@ -42,15 +46,20 @@ const Menu = () => {
                         </span>
                         <span
                             onClick={() => {
-                                if (selectedCategoryItem === null) return
                                 setSelectedCategoryItem(null)
                                 setSelectedCategoryItemDataInfo(null)
+                                setSelectedCategoryModifier(null)
+                                setSelectedCategoryModifierDataInfo(null)
                             }}
-                            className={`!text-[1.3rem] text-slate-300 ${selectedCategoryItem !== null && "cursor-pointer hover:underline"}`}
+                            className={`!text-[1.3rem] text-slate-300 ${
+                                (selectedCategoryItem !== null ||
+                                    selectedCategoryModifier !== null) &&
+                                "cursor-pointer hover:underline"
+                            }`}
                         >
                             {selectedCategory.name}
                         </span>
-                        {selectedCategoryItem === null && (
+                        {selectedCategoryItem === null && selectedCategoryModifier === null && (
                             <button
                                 onClick={() => {
                                     setIsEditCategoryModalOpen(true)
@@ -64,6 +73,26 @@ const Menu = () => {
                                 />
                             </button>
                         )}
+                    </>
+                )}
+                {selectedCategoryModifier !== null && (
+                    <>
+                        <span className="flex items-center">
+                            <ChevronleftIcon
+                                width="17.5"
+                                height="17.5"
+                                className="fill-slate-300 rotate-180"
+                            />
+                        </span>
+                        <span className="!text-[1.3rem] text-slate-300">
+                            {selectedCategoryModifier.name}
+                        </span>
+                        <button
+                            onClick={() => {}}
+                            className="hover:bg-base-200-active bg-base-200 items-center justify-center p-[6px] flex rounded"
+                        >
+                            <PenIcon width="12.5px" height="12.5px" className="fill-indigo-300" />
+                        </button>
                     </>
                 )}
                 {selectedCategoryItem !== null && (
@@ -87,8 +116,15 @@ const Menu = () => {
                     </>
                 )}
             </h1>
-            {selectedCategory !== null && selectedCategoryItem !== null && <ItemView />}
-            {selectedCategory !== null && selectedCategoryItem === null && <CategoryView />}
+            {selectedCategory !== null &&
+                selectedCategoryModifier !== null &&
+                selectedCategoryItem === null && <ModifierView />}
+            {selectedCategory !== null &&
+                selectedCategoryItem !== null &&
+                selectedCategoryModifier === null && <ItemView />}
+            {selectedCategory !== null &&
+                selectedCategoryItem === null &&
+                selectedCategoryModifier === null && <CategoryView />}
             {selectedCategory === null && (
                 <div className={styles.wrapper}>
                     <div className={styles.wrapper_selection}>

@@ -14,6 +14,8 @@ import {
     ICategory,
     ICategoryItemComplete,
     ICategoryItemReduced,
+    ICategoryModifierComplete,
+    ICategoryModifierReduced,
 } from "@/shared/interfaces/menu/menu.interfaces"
 import { createPortal } from "react-dom"
 import NewCategoryModal from "./Modals/NewCategory/NewCategory"
@@ -48,6 +50,10 @@ interface IMenuContext {
     setSelectedCategoryItem: Dispatch<SetStateAction<ICategoryItemReduced | null>>
     selectedCategoryItemDataInfo: ICategoryItemComplete | null
     setSelectedCategoryItemDataInfo: Dispatch<SetStateAction<ICategoryItemComplete | null>>
+    selectedCategoryModifier: ICategoryModifierReduced | null
+    setSelectedCategoryModifier: Dispatch<SetStateAction<ICategoryModifierReduced | null>>
+    selectedCategoryModifierDataInfo: ICategoryModifierComplete | null
+    setSelectedCategoryModifierDataInfo: Dispatch<SetStateAction<ICategoryModifierComplete | null>>
 }
 
 const MenuContextWrapper = () => {
@@ -56,12 +62,15 @@ const MenuContextWrapper = () => {
     const [isLoadingBusinessMenu, setIsLoadingBusinessMenu] = useState<boolean>(true)
     const [selectedCategory, setSelectedCategory] = useState<ICategory | null>(null)
     const [selectedCategoryDataInfo, setSelectedCategoryDataInfo] = useState<ICategory | null>(null)
-
     const [selectedCategoryItem, setSelectedCategoryItem] = useState<ICategoryItemReduced | null>(
         null
     )
     const [selectedCategoryItemDataInfo, setSelectedCategoryItemDataInfo] =
         useState<ICategoryItemComplete | null>(null)
+    const [selectedCategoryModifier, setSelectedCategoryModifier] =
+        useState<ICategoryModifierReduced | null>(null)
+    const [selectedCategoryModifierDataInfo, setSelectedCategoryModifierDataInfo] =
+        useState<ICategoryModifierComplete | null>(null)
 
     const [isNewCategoryModalOpen, setIsNewCategoryModalOpen] = useState<boolean>(false)
     const [isEditCategoryModalOpen, setIsEditCategoryModalOpen] = useState<boolean>(false)
@@ -81,6 +90,8 @@ const MenuContextWrapper = () => {
         setSelectedCategory(null)
         setSelectedCategoryDataInfo(null)
         setSelectedCategoryItem(null)
+        setSelectedCategoryModifier(null)
+        setSelectedCategoryModifierDataInfo(null)
         setSelectedCategoryItemDataInfo(null)
         setIsNewCategoryModalOpen(false)
         setIsNewCategoryItemModalOpen(false)
@@ -137,6 +148,10 @@ const MenuContextWrapper = () => {
                 setSelectedCategoryItem,
                 selectedCategoryItemDataInfo,
                 setSelectedCategoryItemDataInfo,
+                selectedCategoryModifier,
+                setSelectedCategoryModifier,
+                selectedCategoryModifierDataInfo,
+                setSelectedCategoryModifierDataInfo,
             }}
         >
             {createPortal(<NewCategoryModal />, document.body)}
