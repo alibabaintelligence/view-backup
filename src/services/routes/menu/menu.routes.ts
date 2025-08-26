@@ -532,3 +532,68 @@ export const addNewCategoryModifierItemEndpoint: ENDPOINT<
         return res
     }
 }
+
+interface IAddNewExclusiveModifierBody {
+    itemuid: string
+    name: string
+    required: boolean
+    min_select: number
+    max_select: number
+}
+
+interface IAddNewExclusiveModifierArgs {
+    buid: string
+}
+
+interface IAddNewExclusiveModifierData {
+    modifier: ICategoryModifierComplete
+}
+
+export const addNewExclusiveModifierEndpoint: ENDPOINT<
+    IAddNewExclusiveModifierBody,
+    IAddNewExclusiveModifierArgs,
+    IAddNewExclusiveModifierData | null
+> = async (param) => {
+    let res: ENDPOINT_RESPONSE<IAddNewExclusiveModifierData | null> = [null, null]
+    try {
+        if (!param) {
+            const error: Error = new Error("Error al añadir el modificador")
+            res = [null, error]
+            return res
+        }
+
+        const { urlArgs, body } = param
+
+        if (!urlArgs) {
+            const error: Error = new Error("Error al añadir el modificador")
+            res = [null, error]
+            return res
+        }
+        if (!body) {
+            const error: Error = new Error("Error al añadir el modificador")
+            res = [null, error]
+            return res
+        }
+
+        const axiosRes = await axios.post(`/v1/menus/item-modifier/${urlArgs.buid}`, body, {
+            headers: {
+                "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+            },
+        })
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        const data: IAddNewExclusiveModifierData = responseData.data
+
+        res = [data, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}

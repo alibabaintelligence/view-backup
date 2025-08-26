@@ -1,5 +1,6 @@
 import styles from "./CompleteModifiers.module.css"
 import EyeIcon from "@/components/Icons/eye"
+import PlusIcon from "@/components/Icons/plus"
 import CheckIcon from "@/components/Icons/check"
 import Table, { IColumn } from "@/components/Table/Table"
 import {
@@ -9,7 +10,9 @@ import {
     ICategoryModifierReduced,
     TModExceptionRelation,
 } from "@/shared/interfaces/menu/menu.interfaces"
-import { ReactElement } from "react"
+import { ReactElement, useContext } from "react"
+import { MenuContext } from "../../Menu.context"
+import Button from "@/components/Button/Button"
 
 interface ViewComponentProps {
     onClick: () => any
@@ -107,6 +110,8 @@ interface Props {
 }
 
 const CompleteModifiers = ({ value }: Props) => {
+    const { setIsNewExclusiveModifierModalOpen } = useContext(MenuContext)
+
     const ViewComponent = ({ onClick }: ViewComponentProps): ReactElement => {
         return (
             <button
@@ -158,7 +163,9 @@ const CompleteModifiers = ({ value }: Props) => {
         return (
             <div className={`py-[2px] px-4 rounded-full text-[.9rem] flex flex-col gap-1`}>
                 {items === null && "---"}
+                {items?.length === 0 && "---"}
                 {items !== null &&
+                    items.length > 0 &&
                     items.map((value: ICategoryModifierItemComplete, index: number) => {
                         return (
                             <div key={index} className="flex items-center gap-2">
@@ -235,6 +242,19 @@ const CompleteModifiers = ({ value }: Props) => {
             <div className="w-full flex items-center justify-between mb-4">
                 <div className="text-[1.1rem] flex gap-2 items-center text-slate-200">
                     Modificadores
+                </div>
+                <div>
+                    <Button
+                        onClick={() => {
+                            setIsNewExclusiveModifierModalOpen(true)
+                        }}
+                        type="outline"
+                        size="sm"
+                        className={styles.btn_icon}
+                    >
+                        <PlusIcon width="12.5px" height="12.5px" className="fill-slate-200" />
+                        Añadir modificador
+                    </Button>
                 </div>
             </div>
             <div>
