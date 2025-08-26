@@ -16,6 +16,7 @@ import NewCategoryModal from "./Modals/NewCategory/NewCategory"
 import NewCategoryItemModal from "./Modals/NewCategoryItem/NewCategoryItem"
 import { WrapperContext } from "../Wrapper/Wrapper.context"
 import NewCategoryModifierModal from "./Modals/NewCategoryModifier/NewCategoryModifier"
+import EditCategoryModal from "./Modals/EditCategory/EditCategory"
 
 export const MenuContext = createContext<IMenuContext>({} as IMenuContext)
 
@@ -37,6 +38,8 @@ interface IMenuContext {
     setSelectedCategoryDataInfo: Dispatch<SetStateAction<ICategory | null>>
     isNewCategoryModifierModalOpen: boolean
     setIsNewCategoryModifierModalOpen: Dispatch<SetStateAction<boolean>>
+    isEditCategoryModalOpen: boolean
+    setIsEditCategoryModalOpen: Dispatch<SetStateAction<boolean>>
 }
 
 const MenuContextWrapper = () => {
@@ -47,6 +50,7 @@ const MenuContextWrapper = () => {
     const [selectedCategoryDataInfo, setSelectedCategoryDataInfo] = useState<ICategory | null>(null)
 
     const [isNewCategoryModalOpen, setIsNewCategoryModalOpen] = useState<boolean>(false)
+    const [isEditCategoryModalOpen, setIsEditCategoryModalOpen] = useState<boolean>(false)
     const [isNewCategoryItemModalOpen, setIsNewCategoryItemModalOpen] = useState<boolean>(false)
     const [isNewCategoryModifierModalOpen, setIsNewCategoryModifierModalOpen] =
         useState<boolean>(false)
@@ -64,6 +68,7 @@ const MenuContextWrapper = () => {
         setSelectedCategoryDataInfo(null)
         setIsNewCategoryModalOpen(false)
         setIsNewCategoryItemModalOpen(false)
+        setIsEditCategoryModalOpen(false)
         setIsNewCategoryModifierModalOpen(false)
         refNewCategoryItemTocategoryUid.current = null
     }
@@ -110,9 +115,12 @@ const MenuContextWrapper = () => {
                 setSelectedCategoryDataInfo,
                 isNewCategoryModifierModalOpen,
                 setIsNewCategoryModifierModalOpen,
+                isEditCategoryModalOpen,
+                setIsEditCategoryModalOpen,
             }}
         >
             {createPortal(<NewCategoryModal />, document.body)}
+            {createPortal(<EditCategoryModal />, document.body)}
             {createPortal(<NewCategoryItemModal />, document.body)}
             {createPortal(<NewCategoryModifierModal />, document.body)}
             <Menu />

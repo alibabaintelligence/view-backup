@@ -17,6 +17,7 @@ const Menu = () => {
         setIsNewCategoryModalOpen,
         setIsLoadingBusinessMenu,
         selectedCategory,
+        setIsEditCategoryModalOpen,
     } = useContext(MenuContext)
 
     return (
@@ -38,7 +39,12 @@ const Menu = () => {
                         <span className="!text-[1.3rem] text-slate-300">
                             {selectedCategory.name}
                         </span>
-                        <button className="hover:bg-base-200-active bg-base-200 items-center justify-center p-[6px] flex rounded">
+                        <button
+                            onClick={() => {
+                                setIsEditCategoryModalOpen(true)
+                            }}
+                            className="hover:bg-base-200-active bg-base-200 items-center justify-center p-[6px] flex rounded"
+                        >
                             <PenIcon width="12.5px" height="12.5px" className="fill-indigo-300" />
                         </button>
                     </>
