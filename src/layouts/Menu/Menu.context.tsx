@@ -15,6 +15,7 @@ import { createPortal } from "react-dom"
 import NewCategoryModal from "./Modals/NewCategory/NewCategory"
 import NewCategoryItemModal from "./Modals/NewCategoryItem/NewCategoryItem"
 import { WrapperContext } from "../Wrapper/Wrapper.context"
+import NewCategoryModifierModal from "./Modals/NewCategoryModifier/NewCategoryModifier"
 
 export const MenuContext = createContext<IMenuContext>({} as IMenuContext)
 
@@ -34,6 +35,8 @@ interface IMenuContext {
     setSelectedCategory: Dispatch<SetStateAction<ICategory | null>>
     selectedCategoryDataInfo: ICategory | null
     setSelectedCategoryDataInfo: Dispatch<SetStateAction<ICategory | null>>
+    isNewCategoryModifierModalOpen: boolean
+    setIsNewCategoryModifierModalOpen: Dispatch<SetStateAction<boolean>>
 }
 
 const MenuContextWrapper = () => {
@@ -45,6 +48,8 @@ const MenuContextWrapper = () => {
 
     const [isNewCategoryModalOpen, setIsNewCategoryModalOpen] = useState<boolean>(false)
     const [isNewCategoryItemModalOpen, setIsNewCategoryItemModalOpen] = useState<boolean>(false)
+    const [isNewCategoryModifierModalOpen, setIsNewCategoryModifierModalOpen] =
+        useState<boolean>(false)
     const refNewCategoryItemTocategoryUid = useRef<string | null>(null)
 
     const { currentBusiness } = useContext(WrapperContext)
@@ -59,6 +64,7 @@ const MenuContextWrapper = () => {
         setSelectedCategoryDataInfo(null)
         setIsNewCategoryModalOpen(false)
         setIsNewCategoryItemModalOpen(false)
+        setIsNewCategoryModifierModalOpen(false)
         refNewCategoryItemTocategoryUid.current = null
     }
 
@@ -102,10 +108,13 @@ const MenuContextWrapper = () => {
                 setSelectedCategory,
                 selectedCategoryDataInfo,
                 setSelectedCategoryDataInfo,
+                isNewCategoryModifierModalOpen,
+                setIsNewCategoryModifierModalOpen,
             }}
         >
             {createPortal(<NewCategoryModal />, document.body)}
             {createPortal(<NewCategoryItemModal />, document.body)}
+            {createPortal(<NewCategoryModifierModal />, document.body)}
             <Menu />
         </MenuContext.Provider>
     )

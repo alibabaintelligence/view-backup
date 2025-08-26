@@ -115,6 +115,7 @@ const Table = <T,>({ columns, rows, id, isLoading }: Props<T>): React.ReactEleme
                                                     const view = (row as any).view
                                                     const seen = (row as any).seen
                                                     const is_active = (row as any).is_active
+                                                    const required = (row as any).required
                                                     const is_call_finalized = (row as any)
                                                         .is_call_finalized
                                                     const pill = (row as any).pill
@@ -135,6 +136,14 @@ const Table = <T,>({ columns, rows, id, isLoading }: Props<T>): React.ReactEleme
                                                                         <>
                                                                             <is_active.Component
                                                                                 {...is_active.props}
+                                                                            />
+                                                                        </>
+                                                                    )}
+                                                                {typeOfValue === "component" &&
+                                                                    key === "required" && (
+                                                                        <>
+                                                                            <required.Component
+                                                                                {...required.props}
                                                                             />
                                                                         </>
                                                                     )}
