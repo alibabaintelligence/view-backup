@@ -69,6 +69,13 @@ interface Props {
 }
 
 const Categories = ({ value, isInfoView = false }: Props) => {
+    const {
+        setIsNewCategoryItemModalOpen,
+        refNewCategoryItemTocategoryUid,
+        setSelectedCategory,
+        setSelectedCategoryItem,
+    } = useContext(MenuContext)
+
     const ViewComponent = ({ onClick }: ViewComponentProps): ReactElement => {
         return (
             <button
@@ -88,6 +95,11 @@ const Categories = ({ value, isInfoView = false }: Props) => {
                 {is_active ? "Sí" : "No"}
             </div>
         )
+    }
+
+    const selectCategoryItem = (item: ICategoryItemReduced): void => {
+        setSelectedCategory(value)
+        setSelectedCategoryItem(item)
     }
 
     const parseData = (): ICategoriesItemsTable[] => {
@@ -116,7 +128,9 @@ const Categories = ({ value, isInfoView = false }: Props) => {
                 view: {
                     Component: ViewComponent,
                     props: {
-                        onClick: () => {},
+                        onClick: () => {
+                            selectCategoryItem(value.items[i])
+                        },
                     },
                 },
             })
@@ -124,9 +138,6 @@ const Categories = ({ value, isInfoView = false }: Props) => {
 
         return parsed
     }
-
-    const { setIsNewCategoryItemModalOpen, refNewCategoryItemTocategoryUid, setSelectedCategory } =
-        useContext(MenuContext)
 
     return (
         <div className={styles.category}>

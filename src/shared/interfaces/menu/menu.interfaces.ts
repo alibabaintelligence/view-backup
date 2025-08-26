@@ -7,6 +7,38 @@ export interface ICategoryModifierReduced {
     max_select: number
 }
 
+type TModItemRelation = "include" | "modify" | "exclude"
+
+export interface ICategoryModifierItemComplete {
+    uid: string
+    name: string
+    price: number
+    condition: TModItemRelation | null
+}
+
+type TModExceptionRelation = "include" | "modify" | "exclude"
+
+export interface ICategoryModifierComplete {
+    uid: string
+    name: string
+    required: boolean
+    min_select: number
+    max_select: number
+    relation_exception: TModExceptionRelation | null
+    items: ICategoryModifierItemComplete[] | null
+}
+
+export interface ICategoryItemComplete {
+    uid: string
+    cat: Date
+    name: string
+    price: number
+    description: string
+    is_active: boolean
+    is_multi_item: boolean
+    modifiers: ICategoryModifierComplete[] | null
+}
+
 export interface ICategoryItemReduced {
     uid: string
     cat: Date

@@ -7,6 +7,7 @@ import axios from "../../index"
 import { getCookie } from "@/shared/utils/token"
 import {
     ICategory,
+    ICategoryItemComplete,
     ICategoryItemReduced,
     ICategoryModifierReduced,
 } from "@/shared/interfaces/menu/menu.interfaces"
@@ -351,6 +352,62 @@ export const editCategoryEndpoint: ENDPOINT<
         }
 
         res = [null, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}
+
+export interface IGetBusinessCategoryItemInfoArgs {
+    buid: string
+    catuid: string
+    itemuid: string
+}
+export interface IGetBusinessCategoryItemInfoData {
+    item: ICategoryItemComplete
+}
+
+export const getBusinessCategoryItemInfoEndpoint: ENDPOINT<
+    null,
+    IGetBusinessCategoryItemInfoArgs,
+    IGetBusinessCategoryItemInfoData | null
+> = async (param) => {
+    let res: ENDPOINT_RESPONSE<IGetBusinessCategoryItemInfoData | null> = [null, null]
+    try {
+        if (!param) {
+            const error: Error = new Error("Error al traer la información del platillo")
+            res = [null, error]
+            return res
+        }
+
+        const { urlArgs } = param
+
+        if (!urlArgs) {
+            const error: Error = new Error("Error al traer la información del platillo")
+            res = [null, error]
+            return res
+        }
+
+        const axiosRes = await axios.get(
+            `/v1/menus/item-info/${urlArgs.buid}/${urlArgs.catuid}/${urlArgs.itemuid}`,
+            {
+                headers: {
+                    "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+                },
+            }
+        )
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        const data: IGetBusinessCategoryItemInfoData = responseData.data
+
+        res = [data, null]
         return res
     } catch {
         res = [null, null]

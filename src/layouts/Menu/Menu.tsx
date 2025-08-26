@@ -9,6 +9,7 @@ import { MenuContext } from "./Menu.context"
 import Items from "./Items/Items"
 import Wansoft from "./Wansoft/Wansoft"
 import CategoryView from "./CategoryView/CategoryView"
+import ItemView from "./ItemView/ItemView"
 
 const Menu = () => {
     const {
@@ -18,6 +19,9 @@ const Menu = () => {
         setIsLoadingBusinessMenu,
         selectedCategory,
         setIsEditCategoryModalOpen,
+        selectedCategoryItem,
+        setSelectedCategoryItem,
+        setSelectedCategoryItemDataInfo,
     } = useContext(MenuContext)
 
     return (
@@ -36,13 +40,46 @@ const Menu = () => {
                                 className="fill-slate-300 rotate-180"
                             />
                         </span>
-                        <span className="!text-[1.3rem] text-slate-300">
+                        <span
+                            onClick={() => {
+                                if (selectedCategoryItem === null) return
+                                setSelectedCategoryItem(null)
+                                setSelectedCategoryItemDataInfo(null)
+                            }}
+                            className={`!text-[1.3rem] text-slate-300 ${selectedCategoryItem !== null && "cursor-pointer hover:underline"}`}
+                        >
                             {selectedCategory.name}
                         </span>
+                        {selectedCategoryItem === null && (
+                            <button
+                                onClick={() => {
+                                    setIsEditCategoryModalOpen(true)
+                                }}
+                                className="hover:bg-base-200-active bg-base-200 items-center justify-center p-[6px] flex rounded"
+                            >
+                                <PenIcon
+                                    width="12.5px"
+                                    height="12.5px"
+                                    className="fill-indigo-300"
+                                />
+                            </button>
+                        )}
+                    </>
+                )}
+                {selectedCategoryItem !== null && (
+                    <>
+                        <span className="flex items-center">
+                            <ChevronleftIcon
+                                width="17.5"
+                                height="17.5"
+                                className="fill-slate-300 rotate-180"
+                            />
+                        </span>
+                        <span className="!text-[1.3rem] text-slate-300">
+                            {selectedCategoryItem.name}
+                        </span>
                         <button
-                            onClick={() => {
-                                setIsEditCategoryModalOpen(true)
-                            }}
+                            onClick={() => {}}
                             className="hover:bg-base-200-active bg-base-200 items-center justify-center p-[6px] flex rounded"
                         >
                             <PenIcon width="12.5px" height="12.5px" className="fill-indigo-300" />
@@ -50,7 +87,8 @@ const Menu = () => {
                     </>
                 )}
             </h1>
-            {selectedCategory !== null && <CategoryView />}
+            {selectedCategory !== null && selectedCategoryItem !== null && <ItemView />}
+            {selectedCategory !== null && selectedCategoryItem === null && <CategoryView />}
             {selectedCategory === null && (
                 <div className={styles.wrapper}>
                     <div className={styles.wrapper_selection}>
