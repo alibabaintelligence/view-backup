@@ -9,3 +9,8 @@
     @apply gap-2;
     @apply items-center;
 }
+
+.classNameIfHide div:not(:has(button[attr-css="no-hide"])) {
+    text-decoration: line-through;
+    opacity: 0.65;
+}

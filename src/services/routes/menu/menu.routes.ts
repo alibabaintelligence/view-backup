@@ -662,3 +662,66 @@ export const addEditExclusiveModifierEndpoint: ENDPOINT<
         return res
     }
 }
+
+interface IToggleExclusiveModifierBody {
+    moduid: string
+    itemuid: string
+    relation: "exclude" | "include"
+}
+
+interface IToggleExclusiveModifierArgs {
+    buid: string
+}
+
+interface IToggleExclusiveModifierData {
+    modifier: ICategoryModifierComplete
+}
+
+export const toggleExclusiveModifierEndpoint: ENDPOINT<
+    IToggleExclusiveModifierBody,
+    IToggleExclusiveModifierArgs,
+    IToggleExclusiveModifierData | null
+> = async (param) => {
+    let res: ENDPOINT_RESPONSE<IToggleExclusiveModifierData | null> = [null, null]
+    try {
+        if (!param) {
+            const error: Error = new Error("Error al actualizar el modificador")
+            res = [null, error]
+            return res
+        }
+
+        const { urlArgs, body } = param
+
+        if (!urlArgs) {
+            const error: Error = new Error("Error al actualizar el modificador")
+            res = [null, error]
+            return res
+        }
+        if (!body) {
+            const error: Error = new Error("Error al actualizar el modificador")
+            res = [null, error]
+            return res
+        }
+
+        const axiosRes = await axios.put(`/v1/menus/toggle-modifier/${urlArgs.buid}`, body, {
+            headers: {
+                "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+            },
+        })
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        const data: IToggleExclusiveModifierData = responseData.data
+
+        res = [data, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}

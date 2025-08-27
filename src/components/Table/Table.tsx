@@ -15,9 +15,16 @@ interface Props<T> {
     columns: IColumn<T>[]
     id: string
     isLoading?: boolean
+    classNameIfHide?: string
 }
 
-const Table = <T,>({ columns, rows, id, isLoading }: Props<T>): React.ReactElement => {
+const Table = <T,>({
+    columns,
+    rows,
+    id,
+    isLoading,
+    classNameIfHide = "",
+}: Props<T>): React.ReactElement => {
     const [canDisplayRows, setCanDisplayRows] = useState<boolean>(false)
     const [_, setToggleRefresh] = useState<boolean>(false)
 
@@ -107,12 +114,16 @@ const Table = <T,>({ columns, rows, id, isLoading }: Props<T>): React.ReactEleme
                                         )
 
                                         return (
-                                            <div key={i} className={styles.row}>
+                                            <div
+                                                key={i}
+                                                className={`${styles.row} ${(row as any)?.hide ? classNameIfHide : ""}`}
+                                            >
                                                 {keys.map((key: keyof T, j: number) => {
                                                     const value: T[keyof T] = row[key]
                                                     const typeOfValue = columns[j].dataType
                                                     const edit = (row as any).edit
                                                     const view = (row as any).view
+                                                    const deleteRef = (row as any).delete
                                                     const seen = (row as any).seen
                                                     const is_active = (row as any).is_active
                                                     const required = (row as any).required
@@ -126,6 +137,14 @@ const Table = <T,>({ columns, rows, id, isLoading }: Props<T>): React.ReactEleme
                                                     return (
                                                         <div key={j} style={getRowStyles(j)}>
                                                             <div className={getClasses(columns[j])}>
+                                                                {typeOfValue === "component" &&
+                                                                    key === "delete" && (
+                                                                        <>
+                                                                            <deleteRef.Component
+                                                                                {...deleteRef.props}
+                                                                            />
+                                                                        </>
+                                                                    )}
                                                                 {typeOfValue === "component" &&
                                                                     key === "edit" && (
                                                                         <>

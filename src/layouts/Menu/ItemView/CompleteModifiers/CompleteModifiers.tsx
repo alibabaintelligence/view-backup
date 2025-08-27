@@ -1,6 +1,8 @@
 import styles from "./CompleteModifiers.module.css"
 import EyeIcon from "@/components/Icons/eye"
 import PenIcon from "@/components/Icons/pen"
+import TrashIcon from "@/components/Icons/xmark"
+import ReloadIcon from "@/components/Icons/repeat"
 import PlusIcon from "@/components/Icons/plus"
 import CheckIcon from "@/components/Icons/check"
 import Table, { IColumn } from "@/components/Table/Table"
@@ -13,13 +15,21 @@ import {
 } from "@/shared/interfaces/menu/menu.interfaces"
 import { ReactElement, useContext } from "react"
 import { MenuContext } from "../../Menu.context"
-import Button from "@/components/Button/Button"
+import Button, { ButtonLoader } from "@/components/Button/Button"
+import { useCompleteModifiers } from "./useCompleteModifiers"
 
 interface ViewComponentProps {
     onClick: () => any
+    hide: boolean
 }
 interface EditComponentProps {
     onClick: () => any
+    hide: boolean
+}
+interface DeleteComponentProps {
+    onClick: () => any
+    isLoading: boolean
+    hide: boolean
 }
 
 interface IsRequiredComponentProps {
@@ -30,6 +40,7 @@ interface RelationExceptionProps {
 }
 interface ModItemsProps {
     items: ICategoryModifierItemComplete[] | null
+    hide: boolean
 }
 
 interface ICompleteModifiersItemsTable
@@ -59,6 +70,11 @@ interface ICompleteModifiersItemsTable
         Component: ({}: EditComponentProps) => ReactElement
         props: EditComponentProps
     }
+    delete: {
+        Component: ({}: DeleteComponentProps) => ReactElement
+        props: DeleteComponentProps
+    }
+    hide: boolean
 }
 
 const categoryModifiersTableColumns: IColumn<ICompleteModifiersItemsTable>[] = [
@@ -83,13 +99,13 @@ const categoryModifiersTableColumns: IColumn<ICompleteModifiersItemsTable>[] = [
     },
     {
         name: "Mínimo",
-        sizePx: 130,
+        sizePx: 100,
         dataType: "string",
         key: "min_select",
     },
     {
         name: "Máximo",
-        sizePx: 130,
+        sizePx: 100,
         dataType: "string",
         key: "max_select",
     },
@@ -117,6 +133,12 @@ const categoryModifiersTableColumns: IColumn<ICompleteModifiersItemsTable>[] = [
         dataType: "component",
         key: "edit",
     },
+    {
+        name: "",
+        sizePx: 35,
+        dataType: "component",
+        key: "delete",
+    },
 ]
 
 interface Props {
@@ -133,22 +155,46 @@ const CompleteModifiers = ({ value }: Props) => {
         refEditExclusiveModifier,
     } = useContext(MenuContext)
 
-    const ViewComponent = ({ onClick }: ViewComponentProps): ReactElement => {
+    const { toggleExclusiveModifier, isLoadingToggle } = useCompleteModifiers()
+
+    const ViewComponent = ({ onClick, hide }: ViewComponentProps): ReactElement => {
         return (
             <button
                 onClick={onClick}
-                className={`bg-base-200 hover:bg-base-200-active transition-colors h-[27.5px] w-[27.5px] rounded-md flex justify-center items-center`}
+                className={`bg-base-200 ${hide && "cursor-not-allowed !bg-base-200"} hover:bg-base-200-active transition-colors h-[27.5px] w-[27.5px] rounded-md flex justify-center items-center`}
             >
                 <EyeIcon width="15px" height="15px" className={styles.eye} />
             </button>
         )
     }
 
-    const EditComponent = ({ onClick }: EditComponentProps): ReactElement => {
+    const DeleteComponent = ({ onClick, isLoading, hide }: DeleteComponentProps): ReactElement => {
         return (
             <button
                 onClick={onClick}
-                className={`bg-base-200 hover:bg-base-200-active transition-colors h-[27.5px] w-[27.5px] rounded-md flex justify-center items-center`}
+                attr-css={hide ? "no-hide" : ""}
+                className={`${hide ? "bg-emerald-600 hover:bg-emerald-500" : "bg-red-600 hover:bg-red-500"} transition-colors h-[27.5px] w-[27.5px] rounded-md flex justify-center items-center`}
+            >
+                {isLoading && <ButtonLoader type="primary" size="sm" />}
+                {!isLoading && (
+                    <>
+                        {hide && (
+                            <ReloadIcon width="17.5px" height="17.5px" className={styles.eye} />
+                        )}
+                        {!hide && (
+                            <TrashIcon width="17.5px" height="17.5px" className={styles.eye} />
+                        )}
+                    </>
+                )}
+            </button>
+        )
+    }
+
+    const EditComponent = ({ onClick, hide }: EditComponentProps): ReactElement => {
+        return (
+            <button
+                onClick={onClick}
+                className={`bg-indigo-800 ${hide && "cursor-not-allowed !bg-base-200"} hover:bg-indigo-700 transition-colors h-[27.5px] w-[27.5px] rounded-md flex justify-center items-center`}
             >
                 <PenIcon width="15px" height="15px" className={styles.eye} />
             </button>
@@ -172,6 +218,7 @@ const CompleteModifiers = ({ value }: Props) => {
             if (relation_exception === null) return "bg-blue-900"
             if (relation_exception === "include") return "bg-emerald-900"
             if (relation_exception === "modify") return "bg-pink-900"
+            if (relation_exception === "exclude") return "bg-base-200"
             return ""
         }
 
@@ -180,12 +227,15 @@ const CompleteModifiers = ({ value }: Props) => {
                 {relation_exception === null && "Categoría"}
                 {relation_exception === "include" && "Exclusivo"}
                 {relation_exception === "modify" && "Editado"}
+                {relation_exception === "exclude" && "Excluido"}
             </div>
         )
     }
 
-    const ItemsComponent = ({ items }: ModItemsProps): ReactElement => {
-        const toggleItem = (): void => {}
+    const ItemsComponent = ({ items, hide }: ModItemsProps): ReactElement => {
+        const toggleItem = (): void => {
+            if (hide) return
+        }
 
         const amISelected = (v: ICategoryModifierItemComplete): boolean => {
             if (v.condition === null) return true
@@ -203,7 +253,7 @@ const CompleteModifiers = ({ value }: Props) => {
                             <div key={index} className="flex items-center gap-2">
                                 <button
                                     onClick={toggleItem}
-                                    className={`w-[14.5px] h-[14.5px] ${amISelected(value) ? "bg-blue-500 hover:bg-blue-700" : "bg-base-200-hover hover:bg-slate-600"} rounded-sm flex justify-center items-center`}
+                                    className={`w-[14.5px] h-[14.5px] ${hide && "cursor-not-allowed !bg-base-200"} ${amISelected(value) ? "bg-blue-500 hover:bg-blue-700" : "bg-base-200-hover hover:bg-slate-600"} rounded-sm flex justify-center items-center`}
                                 >
                                     {amISelected(value) && (
                                         <CheckIcon className="w-[12px] h-[12px] fill-white" />
@@ -235,7 +285,12 @@ const CompleteModifiers = ({ value }: Props) => {
         for (
             let i = 0;
             i <
-            modifiers.sort((a: ICategoryModifierComplete, b: ICategoryModifierReduced) => {
+            modifiers.sort((a: ICategoryModifierComplete, b: ICategoryModifierComplete) => {
+                if (a.relation_exception === "exclude" && b.relation_exception !== "exclude")
+                    return 1
+                if (a.relation_exception !== "exclude" && b.relation_exception === "exclude")
+                    return -1
+
                 if (a.cat < b.cat) return 1
                 if (a.cat > b.cat) return -1
                 return 0
@@ -243,6 +298,7 @@ const CompleteModifiers = ({ value }: Props) => {
             i++
         ) {
             parsed.push({
+                hide: modifiers[i].relation_exception === "exclude",
                 uid: modifiers[i].uid,
                 name: modifiers[i].name,
                 required: {
@@ -261,26 +317,42 @@ const CompleteModifiers = ({ value }: Props) => {
                     Component: ItemsComponent,
                     props: {
                         items: modifiers[i].items,
+                        hide: modifiers[i].relation_exception === "exclude",
                     },
                 },
                 min_select: `${modifiers[i].min_select.toString()}`,
                 max_select: `${modifiers[i].max_select.toString()}`,
-
                 view: {
                     Component: ViewComponent,
                     props: {
                         onClick: () => {
+                            if (modifiers[i].relation_exception === "exclude") return
+
                             selectCategoryModifier(modifiers[i])
                         },
+                        hide: modifiers[i].relation_exception === "exclude",
                     },
                 },
                 edit: {
                     Component: EditComponent,
                     props: {
                         onClick: () => {
+                            if (modifiers[i].relation_exception === "exclude") return
+
                             setIsEditExclusiveModifierModalOpen(true)
                             refEditExclusiveModifier.current = modifiers[i]
                         },
+                        hide: modifiers[i].relation_exception === "exclude",
+                    },
+                },
+                delete: {
+                    Component: DeleteComponent,
+                    props: {
+                        onClick: () => {
+                            toggleExclusiveModifier(modifiers[i])
+                        },
+                        isLoading: isLoadingToggle === modifiers[i].uid,
+                        hide: modifiers[i].relation_exception === "exclude",
                     },
                 },
             })
@@ -315,6 +387,7 @@ const CompleteModifiers = ({ value }: Props) => {
                     rows={parseData()}
                     columns={categoryModifiersTableColumns}
                     isLoading={false}
+                    classNameIfHide={styles.classNameIfHide}
                 />
             </div>
         </div>
