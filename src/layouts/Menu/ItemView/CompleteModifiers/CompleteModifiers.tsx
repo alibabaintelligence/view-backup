@@ -1,5 +1,6 @@
 import styles from "./CompleteModifiers.module.css"
 import EyeIcon from "@/components/Icons/eye"
+import PenIcon from "@/components/Icons/pen"
 import PlusIcon from "@/components/Icons/plus"
 import CheckIcon from "@/components/Icons/check"
 import Table, { IColumn } from "@/components/Table/Table"
@@ -15,6 +16,9 @@ import { MenuContext } from "../../Menu.context"
 import Button from "@/components/Button/Button"
 
 interface ViewComponentProps {
+    onClick: () => any
+}
+interface EditComponentProps {
     onClick: () => any
 }
 
@@ -50,6 +54,10 @@ interface ICompleteModifiersItemsTable
     view: {
         Component: ({}: ViewComponentProps) => ReactElement
         props: ViewComponentProps
+    }
+    edit: {
+        Component: ({}: EditComponentProps) => ReactElement
+        props: EditComponentProps
     }
 }
 
@@ -103,6 +111,12 @@ const categoryModifiersTableColumns: IColumn<ICompleteModifiersItemsTable>[] = [
         dataType: "component",
         key: "view",
     },
+    {
+        name: "",
+        sizePx: 35,
+        dataType: "component",
+        key: "edit",
+    },
 ]
 
 interface Props {
@@ -110,7 +124,14 @@ interface Props {
 }
 
 const CompleteModifiers = ({ value }: Props) => {
-    const { setIsNewExclusiveModifierModalOpen } = useContext(MenuContext)
+    const {
+        setIsNewExclusiveModifierModalOpen,
+        setSelectedCategoryItem,
+        setSelectedCategoryItemDataInfo,
+        setSelectedCategoryModifier,
+        setIsEditExclusiveModifierModalOpen,
+        refEditExclusiveModifier,
+    } = useContext(MenuContext)
 
     const ViewComponent = ({ onClick }: ViewComponentProps): ReactElement => {
         return (
@@ -119,6 +140,17 @@ const CompleteModifiers = ({ value }: Props) => {
                 className={`bg-base-200 hover:bg-base-200-active transition-colors h-[27.5px] w-[27.5px] rounded-md flex justify-center items-center`}
             >
                 <EyeIcon width="15px" height="15px" className={styles.eye} />
+            </button>
+        )
+    }
+
+    const EditComponent = ({ onClick }: EditComponentProps): ReactElement => {
+        return (
+            <button
+                onClick={onClick}
+                className={`bg-base-200 hover:bg-base-200-active transition-colors h-[27.5px] w-[27.5px] rounded-md flex justify-center items-center`}
+            >
+                <PenIcon width="15px" height="15px" className={styles.eye} />
             </button>
         )
     }
@@ -137,16 +169,16 @@ const CompleteModifiers = ({ value }: Props) => {
         relation_exception,
     }: RelationExceptionProps): ReactElement => {
         const getColor = (): string => {
-            if (relation_exception === null && "Categoría") return "bg-blue-900"
-            if (relation_exception === "include" && "Nuevo") return "bg-emerald-900"
-            if (relation_exception === "modify" && "Editado") return "bg-pink-900"
+            if (relation_exception === null) return "bg-blue-900"
+            if (relation_exception === "include") return "bg-emerald-900"
+            if (relation_exception === "modify") return "bg-pink-900"
             return ""
         }
 
         return (
             <div className={`py-[2px] px-4 rounded-full ${getColor()} text-[.8rem]`}>
                 {relation_exception === null && "Categoría"}
-                {relation_exception === "include" && "Nuevo"}
+                {relation_exception === "include" && "Exclusivo"}
                 {relation_exception === "modify" && "Editado"}
             </div>
         )
@@ -177,12 +209,21 @@ const CompleteModifiers = ({ value }: Props) => {
                                         <CheckIcon className="w-[12px] h-[12px] fill-white" />
                                     )}
                                 </button>
-                                {value.name}
+                                {value.name} -{" "}
+                                <span className="text-slate-400 text-[.85rem]">
+                                    ${value.price.toLocaleString("en-us")}
+                                </span>
                             </div>
                         )
                     })}
             </div>
         )
+    }
+
+    const selectCategoryModifier = (item: ICategoryModifierReduced): void => {
+        setSelectedCategoryItem(null)
+        setSelectedCategoryItemDataInfo(null)
+        setSelectedCategoryModifier(item)
     }
 
     const parseData = (): ICompleteModifiersItemsTable[] => {
@@ -228,7 +269,18 @@ const CompleteModifiers = ({ value }: Props) => {
                 view: {
                     Component: ViewComponent,
                     props: {
-                        onClick: () => {},
+                        onClick: () => {
+                            selectCategoryModifier(modifiers[i])
+                        },
+                    },
+                },
+                edit: {
+                    Component: EditComponent,
+                    props: {
+                        onClick: () => {
+                            setIsEditExclusiveModifierModalOpen(true)
+                            refEditExclusiveModifier.current = modifiers[i]
+                        },
                     },
                 },
             })

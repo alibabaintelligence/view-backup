@@ -25,6 +25,7 @@ import NewCategoryModifierModal from "./Modals/NewCategoryModifier/NewCategoryMo
 import EditCategoryModal from "./Modals/EditCategory/EditCategory"
 import NewModifierItemModal from "./Modals/NewModifierItem/NewModifierItem"
 import NewExclusiveModifierModal from "./Modals/NewExclusiveModifier/NewExclusiveModifier"
+import EditExclusiveModifierModal from "./Modals/EditExclusiveModifier/EditExclusiveModifier"
 
 export const MenuContext = createContext<IMenuContext>({} as IMenuContext)
 
@@ -60,6 +61,9 @@ interface IMenuContext {
     setIsNewCategoryModifierItemModalOpen: Dispatch<SetStateAction<boolean>>
     isNewExclusiveModifierModalOpen: boolean
     setIsNewExclusiveModifierModalOpen: Dispatch<SetStateAction<boolean>>
+    isEditExclusiveModifierModalOpen: boolean
+    setIsEditExclusiveModifierModalOpen: Dispatch<SetStateAction<boolean>>
+    refEditExclusiveModifier: RefObject<ICategoryModifierComplete | null>
 }
 
 const MenuContextWrapper = () => {
@@ -85,9 +89,12 @@ const MenuContextWrapper = () => {
         useState<boolean>(false)
     const [isNewExclusiveModifierModalOpen, setIsNewExclusiveModifierModalOpen] =
         useState<boolean>(false)
+    const [isEditExclusiveModifierModalOpen, setIsEditExclusiveModifierModalOpen] =
+        useState<boolean>(false)
     const [isNewCategoryModifierItemModalOpen, setIsNewCategoryModifierItemModalOpen] =
         useState<boolean>(false)
     const refNewCategoryItemTocategoryUid = useRef<string | null>(null)
+    const refEditExclusiveModifier = useRef<ICategoryModifierComplete | null>(null)
 
     const { currentBusiness } = useContext(WrapperContext)
 
@@ -104,12 +111,14 @@ const MenuContextWrapper = () => {
         setSelectedCategoryModifierDataInfo(null)
         setSelectedCategoryItemDataInfo(null)
         setIsNewCategoryModalOpen(false)
+        setIsEditExclusiveModifierModalOpen(false)
         setIsNewCategoryModifierItemModalOpen(false)
         setIsNewExclusiveModifierModalOpen(false)
         setIsNewCategoryItemModalOpen(false)
         setIsEditCategoryModalOpen(false)
         setIsNewCategoryModifierModalOpen(false)
         refNewCategoryItemTocategoryUid.current = null
+        refEditExclusiveModifier.current = null
     }
 
     useEffect(() => {
@@ -168,6 +177,9 @@ const MenuContextWrapper = () => {
                 setIsNewCategoryModifierItemModalOpen,
                 isNewExclusiveModifierModalOpen,
                 setIsNewExclusiveModifierModalOpen,
+                isEditExclusiveModifierModalOpen,
+                setIsEditExclusiveModifierModalOpen,
+                refEditExclusiveModifier,
             }}
         >
             {createPortal(<NewCategoryModal />, document.body)}
@@ -175,6 +187,7 @@ const MenuContextWrapper = () => {
             {createPortal(<NewCategoryItemModal />, document.body)}
             {createPortal(<NewCategoryModifierModal />, document.body)}
             {createPortal(<NewExclusiveModifierModal />, document.body)}
+            {createPortal(<EditExclusiveModifierModal />, document.body)}
             {createPortal(<NewModifierItemModal />, document.body)}
             <Menu />
         </MenuContext.Provider>

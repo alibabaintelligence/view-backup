@@ -34,7 +34,7 @@ export interface ICategorySubItemComplete extends Omit<ICategoryItemComplete, "m
     conditions: ICategoryModifierItemComplete[] | null
 }
 
-export interface ICategoryItemFamiliComplete {
+export interface ICategoryItemFamilyComplete {
     uid: string
     name: string
     min_select: number
@@ -51,7 +51,7 @@ export interface ICategoryItemComplete {
     is_active: boolean
     is_multi_item: boolean
     modifiers: ICategoryModifierComplete[] | null
-    multi_families: ICategoryItemFamiliComplete[] | null
+    multi_families: ICategoryItemFamilyComplete[] | null
 }
 
 export interface ICategoryItemReduced {
