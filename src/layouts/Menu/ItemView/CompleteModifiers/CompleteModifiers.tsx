@@ -40,6 +40,7 @@ interface RelationExceptionProps {
 }
 interface ModItemsProps {
     items: ICategoryModifierItemComplete[] | null
+    mod: ICategoryModifierComplete
     hide: boolean
 }
 
@@ -155,7 +156,12 @@ const CompleteModifiers = ({ value }: Props) => {
         refEditExclusiveModifier,
     } = useContext(MenuContext)
 
-    const { toggleExclusiveModifier, isLoadingToggle } = useCompleteModifiers()
+    const {
+        toggleExclusiveModifier,
+        isLoadingToggle,
+        isLoadingToggleItem,
+        toggleExclusiveModifierItem,
+    } = useCompleteModifiers()
 
     const ViewComponent = ({ onClick, hide }: ViewComponentProps): ReactElement => {
         return (
@@ -232,9 +238,10 @@ const CompleteModifiers = ({ value }: Props) => {
         )
     }
 
-    const ItemsComponent = ({ items, hide }: ModItemsProps): ReactElement => {
-        const toggleItem = (): void => {
+    const ItemsComponent = ({ items, hide, mod }: ModItemsProps): ReactElement => {
+        const toggleItem = (it: ICategoryModifierItemComplete): void => {
             if (hide) return
+            toggleExclusiveModifierItem(mod, it)
         }
 
         const amISelected = (v: ICategoryModifierItemComplete): boolean => {
@@ -249,19 +256,43 @@ const CompleteModifiers = ({ value }: Props) => {
                 {items !== null &&
                     items.length > 0 &&
                     items.map((value: ICategoryModifierItemComplete, index: number) => {
+                        const isLoading = isLoadingToggleItem === value.uid
+
                         return (
-                            <div key={index} className="flex items-center gap-2">
+                            <div
+                                key={index}
+                                className={`flex items-center gap-2 ${!amISelected(value) && "line-through"}`}
+                            >
                                 <button
-                                    onClick={toggleItem}
+                                    onClick={() => {
+                                        toggleItem(value)
+                                    }}
                                     className={`w-[14.5px] h-[14.5px] ${hide && "cursor-not-allowed !bg-base-200"} ${amISelected(value) ? "bg-blue-500 hover:bg-blue-700" : "bg-base-200-hover hover:bg-slate-600"} rounded-sm flex justify-center items-center`}
                                 >
-                                    {amISelected(value) && (
+                                    {isLoading && (
+                                        <div className="scale-[.8]">
+                                            <ButtonLoader type="primary" size="sm" />
+                                        </div>
+                                    )}
+                                    {!isLoading && amISelected(value) && (
                                         <CheckIcon className="w-[12px] h-[12px] fill-white" />
                                     )}
                                 </button>
-                                {value.name} -{" "}
-                                <span className="text-slate-400 text-[.85rem]">
+                                {value.name} -
+                                <span className="text-slate-400 text-[.85rem] ml-[-3px] flex items-center gap-2">
                                     ${value.price.toLocaleString("en-us")}
+                                    {amISelected(value) && (
+                                        <button
+                                            onClick={() => {}}
+                                            className={`bg-sky-800 ${hide && "cursor-not-allowed !bg-base-200"} hover:bg-sky-700 transition-colors h-[15px] w-[15px] rounded-sm flex justify-center items-center`}
+                                        >
+                                            <PenIcon
+                                                width="10px"
+                                                height="10px"
+                                                className={styles.eye}
+                                            />
+                                        </button>
+                                    )}
                                 </span>
                             </div>
                         )
@@ -318,6 +349,7 @@ const CompleteModifiers = ({ value }: Props) => {
                     props: {
                         items: modifiers[i].items,
                         hide: modifiers[i].relation_exception === "exclude",
+                        mod: modifiers[i],
                     },
                 },
                 min_select: `${modifiers[i].min_select.toString()}`,
