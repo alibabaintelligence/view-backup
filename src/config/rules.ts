@@ -1,2 +1,2 @@
 // IMPORTANT
-export const ENVIRONMENT: "prod" | "dev" = "dev"
+export const ENVIRONMENT: "prod" | "dev" = "prod"
