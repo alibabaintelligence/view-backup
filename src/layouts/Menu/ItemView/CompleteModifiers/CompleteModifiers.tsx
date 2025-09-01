@@ -11,6 +11,7 @@ import {
     ICategoryModifierComplete,
     ICategoryModifierItemComplete,
     ICategoryModifierReduced,
+    ICategorySubItemComplete,
     TModExceptionRelation,
 } from "@/shared/interfaces/menu/menu.interfaces"
 import { ReactElement, useContext } from "react"
@@ -143,7 +144,7 @@ const categoryModifiersTableColumns: IColumn<ICompleteModifiersItemsTable>[] = [
 ]
 
 interface Props {
-    value: ICategoryItemComplete
+    value: ICategoryItemComplete | ICategorySubItemComplete
 }
 
 const CompleteModifiers = ({ value }: Props) => {

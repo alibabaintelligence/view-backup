@@ -18,6 +18,7 @@ import {
     ICategoryModifierComplete,
     ICategoryModifierItemComplete,
     ICategoryModifierReduced,
+    ICategorySubItemComplete,
 } from "@/shared/interfaces/menu/menu.interfaces"
 import { createPortal } from "react-dom"
 import NewCategoryModal from "./Modals/NewCategory/NewCategory"
@@ -91,6 +92,8 @@ interface IMenuContext {
     setIsEditFamilyModalOpen: Dispatch<SetStateAction<boolean>>
     isLinkItemToFamilyModalOpen: boolean
     setIsLinkItemToFamilyModalOpen: Dispatch<SetStateAction<boolean>>
+    selectedSubItem: ICategorySubItemComplete | null
+    setSelectedSubItem: Dispatch<SetStateAction<ICategorySubItemComplete | null>>
 }
 
 const MenuContextWrapper = () => {
@@ -108,6 +111,7 @@ const MenuContextWrapper = () => {
         useState<ICategoryModifierReduced | null>(null)
     const [selectedCategoryModifierDataInfo, setSelectedCategoryModifierDataInfo] =
         useState<ICategoryModifierComplete | null>(null)
+    const [selectedSubItem, setSelectedSubItem] = useState<ICategorySubItemComplete | null>(null)
 
     const [isNewCategoryModalOpen, setIsNewCategoryModalOpen] = useState<boolean>(false)
     const [isEditCategoryModalOpen, setIsEditCategoryModalOpen] = useState<boolean>(false)
@@ -162,6 +166,7 @@ const MenuContextWrapper = () => {
         setSelectedCategoryDataInfo(null)
         setSelectedCategoryItem(null)
         setSelectedCategoryModifier(null)
+        setSelectedSubItem(null)
         setSelectedCategoryModifierDataInfo(null)
         setSelectedCategoryItemDataInfo(null)
         setIsNewCategoryModalOpen(false)
@@ -260,6 +265,8 @@ const MenuContextWrapper = () => {
                 setIsEditFamilyModalOpen,
                 isLinkItemToFamilyModalOpen,
                 setIsLinkItemToFamilyModalOpen,
+                selectedSubItem,
+                setSelectedSubItem,
             }}
         >
             {createPortal(<LinkSubItemModal />, document.body)}

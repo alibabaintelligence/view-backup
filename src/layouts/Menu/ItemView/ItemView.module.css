@@ -1,10 +1,9 @@
 .wrapper {
     height: calc(100% - 60px);
+    overflow-y: auto;
 }
 .wrapper_container {
-    overflow-y: auto;
-    overflow-x: hidden;
-    height: calc(100% - 44px - 250px);
+    height: fit-content;
     padding-right: 20px;
 
     display: flex;
@@ -12,7 +11,8 @@
     gap: 100px;
 }
 .wrapper_container_less_height {
-    height: calc(100% - 44px - 310px);
+    /* Deprecated */
+    height: fit-content;
 }
 .input_wrapper input,
 .input_wrapper textarea {

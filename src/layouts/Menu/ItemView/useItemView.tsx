@@ -38,6 +38,7 @@ export const useItemView: IUseItemView = () => {
         selectedCategoryItem,
         setSelectedCategoryItemDataInfo,
         selectedCategoryItemDataInfo,
+        setSelectedSubItem,
     } = useContext(MenuContext)
 
     const [isLoading, setIsLoading] = useState<boolean>(true)
@@ -126,6 +127,7 @@ export const useItemView: IUseItemView = () => {
 
         const doFetch = async (): Promise<void> => {
             setIsLoading(true)
+            setSelectedSubItem(null)
             const [data, error] = await getBusinessCategoryItemInfoEndpoint({
                 urlArgs: {
                     buid: currentBusiness.uid,

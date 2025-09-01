@@ -18,6 +18,7 @@ const ItemView = () => {
         setSelectedCategoryItem,
         setSelectedCategoryItemDataInfo,
         selectedCategoryItemDataInfo,
+        setSelectedSubItem,
     } = useContext(MenuContext)
 
     const {
@@ -62,6 +63,7 @@ const ItemView = () => {
     }, [])
 
     const clearAndReturn = () => {
+        setSelectedSubItem(null)
         setSelectedCategoryItem(null)
         setIsLoadingUpdateCategoryItem(false)
         setSelectedCategoryItemDataInfo(null)
@@ -175,6 +177,7 @@ const ItemView = () => {
                         <Button
                             onClick={() => {
                                 setCurrentCatItemView("modifiers")
+                                setSelectedSubItem(null)
                             }}
                             type="outline"
                             size="sm"

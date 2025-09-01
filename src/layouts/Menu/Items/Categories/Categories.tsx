@@ -9,6 +9,7 @@ import {
     ICategory,
     ICategoryItemFamilyComplete,
     ICategoryItemReduced,
+    ICategorySubItemComplete,
 } from "@/shared/interfaces/menu/menu.interfaces"
 import { ReactElement, useContext } from "react"
 import { MenuContext } from "../../Menu.context"
@@ -87,6 +88,7 @@ const Categories = ({ value, isInfoView = false, kind = "category" }: Props) => 
         setIsEditFamilyModalOpen,
         refEditFamily,
         setIsLinkItemToFamilyModalOpen,
+        setSelectedSubItem,
     } = useContext(MenuContext)
 
     const ViewComponent = ({ onClick }: ViewComponentProps): ReactElement => {
@@ -110,12 +112,15 @@ const Categories = ({ value, isInfoView = false, kind = "category" }: Props) => 
         )
     }
 
-    const selectCategoryItem = (item: ICategoryItemReduced): void => {
+    const selectCategoryItem = (item: ICategoryItemReduced | ICategorySubItemComplete): void => {
         if (kind === "category") {
             setSelectedCategory(value as ICategory)
-            setSelectedCategoryItem(item)
+            setSelectedCategoryItem(item as ICategoryItemReduced)
             setSelectedCategoryModifier(null)
             setSelectedCategoryModifierDataInfo(null)
+        }
+        if (kind === "family") {
+            setSelectedSubItem(item as ICategorySubItemComplete)
         }
     }
 
