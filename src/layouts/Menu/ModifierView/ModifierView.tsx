@@ -5,6 +5,10 @@ import { MenuContext } from "../Menu.context"
 import ModifierViewSkeleton from "./ModifierView.skeleton"
 import { useModifierView } from "./useModifierView"
 import CompleteModifierItems from "./CompleteModifierItems/CompleteModifierItems"
+import InputText from "@/components/InputText/Input"
+import { integerValidChars } from "@/utils/prices"
+import Switch from "@/components/Switch/Switch"
+import Button from "@/components/Button/Button"
 
 const ModifierView = () => {
     const {
@@ -13,7 +17,21 @@ const ModifierView = () => {
         selectedCategoryModifierDataInfo,
     } = useContext(MenuContext)
 
-    const { getBusinessCategoryModifierInfo, isLoading } = useModifierView()
+    const {
+        getBusinessCategoryModifierInfo,
+        isLoading,
+        updateModName,
+        setUpdateModName,
+        updateModMin,
+        setUpdateModMin,
+        updateModMax,
+        setUpdateModMax,
+        updateModRequired,
+        setUpdateModRequired,
+        isUpdateBtnDisabled,
+        updateCategoryModifierInfo,
+        isLoadingUpdateCategoryModifierInfo,
+    } = useModifierView()
 
     const controller_getBusinessCategoryModifierInfo = useRef<boolean>(false)
 
@@ -44,6 +62,83 @@ const ModifierView = () => {
                     <div className="text-slate-200 text-[.8rem]">regresar</div>
                 </button>
             </div>
+            {!isLoading && (
+                <form
+                    onSubmit={updateCategoryModifierInfo}
+                    className="w-full gap-4 flex flex-col mb-[60px] pr-[20px]"
+                >
+                    <div className="text-[1.1rem] flex gap-2 items-center text-slate-200">
+                        Información
+                    </div>
+                    <div className="flex gap-4 w-full">
+                        <InputText
+                            required
+                            type="text"
+                            value={updateModName}
+                            setValue={setUpdateModName}
+                            id="update-name-category-modifier"
+                            label="Nombre"
+                            name="category-modifier-name"
+                            maxLength={254}
+                            className={`${styles.input_wrapper}`}
+                        />
+                        <div className="flex justify-between gap-3 items-center">
+                            <InputText
+                                required
+                                type="text"
+                                value={updateModMin}
+                                setValue={(np: string) => {
+                                    for (let i = 0; i < np.length; i++) {
+                                        if (!integerValidChars.includes(np[i])) return
+                                    }
+                                    setUpdateModMin(np)
+                                }}
+                                id="update-min-category-modifier"
+                                label="Mínimo"
+                                name="category-modifier-min"
+                                className={styles.input_wrapper}
+                            />
+                            <InputText
+                                required
+                                type="text"
+                                value={updateModMax}
+                                setValue={(np: string) => {
+                                    for (let i = 0; i < np.length; i++) {
+                                        if (!integerValidChars.includes(np[i])) return
+                                    }
+                                    setUpdateModMax(np)
+                                }}
+                                id="update-max-category-modifier"
+                                label="Máximo"
+                                name="category-modifier-max"
+                                className={styles.input_wrapper}
+                            />
+                        </div>
+                        <div className="flex gap-3 items-center justify-end">
+                            <div className="flex justify-center items-center text-slate-200 text-[.9rem]">
+                                ¿Requerido?
+                            </div>
+                            <Switch
+                                value={updateModRequired}
+                                setValue={() => {
+                                    setUpdateModRequired((prev) => !prev)
+                                }}
+                            />
+                        </div>
+                    </div>
+                    <div className="flex w-full justify-end h-[35px]">
+                        <Button
+                            isLoading={isLoadingUpdateCategoryModifierInfo}
+                            type="primary"
+                            disabled={isUpdateBtnDisabled()}
+                            btnType="submit"
+                            size="sm"
+                        >
+                            Actualizar
+                        </Button>
+                    </div>
+                </form>
+            )}
             <div className={styles.wrapper_container}>
                 {isLoading && <ModifierViewSkeleton />}
                 {!isLoading && selectedCategoryModifierDataInfo !== null && (

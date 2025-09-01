@@ -306,6 +306,75 @@ export const addNewCategoryModifierEndpoint: ENDPOINT<
     }
 }
 
+interface IUpdateCategoryModifierBody {
+    name: string
+    required: boolean
+    min_select: number
+    max_select: number
+}
+
+interface IUpdateCategoryModifierArgs {
+    buid: string
+    moduid: string
+}
+
+interface IUpdateCategoryModifierData {
+    modifier: ICategoryModifierReduced
+}
+
+export const updateCategoryModifierEndpoint: ENDPOINT<
+    IUpdateCategoryModifierBody,
+    IUpdateCategoryModifierArgs,
+    IUpdateCategoryModifierData | null
+> = async (param) => {
+    let res: ENDPOINT_RESPONSE<IAddNewCategoryModifierData | null> = [null, null]
+    try {
+        if (!param) {
+            const error: Error = new Error("Error al actualizar el modificador")
+            res = [null, error]
+            return res
+        }
+
+        const { urlArgs, body } = param
+
+        if (!urlArgs) {
+            const error: Error = new Error("Error al actualizar el modificador")
+            res = [null, error]
+            return res
+        }
+        if (!body) {
+            const error: Error = new Error("Error al actualizar el modificador")
+            res = [null, error]
+            return res
+        }
+
+        const axiosRes = await axios.put(
+            `/v1/menus/category-modifier/${urlArgs.buid}/${urlArgs.moduid}`,
+            body,
+            {
+                headers: {
+                    "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+                },
+            }
+        )
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        const data: IAddNewCategoryModifierData = responseData.data
+
+        res = [data, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}
+
 interface IEditNewCategoryArgs {
     buid: string
 }

@@ -11,3 +11,17 @@
     flex-direction: column;
     gap: 100px;
 }
+
+.input_wrapper input,
+.input_wrapper textarea {
+    @apply bg-base-200-active;
+    @apply border-slate-700;
+}
+
+.input_wrapper textarea {
+    height: 170px;
+}
+.input_wrapper label {
+    @apply bg-base-200-active;
+    @apply text-slate-300 !important;
+}
