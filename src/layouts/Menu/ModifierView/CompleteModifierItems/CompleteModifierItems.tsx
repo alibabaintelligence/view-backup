@@ -70,13 +70,18 @@ interface Props {
 }
 
 const CompleteModifierItems = ({ value }: Props) => {
-    const { setIsNewCategoryModifierItemModalOpen, openModalDeleteAny } = useContext(MenuContext)
+    const {
+        setIsNewCategoryModifierItemModalOpen,
+        openModalDeleteAny,
+        refEditCategoryModifierItem,
+        setIsEditCategoryModifierItemModalOpen,
+    } = useContext(MenuContext)
 
     const EditComponent = ({ onClick }: EditComponentProps): ReactElement => {
         return (
             <button
                 onClick={onClick}
-                className={`bg-base-200 hover:bg-base-200-active transition-colors h-[27.5px] w-[27.5px] rounded-md flex justify-center items-center`}
+                className={`bg-indigo-800 hover:bg-indigo-700 transition-colors h-[27.5px] w-[27.5px] rounded-md flex justify-center items-center`}
             >
                 <PenIcon width="15px" height="15px" className={styles.eye} />
             </button>
@@ -116,7 +121,10 @@ const CompleteModifierItems = ({ value }: Props) => {
                 edit: {
                     Component: EditComponent,
                     props: {
-                        onClick: () => {},
+                        onClick: () => {
+                            setIsEditCategoryModifierItemModalOpen(true)
+                            refEditCategoryModifierItem.current = items[i]
+                        },
                     },
                 },
                 delete: {

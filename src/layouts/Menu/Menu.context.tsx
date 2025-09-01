@@ -15,6 +15,7 @@ import {
     ICategoryItemComplete,
     ICategoryItemReduced,
     ICategoryModifierComplete,
+    ICategoryModifierItemComplete,
     ICategoryModifierReduced,
 } from "@/shared/interfaces/menu/menu.interfaces"
 import { createPortal } from "react-dom"
@@ -27,6 +28,7 @@ import NewModifierItemModal from "./Modals/NewModifierItem/NewModifierItem"
 import NewExclusiveModifierModal from "./Modals/NewExclusiveModifier/NewExclusiveModifier"
 import EditExclusiveModifierModal from "./Modals/EditExclusiveModifier/EditExclusiveModifier"
 import DeleteAnyModal from "./Modals/DeleteAny/DeleteAny"
+import EditModifierItemModal from "./Modals/EditModifierItem/EditModifierItem"
 
 export const MenuContext = createContext<IMenuContext>({} as IMenuContext)
 
@@ -72,6 +74,9 @@ interface IMenuContext {
     refDeleteType: RefObject<TMenuDeleteType | null>
     refDeleteUid: RefObject<string | null>
     refDeleteName: RefObject<string | null>
+    isEditCategoryModifierItemModalOpen: boolean
+    setIsEditCategoryModifierItemModalOpen: Dispatch<SetStateAction<boolean>>
+    refEditCategoryModifierItem: RefObject<ICategoryModifierItemComplete | null>
 }
 
 const MenuContextWrapper = () => {
@@ -101,8 +106,11 @@ const MenuContextWrapper = () => {
         useState<boolean>(false)
     const [isNewCategoryModifierItemModalOpen, setIsNewCategoryModifierItemModalOpen] =
         useState<boolean>(false)
+    const [isEditCategoryModifierItemModalOpen, setIsEditCategoryModifierItemModalOpen] =
+        useState<boolean>(false)
     const refNewCategoryItemTocategoryUid = useRef<string | null>(null)
     const refEditExclusiveModifier = useRef<ICategoryModifierComplete | null>(null)
+    const refEditCategoryModifierItem = useRef<ICategoryModifierItemComplete | null>(null)
 
     const [isDeleteAnyModalOpen, setIsDeleteAnyModalOpen] = useState<boolean>(false)
     const refDeleteType = useRef<TMenuDeleteType | null>(null)
@@ -146,6 +154,7 @@ const MenuContextWrapper = () => {
         setIsNewCategoryModifierModalOpen(false)
         refNewCategoryItemTocategoryUid.current = null
         refEditExclusiveModifier.current = null
+        refEditCategoryModifierItem.current = null
         clearModalDeleteAny()
     }
 
@@ -215,8 +224,12 @@ const MenuContextWrapper = () => {
                 refDeleteType,
                 refDeleteUid,
                 refDeleteName,
+                isEditCategoryModifierItemModalOpen,
+                setIsEditCategoryModifierItemModalOpen,
+                refEditCategoryModifierItem,
             }}
         >
+            {createPortal(<EditModifierItemModal />, document.body)}
             {createPortal(<NewCategoryModal />, document.body)}
             {createPortal(<DeleteAnyModal />, document.body)}
             {createPortal(<EditCategoryModal />, document.body)}
