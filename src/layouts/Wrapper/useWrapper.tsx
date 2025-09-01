@@ -42,6 +42,7 @@ export const useWrapper: IUseWrapper = () => {
             redirectToDashboard()
             return
         }
+        // eslint-disable-next-line
     }, [isLoadingAuth, client, redirectToHome, redirectToDashboard])
 
     return {

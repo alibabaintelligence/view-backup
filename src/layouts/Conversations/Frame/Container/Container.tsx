@@ -29,6 +29,7 @@ const MsgsUnread = ({ refContainerMessages }: MsgsUnreadProps) => {
         refContainerMessages.current.scrollTop = refContainerMessagesUnread.current.offsetTop - GAP
     }
 
+    // eslint-disable-next-line
     useEffect(positionScroll, [])
 
     const lastCharInPlurals: string = (currentConversation?.msgs_unread || 0) != 1 ? "s" : ""
@@ -70,6 +71,7 @@ const Container = () => {
         getCustomerMessagesFromBusiness(currentConversation)
     }
 
+    // eslint-disable-next-line
     useEffect(unLock, [messages])
 
     return (

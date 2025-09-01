@@ -160,6 +160,7 @@ const ModalEditClient = () => {
     useEffect(() => {
         if (!isOpenModalEditClient) return
         hydrateData()
+        // eslint-disable-next-line
     }, [isOpenModalEditClient])
 
     return (

@@ -30,6 +30,7 @@ const Aside = () => {
         getMyBusinessCustomers()
     }
 
+    // eslint-disable-next-line
     useEffect(unLock, [conversations])
 
     return (

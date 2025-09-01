@@ -56,6 +56,7 @@ const ModalNewBusiness = () => {
     useEffect(() => {
         if (!isOpenModalNewBusiness) return
         hydrateData()
+        // eslint-disable-next-line
     }, [isOpenModalNewBusiness])
 
     const getCodeObject = (): COUNTRY_CODE | null => {

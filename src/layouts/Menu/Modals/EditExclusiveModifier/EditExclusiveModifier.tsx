@@ -42,6 +42,7 @@ const EditExclusiveModifierModal = () => {
         setModifierMax(refEditExclusiveModifier.current.max_select.toString())
     }
 
+    // eslint-disable-next-line
     useEffect(hydrate, [isEditExclusiveModifierModalOpen])
 
     const isDisabled = (): boolean => {

@@ -31,6 +31,7 @@ const EditCategoryModal = () => {
         setNewName(selectedCategoryDataInfo.name)
     }
 
+    // eslint-disable-next-line
     useEffect(hydrate, [isEditCategoryModalOpen])
 
     const clear = (): void => {
