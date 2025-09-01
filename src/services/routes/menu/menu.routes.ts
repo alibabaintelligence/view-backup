@@ -741,6 +741,7 @@ interface IToggleExclusiveModifierBody {
     moduid: string
     itemuid: string
     relation: "exclude" | "include"
+    subitemuid: string | null
 }
 
 interface IToggleExclusiveModifierArgs {
@@ -804,6 +805,7 @@ interface IToggleExclusiveModifierItemBody {
     moditemuid: string
     itemuid: string
     relation: "exclude" | "include"
+    subitemuid: string | null
 }
 
 interface IToggleExclusiveModifierItemArgs {
