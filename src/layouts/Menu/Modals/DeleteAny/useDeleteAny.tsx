@@ -1,0 +1,109 @@
+import { deleteAnyItemEndpoint } from "@/services/routes/menu/menu.routes"
+import { Dispatch, FormEvent, SetStateAction, useContext, useState } from "react"
+import { MenuContext } from "../../Menu.context"
+import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
+import { MessagesContext } from "@/context/Messages.context"
+import { capitalizeFirstLetter } from "@/utils/text"
+
+interface IUseDeleteAnyRes {
+    deleteAny: (e: FormEvent<HTMLFormElement>) => void
+    isLoading: boolean
+    setIsLoading: Dispatch<SetStateAction<boolean>>
+    getTextToDelete: () => string
+}
+
+interface IUseDeleteAny {
+    (): IUseDeleteAnyRes
+}
+
+export const useDeleteAny: IUseDeleteAny = () => {
+    const { addToastrMsg } = useContext(MessagesContext)
+    const { currentBusiness } = useContext(WrapperContext)
+    const {
+        refDeleteType,
+        refDeleteUid,
+        setIsDeleteAnyModalOpen,
+        setSelectedCategory,
+        setSelectedCategoryDataInfo,
+        setSelectedCategoryItem,
+        setSelectedCategoryItemDataInfo,
+        setSelectedCategoryModifier,
+        setSelectedCategoryModifierDataInfo,
+    } = useContext(MenuContext)
+
+    const getTextToDelete = (): string => {
+        const kind = refDeleteType.current
+        if (kind === null) return ""
+        if (kind === "category") return "categoría"
+        if (kind === "category_item") return "platillo"
+        if (kind === "modifier") return "modificador"
+        if (kind === "modifier_item") return "opción"
+        return ""
+    }
+    const hydratePageAfterDelete = (): void => {
+        const kind = refDeleteType.current
+        if (kind === null) return
+        if (kind === "category") {
+            setSelectedCategory(null)
+            setSelectedCategoryDataInfo(null)
+            return
+        }
+        if (kind === "category_item") {
+            setSelectedCategoryItem(null)
+            setSelectedCategoryItemDataInfo(null)
+            return
+        }
+        if (kind === "modifier") {
+            setSelectedCategoryModifier(null)
+            setSelectedCategoryModifierDataInfo(null)
+            return
+        }
+        if (kind === "modifier_item") {
+            return
+        }
+    }
+
+    const [isLoading, setIsLoading] = useState<boolean>(false)
+    const deleteAny = (e: FormEvent<HTMLFormElement>): void => {
+        e.preventDefault()
+
+        if (currentBusiness === null) return
+        const uid = refDeleteUid.current
+        const kind = refDeleteType.current
+
+        if (uid === null) return
+        if (kind === null) return
+
+        const doFetch = async (): Promise<void> => {
+            setIsLoading(true)
+            const [_, error] = await deleteAnyItemEndpoint({
+                urlArgs: {
+                    buid: currentBusiness.uid,
+                },
+                body: {
+                    itemuid: uid,
+                    kind: kind,
+                },
+            })
+            setIsLoading(false)
+            setIsDeleteAnyModalOpen(false)
+            if (error !== null) {
+                addToastrMsg(error.message, "error")
+                return
+            }
+            hydratePageAfterDelete()
+            addToastrMsg(
+                `${capitalizeFirstLetter(getTextToDelete())} eliminado con éxito`,
+                "success"
+            )
+        }
+        void doFetch()
+    }
+
+    return {
+        deleteAny,
+        isLoading,
+        setIsLoading,
+        getTextToDelete,
+    }
+}

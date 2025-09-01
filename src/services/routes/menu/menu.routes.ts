@@ -13,6 +13,7 @@ import {
     ICategoryModifierItemComplete,
     ICategoryModifierReduced,
 } from "@/shared/interfaces/menu/menu.interfaces"
+import { TMenuDeleteType } from "@/layouts/Menu/Menu.types"
 
 export interface IGetBusinessMenuArgs {
     buid: string
@@ -851,6 +852,59 @@ export const toggleExclusiveModifierItemEndpoint: ENDPOINT<
         const data: IToggleExclusiveModifierItemData = responseData.data
 
         res = [data, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}
+
+interface IDeleteAnyItemBody {
+    kind: TMenuDeleteType
+    itemuid: string
+}
+interface IDeleteAnyItemArgs {
+    buid: string
+}
+
+export const deleteAnyItemEndpoint: ENDPOINT<IDeleteAnyItemBody, IDeleteAnyItemArgs, null> = async (
+    param
+) => {
+    let res: ENDPOINT_RESPONSE<null> = [null, null]
+    try {
+        if (!param) {
+            const error: Error = new Error("Error al eliminar el registro")
+            res = [null, error]
+            return res
+        }
+
+        const { urlArgs, body } = param
+
+        if (!urlArgs) {
+            const error: Error = new Error("Error al eliminar el registro")
+            res = [null, error]
+            return res
+        }
+        if (!body) {
+            const error: Error = new Error("Error al eliminar el registro")
+            res = [null, error]
+            return res
+        }
+
+        const axiosRes = await axios.put(`/v1/menus/delete-any/${urlArgs.buid}`, body, {
+            headers: {
+                "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+            },
+        })
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        res = [null, null]
         return res
     } catch {
         res = [null, null]

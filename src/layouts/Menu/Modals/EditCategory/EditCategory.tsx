@@ -1,5 +1,5 @@
 import CircleExclamationIcon from "@/components/Icons/circle-exclamation"
-import styles from "./NewCategory.module.css"
+import styles from "./EditCategory.module.css"
 import PopUp from "@/components/PopUp/PopUp"
 import { useContext, useEffect } from "react"
 import InputText from "@/components/InputText/Input"

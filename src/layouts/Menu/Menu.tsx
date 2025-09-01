@@ -2,6 +2,7 @@ import UtensilsIcon from "@/components/Icons/utensils"
 import ChevronleftIcon from "@/components/Icons/chevron-left"
 import PenIcon from "@/components/Icons/pen"
 import PlusIcon from "@/components/Icons/plus"
+import TrashIcon from "@/components/Icons/xmark"
 import styles from "./Menu.module.css"
 import Button from "@/components/Button/Button"
 import { useContext } from "react"
@@ -26,7 +27,39 @@ const Menu = () => {
         selectedCategoryModifier,
         setSelectedCategoryModifier,
         setSelectedCategoryModifierDataInfo,
+        openModalDeleteAny,
     } = useContext(MenuContext)
+
+    const getTextOfDelete = (): string => {
+        if (selectedCategory === null) return ""
+        if (selectedCategoryModifier === null && selectedCategoryItem === null)
+            return selectedCategory.name
+        if (selectedCategoryModifier !== null) return selectedCategoryModifier.name
+        if (selectedCategoryItem !== null) return selectedCategoryItem.name
+        return ""
+    }
+
+    const clickOnDelete = (): void => {
+        if (selectedCategory === null) return
+        if (selectedCategoryModifier === null && selectedCategoryItem === null)
+            return openModalDeleteAny({
+                kind: "category",
+                name: selectedCategory.name,
+                uid: selectedCategory.uid,
+            })
+        if (selectedCategoryModifier !== null)
+            return openModalDeleteAny({
+                kind: "modifier",
+                name: selectedCategoryModifier.name,
+                uid: selectedCategoryModifier.uid,
+            })
+        if (selectedCategoryItem !== null)
+            return openModalDeleteAny({
+                kind: "category_item",
+                name: selectedCategoryItem.name,
+                uid: selectedCategoryItem.uid,
+            })
+    }
 
     return (
         <div className={styles.menu}>
@@ -102,6 +135,21 @@ const Menu = () => {
                             {selectedCategoryItem.name}
                         </span>
                     </>
+                )}
+                {(selectedCategory !== null ||
+                    selectedCategoryModifier !== null ||
+                    selectedCategoryItem !== null) && (
+                    <div className="ml-auto pr-[20px]">
+                        <Button
+                            onClick={clickOnDelete}
+                            type="primary"
+                            size="sm"
+                            className={styles.btn_icon}
+                        >
+                            <TrashIcon className="fill-white w-[15px] h-[15px]" />
+                            Eliminar {getTextOfDelete()}
+                        </Button>
+                    </div>
                 )}
             </h1>
             {selectedCategory !== null &&
