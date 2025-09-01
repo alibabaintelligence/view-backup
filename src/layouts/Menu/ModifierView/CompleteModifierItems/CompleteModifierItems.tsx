@@ -1,6 +1,7 @@
 import Button from "@/components/Button/Button"
 import styles from "./CompleteModifierItems.module.css"
 import PenIcon from "@/components/Icons/pen"
+import TrashIcon from "@/components/Icons/xmark"
 import PlusIcon from "@/components/Icons/plus"
 import Table, { IColumn } from "@/components/Table/Table"
 import {
@@ -13,6 +14,9 @@ import { MenuContext } from "../../Menu.context"
 interface EditComponentProps {
     onClick: () => any
 }
+interface DeleteComponentProps {
+    onClick: () => any
+}
 
 interface ICompleteModifierItemsTable
     extends Omit<ICategoryModifierItemComplete, "cat" | "price" | "condition"> {
@@ -20,6 +24,10 @@ interface ICompleteModifierItemsTable
     edit: {
         Component: ({}: EditComponentProps) => ReactElement
         props: EditComponentProps
+    }
+    delete: {
+        Component: ({}: DeleteComponentProps) => ReactElement
+        props: DeleteComponentProps
     }
 }
 
@@ -49,6 +57,12 @@ const categoryModifierItemsTableColumns: IColumn<ICompleteModifierItemsTable>[] 
         dataType: "component",
         key: "edit",
     },
+    {
+        name: "",
+        sizePx: 35,
+        dataType: "component",
+        key: "delete",
+    },
 ]
 
 interface Props {
@@ -56,7 +70,7 @@ interface Props {
 }
 
 const CompleteModifierItems = ({ value }: Props) => {
-    const { setIsNewCategoryModifierItemModalOpen } = useContext(MenuContext)
+    const { setIsNewCategoryModifierItemModalOpen, openModalDeleteAny } = useContext(MenuContext)
 
     const EditComponent = ({ onClick }: EditComponentProps): ReactElement => {
         return (
@@ -65,6 +79,16 @@ const CompleteModifierItems = ({ value }: Props) => {
                 className={`bg-base-200 hover:bg-base-200-active transition-colors h-[27.5px] w-[27.5px] rounded-md flex justify-center items-center`}
             >
                 <PenIcon width="15px" height="15px" className={styles.eye} />
+            </button>
+        )
+    }
+    const DeleteComponent = ({ onClick }: EditComponentProps): ReactElement => {
+        return (
+            <button
+                onClick={onClick}
+                className={`bg-red-600 hover:bg-red-500 transition-colors h-[27.5px] w-[27.5px] rounded-md flex justify-center items-center`}
+            >
+                <TrashIcon width="15px" height="15px" className={styles.eye} />
             </button>
         )
     }
@@ -93,6 +117,18 @@ const CompleteModifierItems = ({ value }: Props) => {
                     Component: EditComponent,
                     props: {
                         onClick: () => {},
+                    },
+                },
+                delete: {
+                    Component: DeleteComponent,
+                    props: {
+                        onClick: () => {
+                            openModalDeleteAny({
+                                kind: "modifier_item",
+                                uid: items[i].uid,
+                                name: items[i].name,
+                            })
+                        },
                     },
                 },
             })

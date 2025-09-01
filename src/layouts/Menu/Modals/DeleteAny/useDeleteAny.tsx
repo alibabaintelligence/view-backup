@@ -4,6 +4,7 @@ import { MenuContext } from "../../Menu.context"
 import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
 import { MessagesContext } from "@/context/Messages.context"
 import { capitalizeFirstLetter } from "@/utils/text"
+import { ICategoryModifierItemComplete } from "@/shared/interfaces/menu/menu.interfaces"
 
 interface IUseDeleteAnyRes {
     deleteAny: (e: FormEvent<HTMLFormElement>) => void
@@ -40,6 +41,16 @@ export const useDeleteAny: IUseDeleteAny = () => {
         if (kind === "modifier_item") return "opción"
         return ""
     }
+    const getTextToDeleteGenre = (): string => {
+        const kind = refDeleteType.current
+        if (kind === null) return ""
+        if (kind === "category") return "a"
+        if (kind === "category_item") return "o"
+        if (kind === "modifier") return "o"
+        if (kind === "modifier_item") return "a"
+        return ""
+    }
+
     const hydratePageAfterDelete = (): void => {
         const kind = refDeleteType.current
         if (kind === null) return
@@ -59,6 +70,27 @@ export const useDeleteAny: IUseDeleteAny = () => {
             return
         }
         if (kind === "modifier_item") {
+            const uid = refDeleteUid.current
+
+            setSelectedCategoryModifierDataInfo((prev) => {
+                if (prev === null) return null
+
+                const newItems: ICategoryModifierItemComplete[] = []
+                const prevItems = prev.items ? prev.items : []
+
+                for (let i = 0; i < prevItems.length; i++) {
+                    if (prevItems[i].uid !== uid) {
+                        newItems.push(prevItems[i])
+                        continue
+                    }
+                }
+
+                return {
+                    ...prev,
+                    items: newItems,
+                }
+            })
+
             return
         }
     }
@@ -93,7 +125,7 @@ export const useDeleteAny: IUseDeleteAny = () => {
             }
             hydratePageAfterDelete()
             addToastrMsg(
-                `${capitalizeFirstLetter(getTextToDelete())} eliminado con éxito`,
+                `${capitalizeFirstLetter(getTextToDelete())} eliminad${getTextToDeleteGenre()} con éxito`,
                 "success"
             )
         }
