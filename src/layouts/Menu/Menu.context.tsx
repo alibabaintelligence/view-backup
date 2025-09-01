@@ -33,6 +33,7 @@ import EditModifierItemModal from "./Modals/EditModifierItem/EditModifierItem"
 import EditExclusiveModifierItemModal from "./Modals/EditExclusiveModifierItem/EditExclusiveModifierItem"
 import NewFamilyModal from "./Modals/NewFamily/NewFamily"
 import EditFamilyModal from "./Modals/EditFamily/EditFamily"
+import LinkSubItemModal from "./Modals/LinkSubItem/LinkSubItem"
 
 export const MenuContext = createContext<IMenuContext>({} as IMenuContext)
 
@@ -88,6 +89,8 @@ interface IMenuContext {
     refEditFamily: RefObject<ICategoryItemFamilyComplete | null>
     isEditFamilyModalOpen: boolean
     setIsEditFamilyModalOpen: Dispatch<SetStateAction<boolean>>
+    isLinkItemToFamilyModalOpen: boolean
+    setIsLinkItemToFamilyModalOpen: Dispatch<SetStateAction<boolean>>
 }
 
 const MenuContextWrapper = () => {
@@ -123,6 +126,7 @@ const MenuContextWrapper = () => {
         useState<boolean>(false)
     const [isNewFamilyModalOpen, setIsNewFamilyModalOpen] = useState<boolean>(false)
     const [isEditFamilyModalOpen, setIsEditFamilyModalOpen] = useState<boolean>(false)
+    const [isLinkItemToFamilyModalOpen, setIsLinkItemToFamilyModalOpen] = useState<boolean>(false)
     const refNewCategoryItemTocategoryUid = useRef<string | null>(null)
     const refEditExclusiveModifier = useRef<ICategoryModifierComplete | null>(null)
     const refEditCategoryModifierItem = useRef<ICategoryModifierItemComplete | null>(null)
@@ -166,6 +170,7 @@ const MenuContextWrapper = () => {
         setIsNewExclusiveModifierModalOpen(false)
         setIsNewCategoryItemModalOpen(false)
         setIsNewFamilyModalOpen(false)
+        setIsLinkItemToFamilyModalOpen(false)
         setisEditExclusiveModifierItemModalOpen(false)
         setIsEditCategoryModalOpen(false)
         setIsDeleteAnyModalOpen(false)
@@ -253,8 +258,11 @@ const MenuContextWrapper = () => {
                 refEditFamily,
                 isEditFamilyModalOpen,
                 setIsEditFamilyModalOpen,
+                isLinkItemToFamilyModalOpen,
+                setIsLinkItemToFamilyModalOpen,
             }}
         >
+            {createPortal(<LinkSubItemModal />, document.body)}
             {createPortal(<EditFamilyModal />, document.body)}
             {createPortal(<NewFamilyModal />, document.body)}
             {createPortal(<EditExclusiveModifierItemModal />, document.body)}

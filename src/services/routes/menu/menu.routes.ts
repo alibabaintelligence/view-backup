@@ -1220,3 +1220,61 @@ export const editFamilyEndpoint: ENDPOINT<
         return res
     }
 }
+
+interface ILinkItemToFamilyArgs {
+    buid: string
+}
+interface ILinkItemToFamilyBody {
+    famuid: string
+    parentitemuid: string
+    subitemuid: string[]
+}
+
+export const linkItemToFamilyEndpoint: ENDPOINT<
+    ILinkItemToFamilyBody,
+    ILinkItemToFamilyArgs,
+    null
+> = async (param) => {
+    let res: ENDPOINT_RESPONSE<null> = [null, null]
+    try {
+        if (!param) {
+            const error: Error = new Error("Error al enlazar los platillos")
+            res = [null, error]
+            return res
+        }
+
+        const { urlArgs, body } = param
+
+        if (!urlArgs) {
+            const error: Error = new Error("Error al enlazar los platillos")
+            res = [null, error]
+            return res
+        }
+        if (!body) {
+            const error: Error = new Error("Error al enlazar los platillos")
+            res = [null, error]
+            return res
+        }
+
+        const axiosRes = await axios.post(`/v1/menus/subitems-to-family/${urlArgs.buid}`, body, {
+            headers: {
+                "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+            },
+        })
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        const data = responseData.data
+
+        res = [data, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}

@@ -86,6 +86,7 @@ const Categories = ({ value, isInfoView = false, kind = "category" }: Props) => 
 
         setIsEditFamilyModalOpen,
         refEditFamily,
+        setIsLinkItemToFamilyModalOpen,
     } = useContext(MenuContext)
 
     const ViewComponent = ({ onClick }: ViewComponentProps): ReactElement => {
@@ -206,6 +207,10 @@ const Categories = ({ value, isInfoView = false, kind = "category" }: Props) => 
                             if (kind === "category") {
                                 setIsNewCategoryItemModalOpen(true)
                                 refNewCategoryItemTocategoryUid.current = value.uid
+                            }
+                            if (kind === "family") {
+                                setIsLinkItemToFamilyModalOpen(true)
+                                refEditFamily.current = value as ICategoryItemFamilyComplete
                             }
                         }}
                         type="outline"
