@@ -82,7 +82,8 @@ const EditExclusiveModifierModal = () => {
                 <div className="text-[1.2rem] mb-[5px] flex flex-col gap-1">
                     Editar modificador
                     <span className="text-[.8rem] text-slate-200">
-                        (exclusivo para {selectedCategoryItemDataInfo?.name})
+                        (exclusivo para{" "}
+                        <span className="text-red-400">{selectedCategoryItemDataInfo?.name}</span>)
                     </span>
                 </div>
                 <form onSubmit={addEditExclusiveModifier} className="flex flex-col gap-4">

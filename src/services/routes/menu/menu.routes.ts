@@ -972,3 +972,65 @@ export const updateCategoryModifierItemEndpoint: ENDPOINT<
         return res
     }
 }
+
+interface IUpdateCategoryItemArgs {
+    buid: string
+}
+interface IUpdateCategoryItemBody {
+    catitemuid: string
+    item_name: string
+    item_price: number
+    item_description: string
+}
+interface IUpdateCategoryItemData {
+    item: ICategoryItemReduced
+}
+
+export const updateCategoryItemEndpoint: ENDPOINT<
+    IUpdateCategoryItemBody,
+    IUpdateCategoryItemArgs,
+    IUpdateCategoryItemData | null
+> = async (param) => {
+    let res: ENDPOINT_RESPONSE<IAddNewCategoryItemData | null> = [null, null]
+    try {
+        if (!param) {
+            const error: Error = new Error("Error al actualizar el platillo")
+            res = [null, error]
+            return res
+        }
+
+        const { urlArgs, body } = param
+
+        if (!urlArgs) {
+            const error: Error = new Error("Error al actualizar el platillo")
+            res = [null, error]
+            return res
+        }
+        if (!body) {
+            const error: Error = new Error("Error al actualizar el platillo")
+            res = [null, error]
+            return res
+        }
+
+        const axiosRes = await axios.put(`/v1/menus/category-item/${urlArgs.buid}`, body, {
+            headers: {
+                "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+            },
+        })
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        const data: IAddNewCategoryItemData = responseData.data
+
+        res = [data, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}

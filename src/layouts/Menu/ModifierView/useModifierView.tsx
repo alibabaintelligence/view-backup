@@ -133,7 +133,6 @@ export const useModifierView: IUseModifierView = () => {
                     required: data.modifier.required,
                 }
             })
-            addToastrMsg("Modificador actualizado con éxito", "success")
         }
         void doFetch()
     }

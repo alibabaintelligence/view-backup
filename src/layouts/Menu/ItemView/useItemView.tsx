@@ -1,12 +1,27 @@
 import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
-import { getBusinessCategoryItemInfoEndpoint } from "@/services/routes/menu/menu.routes"
-import { useContext, useState } from "react"
+import {
+    getBusinessCategoryItemInfoEndpoint,
+    updateCategoryItemEndpoint,
+} from "@/services/routes/menu/menu.routes"
+import { Dispatch, FormEvent, SetStateAction, useContext, useState } from "react"
 import { MenuContext } from "../Menu.context"
 import { MessagesContext } from "@/context/Messages.context"
+import { convertStringPriceToNumber } from "@/utils/prices"
 
 interface IUseItemViewRes {
     getBusinessCategoryItemInfo: () => void
     isLoading: boolean
+    itemName: string
+    setItemName: Dispatch<SetStateAction<string>>
+    itemPrice: string
+    setItemPrice: Dispatch<SetStateAction<string>>
+    itemDescription: string
+    setItemDescription: Dispatch<SetStateAction<string>>
+    hydrate: () => void
+    isUpdateBtnDisabled: () => boolean
+    updateCategoryItem: (e: FormEvent<HTMLFormElement>) => void
+    isLoadingUpdateCategoryItem: boolean
+    setIsLoadingUpdateCategoryItem: Dispatch<SetStateAction<boolean>>
 }
 
 interface IUseItemView {
@@ -16,10 +31,86 @@ interface IUseItemView {
 export const useItemView: IUseItemView = () => {
     const { currentBusiness } = useContext(WrapperContext)
     const { addToastrMsg } = useContext(MessagesContext)
-    const { selectedCategory, selectedCategoryItem, setSelectedCategoryItemDataInfo } =
-        useContext(MenuContext)
+    const {
+        selectedCategory,
+        selectedCategoryItem,
+        setSelectedCategoryItemDataInfo,
+        selectedCategoryItemDataInfo,
+    } = useContext(MenuContext)
 
     const [isLoading, setIsLoading] = useState<boolean>(true)
+
+    const [itemName, setItemName] = useState<string>("")
+    const [itemPrice, setItemPrice] = useState<string>("")
+    const [itemDescription, setItemDescription] = useState<string>("")
+
+    const isUpdateBtnDisabled = (): boolean => {
+        if (selectedCategoryItemDataInfo === null) return true
+        if (itemName.trim() === "" || itemPrice.trim() === "" || itemDescription.trim() === "")
+            return true
+        if (
+            itemName === selectedCategoryItemDataInfo.name &&
+            itemPrice === selectedCategoryItemDataInfo.price.toString() &&
+            itemDescription === selectedCategoryItemDataInfo.description
+        )
+            return true
+        return false
+    }
+
+    const hydrate = (): void => {
+        if (selectedCategoryItemDataInfo === null) {
+            setItemName("")
+            setItemPrice("")
+            setItemDescription("")
+
+            return
+        }
+
+        setItemName(selectedCategoryItemDataInfo.name)
+        setItemPrice(selectedCategoryItemDataInfo.price.toString())
+        setItemDescription(selectedCategoryItemDataInfo.description)
+    }
+
+    const [isLoadingUpdateCategoryItem, setIsLoadingUpdateCategoryItem] = useState<boolean>(false)
+
+    const updateCategoryItem = (e: FormEvent<HTMLFormElement>): void => {
+        e.preventDefault()
+
+        if (currentBusiness === null) return
+        if (selectedCategoryItemDataInfo === null) return
+
+        const doFetch = async (): Promise<void> => {
+            setIsLoadingUpdateCategoryItem(true)
+            const [data, error] = await updateCategoryItemEndpoint({
+                urlArgs: {
+                    buid: currentBusiness.uid,
+                },
+                body: {
+                    catitemuid: selectedCategoryItemDataInfo.uid,
+                    item_name: itemName,
+                    item_price: convertStringPriceToNumber(itemPrice),
+                    item_description: itemDescription,
+                },
+            })
+            setIsLoadingUpdateCategoryItem(false)
+            if (error !== null) {
+                addToastrMsg(error.message, "error")
+                return
+            }
+            if (data === null) return
+            setSelectedCategoryItemDataInfo((prev) => {
+                if (prev === null) return null
+
+                return {
+                    ...prev,
+                    name: data.item.name,
+                    price: data.item.price,
+                    description: itemDescription,
+                }
+            })
+        }
+        void doFetch()
+    }
 
     const getBusinessCategoryItemInfo = (): void => {
         if (currentBusiness === null) return
@@ -49,5 +140,16 @@ export const useItemView: IUseItemView = () => {
     return {
         getBusinessCategoryItemInfo,
         isLoading,
+        itemName,
+        setItemName,
+        itemPrice,
+        setItemPrice,
+        itemDescription,
+        setItemDescription,
+        hydrate,
+        isUpdateBtnDisabled,
+        updateCategoryItem,
+        isLoadingUpdateCategoryItem,
+        setIsLoadingUpdateCategoryItem,
     }
 }
