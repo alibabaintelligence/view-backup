@@ -13,6 +13,7 @@ import { IOpenModalDeleteAnyParams, TMenuDeleteType, TMenuViews } from "./Menu.t
 import {
     ICategory,
     ICategoryItemComplete,
+    ICategoryItemFamilyComplete,
     ICategoryItemReduced,
     ICategoryModifierComplete,
     ICategoryModifierItemComplete,
@@ -31,6 +32,7 @@ import DeleteAnyModal from "./Modals/DeleteAny/DeleteAny"
 import EditModifierItemModal from "./Modals/EditModifierItem/EditModifierItem"
 import EditExclusiveModifierItemModal from "./Modals/EditExclusiveModifierItem/EditExclusiveModifierItem"
 import NewFamilyModal from "./Modals/NewFamily/NewFamily"
+import EditFamilyModal from "./Modals/EditFamily/EditFamily"
 
 export const MenuContext = createContext<IMenuContext>({} as IMenuContext)
 
@@ -83,6 +85,9 @@ interface IMenuContext {
     setisEditExclusiveModifierItemModalOpen: Dispatch<SetStateAction<boolean>>
     isNewFamilyModalOpen: boolean
     setIsNewFamilyModalOpen: Dispatch<SetStateAction<boolean>>
+    refEditFamily: RefObject<ICategoryItemFamilyComplete | null>
+    isEditFamilyModalOpen: boolean
+    setIsEditFamilyModalOpen: Dispatch<SetStateAction<boolean>>
 }
 
 const MenuContextWrapper = () => {
@@ -117,9 +122,11 @@ const MenuContextWrapper = () => {
     const [isEditExclusiveModifierItemModalOpen, setisEditExclusiveModifierItemModalOpen] =
         useState<boolean>(false)
     const [isNewFamilyModalOpen, setIsNewFamilyModalOpen] = useState<boolean>(false)
+    const [isEditFamilyModalOpen, setIsEditFamilyModalOpen] = useState<boolean>(false)
     const refNewCategoryItemTocategoryUid = useRef<string | null>(null)
     const refEditExclusiveModifier = useRef<ICategoryModifierComplete | null>(null)
     const refEditCategoryModifierItem = useRef<ICategoryModifierItemComplete | null>(null)
+    const refEditFamily = useRef<ICategoryItemFamilyComplete | null>(null)
 
     const [isDeleteAnyModalOpen, setIsDeleteAnyModalOpen] = useState<boolean>(false)
     const refDeleteType = useRef<TMenuDeleteType | null>(null)
@@ -166,6 +173,7 @@ const MenuContextWrapper = () => {
         refNewCategoryItemTocategoryUid.current = null
         refEditExclusiveModifier.current = null
         refEditCategoryModifierItem.current = null
+        refEditFamily.current = null
         clearModalDeleteAny()
     }
 
@@ -242,8 +250,12 @@ const MenuContextWrapper = () => {
                 setisEditExclusiveModifierItemModalOpen,
                 isNewFamilyModalOpen,
                 setIsNewFamilyModalOpen,
+                refEditFamily,
+                isEditFamilyModalOpen,
+                setIsEditFamilyModalOpen,
             }}
         >
+            {createPortal(<EditFamilyModal />, document.body)}
             {createPortal(<NewFamilyModal />, document.body)}
             {createPortal(<EditExclusiveModifierItemModal />, document.body)}
             {createPortal(<EditModifierItemModal />, document.body)}

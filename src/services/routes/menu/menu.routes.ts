@@ -1158,3 +1158,65 @@ export const addNewFamilyEndpoint: ENDPOINT<
         return res
     }
 }
+
+interface IEditFamilyArgs {
+    buid: string
+}
+interface IEditFamilyBody {
+    famuid: string
+    name: string
+    min_select: number
+    max_select: number
+}
+interface IEditFamilyData {
+    family: ICategoryItemFamilyComplete
+}
+
+export const editFamilyEndpoint: ENDPOINT<
+    IEditFamilyBody,
+    IEditFamilyArgs,
+    IEditFamilyData | null
+> = async (param) => {
+    let res: ENDPOINT_RESPONSE<IAddNewFamilyData | null> = [null, null]
+    try {
+        if (!param) {
+            const error: Error = new Error("Error al actualizar la familia")
+            res = [null, error]
+            return res
+        }
+
+        const { urlArgs, body } = param
+
+        if (!urlArgs) {
+            const error: Error = new Error("Error al actualizar la familia")
+            res = [null, error]
+            return res
+        }
+        if (!body) {
+            const error: Error = new Error("Error al actualizar la familia")
+            res = [null, error]
+            return res
+        }
+
+        const axiosRes = await axios.put(`/v1/menus/category-item-family/${urlArgs.buid}`, body, {
+            headers: {
+                "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+            },
+        })
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        const data = responseData.data
+
+        res = [data, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}

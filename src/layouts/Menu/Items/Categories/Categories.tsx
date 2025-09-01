@@ -83,6 +83,9 @@ const Categories = ({ value, isInfoView = false, kind = "category" }: Props) => 
         setSelectedCategoryModifierDataInfo,
 
         openModalDeleteAny,
+
+        setIsEditFamilyModalOpen,
+        refEditFamily,
     } = useContext(MenuContext)
 
     const ViewComponent = ({ onClick }: ViewComponentProps): ReactElement => {
@@ -165,6 +168,10 @@ const Categories = ({ value, isInfoView = false, kind = "category" }: Props) => 
                                 onClick={() => {
                                     if (kind === "category") {
                                         setSelectedCategory(value as ICategory)
+                                    }
+                                    if (kind === "family") {
+                                        setIsEditFamilyModalOpen(true)
+                                        refEditFamily.current = value as ICategoryItemFamilyComplete
                                     }
                                 }}
                                 className="hover:bg-base-200-active bg-base-200 items-center justify-center p-[6px] flex rounded"
