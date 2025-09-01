@@ -1,8 +1,15 @@
 import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
-import { addEditExclusiveModifierEndpoint } from "@/services/routes/menu/menu.routes"
+import {
+    addEditExclusiveModifierEndpoint,
+    getBusinessCategoryItemInfoEndpoint,
+} from "@/services/routes/menu/menu.routes"
 import { Dispatch, FormEvent, SetStateAction, useContext, useState } from "react"
 import { MenuContext } from "../../Menu.context"
-import { ICategoryModifierComplete } from "@/shared/interfaces/menu/menu.interfaces"
+import {
+    ICategoryItemFamilyComplete,
+    ICategoryModifierComplete,
+    ICategorySubItemComplete,
+} from "@/shared/interfaces/menu/menu.interfaces"
 
 interface IUseEditExclusiveModifierModalRes {
     modifierName: string
@@ -31,6 +38,12 @@ export const useEditExclusiveModifierModal: IUseEditExclusiveModifierModal = () 
         selectedCategoryItemDataInfo,
         setIsEditExclusiveModifierModalOpen,
         refEditExclusiveModifier,
+
+        selectedSubItem,
+        setSelectedSubItem,
+        selectedSubItemFamily,
+        selectedCategoryItem,
+        selectedCategory,
     } = useContext(MenuContext)
 
     const [modifierName, setModifierName] = useState<string>("")
@@ -49,6 +62,9 @@ export const useEditExclusiveModifierModal: IUseEditExclusiveModifierModal = () 
         if (currentBusiness === null) return
         if (selectedCategoryItemDataInfo === null) return
 
+        if (selectedCategoryItem === null) return
+        if (selectedCategory === null) return
+
         const doFetch = async (): Promise<void> => {
             setIsLoadingAddEditExclusiveModifier(true)
             const [data, error] = await addEditExclusiveModifierEndpoint({
@@ -61,43 +77,81 @@ export const useEditExclusiveModifierModal: IUseEditExclusiveModifierModal = () 
                     required: modifierRequired,
                     min_select: parseInt(modifierMin),
                     max_select: parseInt(modifierMax),
+
+                    subitemuid: selectedSubItem ? selectedSubItem.uid : null,
                 },
             })
-            setIsLoadingAddEditExclusiveModifier(false)
             if (error !== null) {
+                setIsLoadingAddEditExclusiveModifier(false)
                 setOnError(error.message)
                 return
             }
             if (data === null) return
-            setIsEditExclusiveModifierModalOpen(false)
-
-            setSelectedCategoryItemDataInfo((prev) => {
-                if (prev === null) return null
-
-                let np: ICategoryModifierComplete[] = []
-                const newM: ICategoryModifierComplete[] = []
-
-                if (prev.modifiers !== null) {
-                    np = prev.modifiers
+            if (selectedSubItem !== null && selectedSubItemFamily !== null) {
+                const [data, errorInfo] = await getBusinessCategoryItemInfoEndpoint({
+                    urlArgs: {
+                        buid: currentBusiness.uid,
+                        catuid: selectedCategory.uid,
+                        itemuid: selectedCategoryItem.uid,
+                    },
+                })
+                setIsLoadingAddEditExclusiveModifier(false)
+                if (errorInfo !== null) {
+                    setOnError(errorInfo.message)
+                    return
                 }
+                if (data === null) return
+                setSelectedCategoryItemDataInfo(data.item)
 
-                for (let i = 0; i < np.length; i++) {
-                    if (np[i].uid !== data.modifier.uid) {
-                        newM.push(np[i])
-                        continue
+                const currFam: ICategoryItemFamilyComplete[] = data.item.multi_families
+                    ? data.item.multi_families
+                    : []
+                for (let i = 0; i < currFam.length; i++) {
+                    const f = currFam[i]
+
+                    const currIt: ICategorySubItemComplete[] = f.items ? f.items : []
+                    let letsBreak: boolean = false
+                    for (let j = 0; j < currIt.length; j++) {
+                        if (currIt[j].uid === selectedSubItem.uid) {
+                            setSelectedSubItem(currIt[j])
+                            letsBreak = true
+                            break
+                        }
                     }
 
-                    newM.push({
-                        ...data.modifier,
-                        items: np[i].items,
-                    })
+                    if (letsBreak) break
                 }
+            } else {
+                setIsLoadingAddEditExclusiveModifier(false)
+                setSelectedCategoryItemDataInfo((prev) => {
+                    if (prev === null) return null
 
-                return {
-                    ...prev,
-                    modifiers: newM,
-                }
-            })
+                    let np: ICategoryModifierComplete[] = []
+                    const newM: ICategoryModifierComplete[] = []
+
+                    if (prev.modifiers !== null) {
+                        np = prev.modifiers
+                    }
+
+                    for (let i = 0; i < np.length; i++) {
+                        if (np[i].uid !== data.modifier.uid) {
+                            newM.push(np[i])
+                            continue
+                        }
+
+                        newM.push({
+                            ...data.modifier,
+                            items: np[i].items,
+                        })
+                    }
+
+                    return {
+                        ...prev,
+                        modifiers: newM,
+                    }
+                })
+            }
+            setIsEditExclusiveModifierModalOpen(false)
         }
         void doFetch()
     }

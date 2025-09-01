@@ -14,6 +14,7 @@ const MultiItems = () => {
         setIsNewFamilyModalOpen,
         selectedSubItem,
         setSelectedSubItem,
+        setSelectedSubItemFamily,
     } = useContext(MenuContext)
 
     if (selectedCategoryItemDataInfo === null) return <></>
@@ -26,6 +27,7 @@ const MultiItems = () => {
                         className={`${selectedSubItem !== null && "hover:underline cursor-pointer"}`}
                         onClick={() => {
                             setSelectedSubItem(null)
+                            setSelectedSubItemFamily(null)
                         }}
                     >
                         Sub-items
@@ -64,6 +66,7 @@ const MultiItems = () => {
                     <button
                         onClick={() => {
                             setSelectedSubItem(null)
+                            setSelectedSubItemFamily(null)
                         }}
                         className="w-fit flex gap-2 items-center rounded-md px-2 hover:bg-base-200-active transition-colors"
                     >

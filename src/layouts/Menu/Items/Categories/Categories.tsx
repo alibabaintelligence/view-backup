@@ -89,6 +89,7 @@ const Categories = ({ value, isInfoView = false, kind = "category" }: Props) => 
         refEditFamily,
         setIsLinkItemToFamilyModalOpen,
         setSelectedSubItem,
+        setSelectedSubItemFamily,
     } = useContext(MenuContext)
 
     const ViewComponent = ({ onClick }: ViewComponentProps): ReactElement => {
@@ -121,6 +122,7 @@ const Categories = ({ value, isInfoView = false, kind = "category" }: Props) => 
         }
         if (kind === "family") {
             setSelectedSubItem(item as ICategorySubItemComplete)
+            setSelectedSubItemFamily(value as ICategoryItemFamilyComplete)
         }
     }
 

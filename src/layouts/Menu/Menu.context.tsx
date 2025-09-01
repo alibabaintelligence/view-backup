@@ -94,6 +94,8 @@ interface IMenuContext {
     setIsLinkItemToFamilyModalOpen: Dispatch<SetStateAction<boolean>>
     selectedSubItem: ICategorySubItemComplete | null
     setSelectedSubItem: Dispatch<SetStateAction<ICategorySubItemComplete | null>>
+    selectedSubItemFamily: ICategoryItemFamilyComplete | null
+    setSelectedSubItemFamily: Dispatch<SetStateAction<ICategoryItemFamilyComplete | null>>
 }
 
 const MenuContextWrapper = () => {
@@ -112,6 +114,8 @@ const MenuContextWrapper = () => {
     const [selectedCategoryModifierDataInfo, setSelectedCategoryModifierDataInfo] =
         useState<ICategoryModifierComplete | null>(null)
     const [selectedSubItem, setSelectedSubItem] = useState<ICategorySubItemComplete | null>(null)
+    const [selectedSubItemFamily, setSelectedSubItemFamily] =
+        useState<ICategoryItemFamilyComplete | null>(null)
 
     const [isNewCategoryModalOpen, setIsNewCategoryModalOpen] = useState<boolean>(false)
     const [isEditCategoryModalOpen, setIsEditCategoryModalOpen] = useState<boolean>(false)
@@ -166,6 +170,7 @@ const MenuContextWrapper = () => {
         setSelectedCategoryDataInfo(null)
         setSelectedCategoryItem(null)
         setSelectedCategoryModifier(null)
+        setSelectedSubItemFamily(null)
         setSelectedSubItem(null)
         setSelectedCategoryModifierDataInfo(null)
         setSelectedCategoryItemDataInfo(null)
@@ -267,6 +272,8 @@ const MenuContextWrapper = () => {
                 setIsLinkItemToFamilyModalOpen,
                 selectedSubItem,
                 setSelectedSubItem,
+                selectedSubItemFamily,
+                setSelectedSubItemFamily,
             }}
         >
             {createPortal(<LinkSubItemModal />, document.body)}

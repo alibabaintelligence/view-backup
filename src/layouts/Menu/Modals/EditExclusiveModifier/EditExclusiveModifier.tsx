@@ -15,6 +15,8 @@ const EditExclusiveModifierModal = () => {
         isEditExclusiveModifierModalOpen,
         setIsEditExclusiveModifierModalOpen,
         refEditExclusiveModifier,
+
+        selectedSubItem,
     } = useContext(MenuContext)
 
     const {
@@ -83,7 +85,11 @@ const EditExclusiveModifierModal = () => {
                     Editar modificador
                     <span className="text-[.8rem] text-slate-200">
                         (exclusivo para{" "}
-                        <span className="text-red-400">{selectedCategoryItemDataInfo?.name}</span>)
+                        <span className="text-red-400">
+                            {selectedCategoryItemDataInfo?.name}
+                            {selectedSubItem !== null ? ` - ${selectedSubItem.name}` : ""}
+                        </span>
+                        )
                     </span>
                 </div>
                 <form onSubmit={addEditExclusiveModifier} className="flex flex-col gap-4">

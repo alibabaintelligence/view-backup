@@ -19,6 +19,7 @@ const ItemView = () => {
         setSelectedCategoryItemDataInfo,
         selectedCategoryItemDataInfo,
         setSelectedSubItem,
+        setSelectedSubItemFamily,
     } = useContext(MenuContext)
 
     const {
@@ -64,6 +65,7 @@ const ItemView = () => {
 
     const clearAndReturn = () => {
         setSelectedSubItem(null)
+        setSelectedSubItemFamily(null)
         setSelectedCategoryItem(null)
         setIsLoadingUpdateCategoryItem(false)
         setSelectedCategoryItemDataInfo(null)
@@ -178,6 +180,7 @@ const ItemView = () => {
                             onClick={() => {
                                 setCurrentCatItemView("modifiers")
                                 setSelectedSubItem(null)
+                                setSelectedSubItemFamily(null)
                             }}
                             type="outline"
                             size="sm"

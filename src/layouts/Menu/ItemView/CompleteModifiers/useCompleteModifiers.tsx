@@ -67,13 +67,20 @@ export const useCompleteModifiers: IUseCompleteModifiers = () => {
                 }
 
                 for (let i = 0; i < np.length; i++) {
-                    if (np[i].uid !== data.modifier.uid) {
+                    const datamoduid = m.uid
+
+                    if (np[i].uid !== datamoduid) {
                         newM.push(np[i])
                         continue
                     }
 
                     newM.push({
-                        ...data.modifier,
+                        ...(data.modifier.uid
+                            ? data.modifier
+                            : {
+                                  ...m,
+                                  relation_exception: data.modifier.relation_exception,
+                              }),
                         items: np[i].items,
                     })
                 }

@@ -7,6 +7,7 @@ import PlusIcon from "@/components/Icons/plus"
 import CheckIcon from "@/components/Icons/check"
 import Table, { IColumn } from "@/components/Table/Table"
 import {
+    ICategory,
     ICategoryItemComplete,
     ICategoryModifierComplete,
     ICategoryModifierItemComplete,
@@ -157,6 +158,12 @@ const CompleteModifiers = ({ value }: Props) => {
         refEditExclusiveModifier,
         refEditCategoryModifierItem,
         setisEditExclusiveModifierItemModalOpen,
+        setSelectedCategory,
+
+        selectedSubItem,
+        businessMenu,
+        setSelectedSubItem,
+        setSelectedSubItemFamily,
     } = useContext(MenuContext)
 
     const {
@@ -313,8 +320,22 @@ const CompleteModifiers = ({ value }: Props) => {
 
     const selectCategoryModifier = (item: ICategoryModifierReduced): void => {
         setSelectedCategoryItem(null)
+        setSelectedSubItem(null)
+        setSelectedSubItemFamily(null)
         setSelectedCategoryItemDataInfo(null)
         setSelectedCategoryModifier(item)
+    }
+
+    const getCategoryWithItemId = (id: string): ICategory | null => {
+        for (let i = 0; i < businessMenu.length; i++) {
+            const c: ICategory = businessMenu[i]
+            for (let j = 0; j < c.items.length; j++) {
+                if (c.items[j].uid === id) {
+                    return c
+                }
+            }
+        }
+        return null
     }
 
     const parseData = (): ICompleteModifiersItemsTable[] => {
@@ -371,6 +392,11 @@ const CompleteModifiers = ({ value }: Props) => {
                             if (modifiers[i].relation_exception === "exclude") return
 
                             selectCategoryModifier(modifiers[i])
+
+                            if (selectedSubItem !== null) {
+                                const rc = getCategoryWithItemId(selectedSubItem.uid)
+                                setSelectedCategory(rc)
+                            }
                         },
                         hide: modifiers[i].relation_exception === "exclude",
                     },
