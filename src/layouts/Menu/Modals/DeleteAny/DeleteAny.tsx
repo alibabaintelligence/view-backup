@@ -21,6 +21,7 @@ const DeleteAnyModal = () => {
         if (kind === "category") return "la categoría"
         if (kind === "category_item") return "el platillo"
         if (kind === "modifier") return "el modificador"
+        if (kind === "family") return "la familia"
         if (kind === "modifier_item") return "la opción"
         return ""
     }

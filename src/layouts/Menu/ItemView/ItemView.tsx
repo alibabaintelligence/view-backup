@@ -194,7 +194,9 @@ const ItemView = () => {
                         </Button>
                     </div>
                 )}
-            <div className={styles.wrapper_container}>
+            <div
+                className={`${styles.wrapper_container} ${selectedCategoryItemDataInfo?.is_multi_item && styles.wrapper_container_less_height}`}
+            >
                 {isLoading && <ItemViewSkeleton />}
                 {!isLoading && selectedCategoryItemDataInfo !== null && (
                     <>

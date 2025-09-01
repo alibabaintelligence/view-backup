@@ -4,6 +4,7 @@ import styles from "./MultiItems.module.css"
 import { MenuContext } from "../../Menu.context"
 import { useContext } from "react"
 import { ICategoryItemFamilyComplete } from "@/shared/interfaces/menu/menu.interfaces"
+import Categories from "../../Items/Categories/Categories"
 
 const MultiItems = () => {
     const { selectedCategoryItemDataInfo, setIsNewFamilyModalOpen } = useContext(MenuContext)
@@ -35,11 +36,23 @@ const MultiItems = () => {
                     Aún no hay datos
                 </div>
             )}
-            {(selectedCategoryItemDataInfo.multi_families || []).map(
-                (value: ICategoryItemFamilyComplete, index: number) => {
-                    return <div key={index}>{value.name}</div>
-                }
-            )}
+            <div className="w-full gap-[60px] flex flex-col pb-[50px]">
+                {(selectedCategoryItemDataInfo.multi_families || []).map(
+                    (value: ICategoryItemFamilyComplete, index: number) => {
+                        return (
+                            <div key={index}>
+                                <Categories
+                                    kind="family"
+                                    value={{
+                                        ...value,
+                                        items: value.items ? value.items : [],
+                                    }}
+                                />
+                            </div>
+                        )
+                    }
+                )}
+            </div>
         </div>
     )
 }

@@ -4,7 +4,10 @@ import { MenuContext } from "../../Menu.context"
 import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
 import { MessagesContext } from "@/context/Messages.context"
 import { capitalizeFirstLetter } from "@/utils/text"
-import { ICategoryModifierItemComplete } from "@/shared/interfaces/menu/menu.interfaces"
+import {
+    ICategoryItemFamilyComplete,
+    ICategoryModifierItemComplete,
+} from "@/shared/interfaces/menu/menu.interfaces"
 
 interface IUseDeleteAnyRes {
     deleteAny: (e: FormEvent<HTMLFormElement>) => void
@@ -38,6 +41,7 @@ export const useDeleteAny: IUseDeleteAny = () => {
         if (kind === "category") return "categoría"
         if (kind === "category_item") return "platillo"
         if (kind === "modifier") return "modificador"
+        if (kind === "family") return "familia"
         if (kind === "modifier_item") return "opción"
         return ""
     }
@@ -47,6 +51,7 @@ export const useDeleteAny: IUseDeleteAny = () => {
         if (kind === "category") return "a"
         if (kind === "category_item") return "o"
         if (kind === "modifier") return "o"
+        if (kind === "family") return "a"
         if (kind === "modifier_item") return "a"
         return ""
     }
@@ -67,6 +72,31 @@ export const useDeleteAny: IUseDeleteAny = () => {
         if (kind === "modifier") {
             setSelectedCategoryModifier(null)
             setSelectedCategoryModifierDataInfo(null)
+            return
+        }
+        if (kind === "family") {
+            const uid = refDeleteUid.current
+
+            setSelectedCategoryItemDataInfo((prev) => {
+                if (prev === null) return null
+
+                const prevF: ICategoryItemFamilyComplete[] = prev.multi_families
+                    ? prev.multi_families
+                    : []
+                const newF: ICategoryItemFamilyComplete[] = []
+
+                for (let i = 0; i < prevF.length; i++) {
+                    if (prevF[i].uid !== uid) {
+                        newF.push(prevF[i])
+                        continue
+                    }
+                }
+
+                return {
+                    ...prev,
+                    multi_families: newF,
+                }
+            })
             return
         }
         if (kind === "modifier_item") {

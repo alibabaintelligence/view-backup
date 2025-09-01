@@ -1,10 +1,15 @@
 import PlusIcon from "@/components/Icons/plus"
+import TrashIcon from "@/components/Icons/xmark"
 import PenIcon from "@/components/Icons/pen"
 import Button from "@/components/Button/Button"
 import styles from "./Categories.module.css"
 import EyeIcon from "@/components/Icons/eye"
 import Table, { IColumn } from "@/components/Table/Table"
-import { ICategory, ICategoryItemReduced } from "@/shared/interfaces/menu/menu.interfaces"
+import {
+    ICategory,
+    ICategoryItemFamilyComplete,
+    ICategoryItemReduced,
+} from "@/shared/interfaces/menu/menu.interfaces"
 import { ReactElement, useContext } from "react"
 import { MenuContext } from "../../Menu.context"
 
@@ -63,12 +68,12 @@ const categoryItemsTableColumns: IColumn<ICategoriesItemsTable>[] = [
 ]
 
 interface Props {
-    value: ICategory
-
+    value: ICategory | ICategoryItemFamilyComplete
+    kind?: "category" | "family"
     isInfoView?: boolean
 }
 
-const Categories = ({ value, isInfoView = false }: Props) => {
+const Categories = ({ value, isInfoView = false, kind = "category" }: Props) => {
     const {
         setIsNewCategoryItemModalOpen,
         refNewCategoryItemTocategoryUid,
@@ -76,6 +81,8 @@ const Categories = ({ value, isInfoView = false }: Props) => {
         setSelectedCategoryItem,
         setSelectedCategoryModifier,
         setSelectedCategoryModifierDataInfo,
+
+        openModalDeleteAny,
     } = useContext(MenuContext)
 
     const ViewComponent = ({ onClick }: ViewComponentProps): ReactElement => {
@@ -100,10 +107,12 @@ const Categories = ({ value, isInfoView = false }: Props) => {
     }
 
     const selectCategoryItem = (item: ICategoryItemReduced): void => {
-        setSelectedCategory(value)
-        setSelectedCategoryItem(item)
-        setSelectedCategoryModifier(null)
-        setSelectedCategoryModifierDataInfo(null)
+        if (kind === "category") {
+            setSelectedCategory(value as ICategory)
+            setSelectedCategoryItem(item)
+            setSelectedCategoryModifier(null)
+            setSelectedCategoryModifierDataInfo(null)
+        }
     }
 
     const parseData = (): ICategoriesItemsTable[] => {
@@ -146,13 +155,17 @@ const Categories = ({ value, isInfoView = false }: Props) => {
     return (
         <div className={styles.category}>
             <div className="w-full flex items-center justify-between mb-4">
-                <div className="text-[1.1rem] flex gap-2 items-center text-slate-200">
+                <div
+                    className={`${kind === "category" ? "text-[1.1rem]" : "text-[.9rem]"} flex gap-2 items-center text-slate-200`}
+                >
                     {!isInfoView && (
                         <>
                             {value.name}
                             <button
                                 onClick={() => {
-                                    setSelectedCategory(value)
+                                    if (kind === "category") {
+                                        setSelectedCategory(value as ICategory)
+                                    }
                                 }}
                                 className="hover:bg-base-200-active bg-base-200 items-center justify-center p-[6px] flex rounded"
                             >
@@ -162,6 +175,20 @@ const Categories = ({ value, isInfoView = false }: Props) => {
                                     className="fill-indigo-300"
                                 />
                             </button>
+                            {kind === "family" && (
+                                <button
+                                    onClick={() => {
+                                        openModalDeleteAny({
+                                            kind: "family",
+                                            name: value.name,
+                                            uid: value.uid,
+                                        })
+                                    }}
+                                    className="hover:bg-red-500 bg-red-600 items-center justify-center p-[6px] flex rounded"
+                                >
+                                    <TrashIcon width="13px" height="13px" className="fill-white" />
+                                </button>
+                            )}
                         </>
                     )}
                     {isInfoView && "Platillos"}
@@ -169,15 +196,17 @@ const Categories = ({ value, isInfoView = false }: Props) => {
                 <div>
                     <Button
                         onClick={() => {
-                            setIsNewCategoryItemModalOpen(true)
-                            refNewCategoryItemTocategoryUid.current = value.uid
+                            if (kind === "category") {
+                                setIsNewCategoryItemModalOpen(true)
+                                refNewCategoryItemTocategoryUid.current = value.uid
+                            }
                         }}
                         type="outline"
                         size="sm"
                         className={styles.btn_icon}
                     >
                         <PlusIcon width="12.5px" height="12.5px" className="fill-slate-200" />
-                        Añadir platillo
+                        {kind === "category" ? "Añadir platillo" : "Añadir sub-item"}
                     </Button>
                 </div>
             </div>
