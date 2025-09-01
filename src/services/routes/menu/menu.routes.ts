@@ -1034,3 +1034,63 @@ export const updateCategoryItemEndpoint: ENDPOINT<
         return res
     }
 }
+
+interface IUpdateExclusiveModifierItemArgs {
+    buid: string
+}
+interface IUpdateExclusiveModifierItemBody {
+    moditemuid: string
+    catitemuid: string
+    mod_item_price: number
+}
+
+export const updateExclusiveModifierItemEndpoint: ENDPOINT<
+    IUpdateExclusiveModifierItemBody,
+    IUpdateExclusiveModifierItemArgs,
+    null
+> = async (param) => {
+    let res: ENDPOINT_RESPONSE<null> = [null, null]
+    try {
+        if (!param) {
+            const error: Error = new Error("Error al actualizar la opción")
+            res = [null, error]
+            return res
+        }
+
+        const { urlArgs, body } = param
+
+        if (!urlArgs) {
+            const error: Error = new Error("Error al actualizar la opción")
+            res = [null, error]
+            return res
+        }
+        if (!body) {
+            const error: Error = new Error("Error al actualizar la opción")
+            res = [null, error]
+            return res
+        }
+
+        const axiosRes = await axios.put(
+            `/v1/menus/modifier-item-condition/${urlArgs.buid}`,
+            body,
+            {
+                headers: {
+                    "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+                },
+            }
+        )
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        res = [null, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}

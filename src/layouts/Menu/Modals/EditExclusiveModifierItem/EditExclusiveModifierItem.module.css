@@ -1,0 +1,38 @@
+.input_wrapper input,
+.input_wrapper textarea {
+    @apply bg-base-200-active;
+    @apply border-slate-700;
+}
+
+.input_wrapper textarea {
+    height: 170px;
+}
+.input_wrapper label {
+    @apply bg-base-200-active;
+    @apply text-slate-300 !important;
+}
+.error {
+    display: flex;
+    gap: 9.45px;
+    align-items: flex-start;
+    margin-top: 10px;
+    @apply bg-slate-800;
+    padding: 7.5px 20px;
+    border-radius: 6px;
+}
+
+.error svg {
+    margin-top: 3px;
+    @apply fill-red-400;
+}
+
+.error div {
+    @apply text-red-400;
+}
+.not_allowed,
+.not_allowed * {
+    cursor: not-allowed !important;
+}
+.not_allowed input {
+    @apply bg-base-300-hover !important;
+}

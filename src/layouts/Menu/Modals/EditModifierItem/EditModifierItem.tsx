@@ -25,7 +25,7 @@ const EditModifierItemModal = () => {
         setIsLoadingEditCategoryModifierItem,
         onError,
         setOnError,
-        addNewCategoryModifierItem,
+        updateCategoryModifierItem,
         hydrate,
     } = useEditModifierItemModal()
 
@@ -38,7 +38,13 @@ const EditModifierItemModal = () => {
     }, [isEditCategoryModifierItemModalOpen])
 
     const isDisabled = (): boolean => {
-        return modifierItemName.trim() === "" || modifierItemPrice.trim() === ""
+        if (modifierItemName.trim() === "" || modifierItemPrice.trim() === "") return true
+        if (
+            modifierItemName === refEditCategoryModifierItem.current?.name &&
+            modifierItemPrice === refEditCategoryModifierItem.current?.price.toString()
+        )
+            return true
+        return false
     }
 
     const clear = (): void => {
@@ -58,7 +64,7 @@ const EditModifierItemModal = () => {
         >
             <div className="flex flex-col gap-4 min-w-[400px] max-w-[400px]">
                 <div className="text-[1.2rem] mb-[5px]">Editar opción</div>
-                <form onSubmit={addNewCategoryModifierItem} className="flex flex-col gap-4">
+                <form onSubmit={updateCategoryModifierItem} className="flex flex-col gap-4">
                     <InputText
                         required
                         type="text"

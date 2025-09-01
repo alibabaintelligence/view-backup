@@ -154,6 +154,8 @@ const CompleteModifiers = ({ value }: Props) => {
         setSelectedCategoryModifier,
         setIsEditExclusiveModifierModalOpen,
         refEditExclusiveModifier,
+        refEditCategoryModifierItem,
+        setisEditExclusiveModifierItemModalOpen,
     } = useContext(MenuContext)
 
     const {
@@ -280,10 +282,17 @@ const CompleteModifiers = ({ value }: Props) => {
                                 </button>
                                 {value.name} -
                                 <span className="text-slate-400 text-[.85rem] ml-[-3px] flex items-center gap-2">
-                                    ${value.price.toLocaleString("en-us")}
+                                    <span
+                                        className={`${value.condition === "modify" && "bg-indigo-600 px-1 flex items-center rounded-md text-white"}`}
+                                    >
+                                        ${value.price.toLocaleString("en-us")}
+                                    </span>
                                     {amISelected(value) && (
                                         <button
-                                            onClick={() => {}}
+                                            onClick={() => {
+                                                setisEditExclusiveModifierItemModalOpen(true)
+                                                refEditCategoryModifierItem.current = value
+                                            }}
                                             className={`bg-sky-800 ${hide && "cursor-not-allowed !bg-base-200"} hover:bg-sky-700 transition-colors h-[15px] w-[15px] rounded-sm flex justify-center items-center`}
                                         >
                                             <PenIcon

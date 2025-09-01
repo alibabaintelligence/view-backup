@@ -29,6 +29,7 @@ import NewExclusiveModifierModal from "./Modals/NewExclusiveModifier/NewExclusiv
 import EditExclusiveModifierModal from "./Modals/EditExclusiveModifier/EditExclusiveModifier"
 import DeleteAnyModal from "./Modals/DeleteAny/DeleteAny"
 import EditModifierItemModal from "./Modals/EditModifierItem/EditModifierItem"
+import EditExclusiveModifierItemModal from "./Modals/EditExclusiveModifierItem/EditExclusiveModifierItem"
 
 export const MenuContext = createContext<IMenuContext>({} as IMenuContext)
 
@@ -77,6 +78,8 @@ interface IMenuContext {
     isEditCategoryModifierItemModalOpen: boolean
     setIsEditCategoryModifierItemModalOpen: Dispatch<SetStateAction<boolean>>
     refEditCategoryModifierItem: RefObject<ICategoryModifierItemComplete | null>
+    isEditExclusiveModifierItemModalOpen: boolean
+    setisEditExclusiveModifierItemModalOpen: Dispatch<SetStateAction<boolean>>
 }
 
 const MenuContextWrapper = () => {
@@ -107,6 +110,8 @@ const MenuContextWrapper = () => {
     const [isNewCategoryModifierItemModalOpen, setIsNewCategoryModifierItemModalOpen] =
         useState<boolean>(false)
     const [isEditCategoryModifierItemModalOpen, setIsEditCategoryModifierItemModalOpen] =
+        useState<boolean>(false)
+    const [isEditExclusiveModifierItemModalOpen, setisEditExclusiveModifierItemModalOpen] =
         useState<boolean>(false)
     const refNewCategoryItemTocategoryUid = useRef<string | null>(null)
     const refEditExclusiveModifier = useRef<ICategoryModifierComplete | null>(null)
@@ -149,6 +154,7 @@ const MenuContextWrapper = () => {
         setIsNewCategoryModifierItemModalOpen(false)
         setIsNewExclusiveModifierModalOpen(false)
         setIsNewCategoryItemModalOpen(false)
+        setisEditExclusiveModifierItemModalOpen(false)
         setIsEditCategoryModalOpen(false)
         setIsDeleteAnyModalOpen(false)
         setIsNewCategoryModifierModalOpen(false)
@@ -227,8 +233,11 @@ const MenuContextWrapper = () => {
                 isEditCategoryModifierItemModalOpen,
                 setIsEditCategoryModifierItemModalOpen,
                 refEditCategoryModifierItem,
+                isEditExclusiveModifierItemModalOpen,
+                setisEditExclusiveModifierItemModalOpen,
             }}
         >
+            {createPortal(<EditExclusiveModifierItemModal />, document.body)}
             {createPortal(<EditModifierItemModal />, document.body)}
             {createPortal(<NewCategoryModal />, document.body)}
             {createPortal(<DeleteAnyModal />, document.body)}

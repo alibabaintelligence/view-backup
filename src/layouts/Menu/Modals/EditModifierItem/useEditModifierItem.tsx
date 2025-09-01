@@ -14,7 +14,7 @@ interface IUseEditModifierItemModalRes {
     setIsLoadingEditCategoryModifierItem: Dispatch<SetStateAction<boolean>>
     onError: string | null
     setOnError: Dispatch<SetStateAction<string | null>>
-    addNewCategoryModifierItem: (e: FormEvent<HTMLFormElement>) => void
+    updateCategoryModifierItem: (e: FormEvent<HTMLFormElement>) => void
     hydrate: () => void
 }
 
@@ -47,7 +47,7 @@ export const useEditModifierItemModal: IUseEditModifierItemModal = () => {
         setModifierItemPrice(ourRef.price.toString())
     }
 
-    const addNewCategoryModifierItem = (e: FormEvent<HTMLFormElement>): void => {
+    const updateCategoryModifierItem = (e: FormEvent<HTMLFormElement>): void => {
         e.preventDefault()
 
         const ourRef = refEditCategoryModifierItem.current
@@ -115,7 +115,7 @@ export const useEditModifierItemModal: IUseEditModifierItemModal = () => {
         setIsLoadingEditCategoryModifierItem,
         onError,
         setOnError,
-        addNewCategoryModifierItem,
+        updateCategoryModifierItem,
         hydrate,
     }
 }
