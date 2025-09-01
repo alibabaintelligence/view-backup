@@ -1,8 +1,15 @@
 import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
-import { addNewExclusiveModifierEndpoint } from "@/services/routes/menu/menu.routes"
+import {
+    addNewExclusiveModifierEndpoint,
+    getBusinessCategoryItemInfoEndpoint,
+} from "@/services/routes/menu/menu.routes"
 import { Dispatch, FormEvent, SetStateAction, useContext, useState } from "react"
 import { MenuContext } from "../../Menu.context"
-import { ICategoryModifierComplete } from "@/shared/interfaces/menu/menu.interfaces"
+import {
+    ICategoryItemFamilyComplete,
+    ICategoryModifierComplete,
+    ICategorySubItemComplete,
+} from "@/shared/interfaces/menu/menu.interfaces"
 
 interface IUseNewExclusiveModifierModalRes {
     modifierName: string
@@ -30,6 +37,12 @@ export const useNewExclusiveModifierModal: IUseNewExclusiveModifierModal = () =>
         setIsNewExclusiveModifierModalOpen,
         setSelectedCategoryItemDataInfo,
         selectedCategoryItemDataInfo,
+
+        selectedSubItem,
+        selectedSubItemFamily,
+        selectedCategory,
+        selectedCategoryItem,
+        setSelectedSubItem,
     } = useContext(MenuContext)
 
     const [modifierName, setModifierName] = useState<string>("")
@@ -45,6 +58,8 @@ export const useNewExclusiveModifierModal: IUseNewExclusiveModifierModal = () =>
         e.preventDefault()
         if (selectedCategoryItemDataInfo === null) return
         if (currentBusiness === null) return
+        if (selectedCategoryItem === null) return
+        if (selectedCategory === null) return
 
         const doFetch = async (): Promise<void> => {
             setIsLoadingAddNewExclusiveModifier(true)
@@ -58,30 +73,69 @@ export const useNewExclusiveModifierModal: IUseNewExclusiveModifierModal = () =>
                     required: modifierRequired,
                     min_select: parseInt(modifierMin),
                     max_select: parseInt(modifierMax),
+
+                    subitemuid: selectedSubItem ? selectedSubItem.uid : null,
                 },
             })
-            setIsLoadingAddNewExclusiveModifier(false)
             if (error !== null) {
+                setIsLoadingAddNewExclusiveModifier(false)
                 setOnError(error.message)
                 return
             }
             if (data === null) return
+            if (selectedSubItem !== null && selectedSubItemFamily !== null) {
+                const [data, errorInfo] = await getBusinessCategoryItemInfoEndpoint({
+                    urlArgs: {
+                        buid: currentBusiness.uid,
+                        catuid: selectedCategory.uid,
+                        itemuid: selectedCategoryItem.uid,
+                    },
+                })
+                setIsLoadingAddNewExclusiveModifier(false)
+                if (errorInfo !== null) {
+                    setOnError(errorInfo.message)
+                    return
+                }
+                if (data === null) return
+                setSelectedCategoryItemDataInfo(data.item)
+
+                const currFam: ICategoryItemFamilyComplete[] = data.item.multi_families
+                    ? data.item.multi_families
+                    : []
+                for (let i = 0; i < currFam.length; i++) {
+                    const f = currFam[i]
+
+                    const currIt: ICategorySubItemComplete[] = f.items ? f.items : []
+                    let letsBreak: boolean = false
+                    for (let j = 0; j < currIt.length; j++) {
+                        if (currIt[j].uid === selectedSubItem.uid) {
+                            setSelectedSubItem(currIt[j])
+                            letsBreak = true
+                            break
+                        }
+                    }
+
+                    if (letsBreak) break
+                }
+            } else {
+                setIsLoadingAddNewExclusiveModifier(false)
+                setSelectedCategoryItemDataInfo((prev) => {
+                    if (prev === null) return null
+
+                    let np: ICategoryModifierComplete[] = []
+
+                    if (prev.modifiers !== null) {
+                        np = prev.modifiers
+                    }
+
+                    return {
+                        ...prev,
+                        modifiers: [data.modifier, ...np],
+                    }
+                })
+            }
+
             setIsNewExclusiveModifierModalOpen(false)
-
-            setSelectedCategoryItemDataInfo((prev) => {
-                if (prev === null) return null
-
-                let np: ICategoryModifierComplete[] = []
-
-                if (prev.modifiers !== null) {
-                    np = prev.modifiers
-                }
-
-                return {
-                    ...prev,
-                    modifiers: [data.modifier, ...np],
-                }
-            })
         }
         void doFetch()
     }

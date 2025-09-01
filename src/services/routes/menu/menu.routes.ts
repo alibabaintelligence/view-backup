@@ -610,6 +610,8 @@ interface IAddNewExclusiveModifierBody {
     required: boolean
     min_select: number
     max_select: number
+
+    subitemuid: string | null
 }
 
 interface IAddNewExclusiveModifierArgs {
