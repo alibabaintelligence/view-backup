@@ -24,3 +24,33 @@
     @apply bg-base-200-active;
     @apply text-slate-300 !important;
 }
+
+.rounded_btn {
+    border-radius: 999999px;
+    @apply bg-base-100;
+}
+.rounded_btn.selected {
+    @apply bg-base-200-hover !important;
+}
+.wrapper_selection {
+    display: flex;
+    align-items: center;
+    @apply gap-2;
+    margin-bottom: 20px;
+}
+.error svg {
+    margin-top: 3px;
+    @apply fill-red-400;
+}
+
+.error div {
+    @apply text-red-400;
+}
+.error {
+    display: flex;
+    gap: 10px;
+    @apply bg-base-200;
+    width: fit-content;
+    padding: 5px 15px;
+    @apply rounded-md;
+}

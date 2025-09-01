@@ -8,6 +8,7 @@ import { getCookie } from "@/shared/utils/token"
 import {
     ICategory,
     ICategoryItemComplete,
+    ICategoryItemFamilyComplete,
     ICategoryItemReduced,
     ICategoryModifierComplete,
     ICategoryModifierItemComplete,
@@ -981,6 +982,7 @@ interface IUpdateCategoryItemBody {
     item_name: string
     item_price: number
     item_description: string
+    item_multi_item: boolean
 }
 interface IUpdateCategoryItemData {
     item: ICategoryItemReduced
@@ -1088,6 +1090,68 @@ export const updateExclusiveModifierItemEndpoint: ENDPOINT<
         }
 
         res = [null, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}
+
+interface IAddNewFamilyArgs {
+    buid: string
+}
+interface IAddNewFamilyBody {
+    catitemuid: string
+    name: string
+    min_select: number
+    max_select: number
+}
+interface IAddNewFamilyData {
+    family: ICategoryItemFamilyComplete
+}
+
+export const addNewFamilyEndpoint: ENDPOINT<
+    IAddNewFamilyBody,
+    IAddNewFamilyArgs,
+    IAddNewFamilyData | null
+> = async (param) => {
+    let res: ENDPOINT_RESPONSE<IAddNewFamilyData | null> = [null, null]
+    try {
+        if (!param) {
+            const error: Error = new Error("Error al crear la familia")
+            res = [null, error]
+            return res
+        }
+
+        const { urlArgs, body } = param
+
+        if (!urlArgs) {
+            const error: Error = new Error("Error al crear la familia")
+            res = [null, error]
+            return res
+        }
+        if (!body) {
+            const error: Error = new Error("Error al crear la familia")
+            res = [null, error]
+            return res
+        }
+
+        const axiosRes = await axios.post(`/v1/menus/category-item-family/${urlArgs.buid}`, body, {
+            headers: {
+                "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+            },
+        })
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        const data = responseData.data
+
+        res = [data, null]
         return res
     } catch {
         res = [null, null]

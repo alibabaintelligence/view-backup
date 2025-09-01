@@ -22,6 +22,8 @@ interface IUseItemViewRes {
     updateCategoryItem: (e: FormEvent<HTMLFormElement>) => void
     isLoadingUpdateCategoryItem: boolean
     setIsLoadingUpdateCategoryItem: Dispatch<SetStateAction<boolean>>
+    itemMultiItem: boolean
+    setItemMultiItem: Dispatch<SetStateAction<boolean>>
 }
 
 interface IUseItemView {
@@ -42,6 +44,7 @@ export const useItemView: IUseItemView = () => {
 
     const [itemName, setItemName] = useState<string>("")
     const [itemPrice, setItemPrice] = useState<string>("")
+    const [itemMultiItem, setItemMultiItem] = useState<boolean>(false)
     const [itemDescription, setItemDescription] = useState<string>("")
 
     const isUpdateBtnDisabled = (): boolean => {
@@ -51,7 +54,8 @@ export const useItemView: IUseItemView = () => {
         if (
             itemName === selectedCategoryItemDataInfo.name &&
             itemPrice === selectedCategoryItemDataInfo.price.toString() &&
-            itemDescription === selectedCategoryItemDataInfo.description
+            itemDescription === selectedCategoryItemDataInfo.description &&
+            itemMultiItem === selectedCategoryItemDataInfo.is_multi_item
         )
             return true
         return false
@@ -62,12 +66,13 @@ export const useItemView: IUseItemView = () => {
             setItemName("")
             setItemPrice("")
             setItemDescription("")
-
+            setItemMultiItem(false)
             return
         }
 
         setItemName(selectedCategoryItemDataInfo.name)
         setItemPrice(selectedCategoryItemDataInfo.price.toString())
+        setItemMultiItem(selectedCategoryItemDataInfo.is_multi_item)
         setItemDescription(selectedCategoryItemDataInfo.description)
     }
 
@@ -90,6 +95,7 @@ export const useItemView: IUseItemView = () => {
                     item_name: itemName,
                     item_price: convertStringPriceToNumber(itemPrice),
                     item_description: itemDescription,
+                    item_multi_item: itemMultiItem,
                 },
             })
             setIsLoadingUpdateCategoryItem(false)
@@ -106,6 +112,7 @@ export const useItemView: IUseItemView = () => {
                     name: data.item.name,
                     price: data.item.price,
                     description: itemDescription,
+                    is_multi_item: itemMultiItem,
                 }
             })
         }
@@ -151,5 +158,7 @@ export const useItemView: IUseItemView = () => {
         updateCategoryItem,
         isLoadingUpdateCategoryItem,
         setIsLoadingUpdateCategoryItem,
+        itemMultiItem,
+        setItemMultiItem,
     }
 }

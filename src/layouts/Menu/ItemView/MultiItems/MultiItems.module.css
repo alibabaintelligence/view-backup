@@ -1,0 +1,8 @@
+.multi {
+    width: 100%;
+}
+.btn_icon span {
+    display: flex;
+    @apply gap-2;
+    @apply items-center;
+}

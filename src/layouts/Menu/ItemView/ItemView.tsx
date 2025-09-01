@@ -1,5 +1,6 @@
+import CircleExclamationIcon from "@/components/Icons/circle-exclamation"
 import ChevronleftIcon from "@/components/Icons/chevron-left"
-import { useContext, useEffect, useRef } from "react"
+import { useContext, useEffect, useRef, useState } from "react"
 import styles from "./ItemView.module.css"
 import { MenuContext } from "../Menu.context"
 import ItemViewSkeleton from "./ItemView.skeleton"
@@ -8,6 +9,9 @@ import CompleteModifiers from "./CompleteModifiers/CompleteModifiers"
 import InputText from "@/components/InputText/Input"
 import { validateInputPrice } from "@/utils/prices"
 import Button from "@/components/Button/Button"
+import { TCurrentCatItemView } from "./ItemView.types"
+import MultiItems from "./MultiItems/MultiItems"
+import Switch from "@/components/Switch/Switch"
 
 const ItemView = () => {
     const {
@@ -30,10 +34,21 @@ const ItemView = () => {
         updateCategoryItem,
         isLoadingUpdateCategoryItem,
         setIsLoadingUpdateCategoryItem,
+        itemMultiItem,
+        setItemMultiItem,
     } = useItemView()
 
-    // eslint-disable-next-line
-    useEffect(hydrate, [selectedCategoryItemDataInfo])
+    const [currentCatItemView, setCurrentCatItemView] = useState<TCurrentCatItemView>("modifiers")
+
+    useEffect(() => {
+        hydrate()
+
+        if (!selectedCategoryItemDataInfo?.is_multi_item) {
+            setCurrentCatItemView("modifiers")
+        }
+
+        // eslint-disable-next-line
+    }, [selectedCategoryItemDataInfo])
 
     const controller_getBusinessCategoryItemInfo = useRef<boolean>(false)
 
@@ -50,6 +65,14 @@ const ItemView = () => {
         setSelectedCategoryItem(null)
         setIsLoadingUpdateCategoryItem(false)
         setSelectedCategoryItemDataInfo(null)
+    }
+
+    const addPrecautionMultiFamilyUpdate = (): boolean => {
+        return (
+            !itemMultiItem &&
+            selectedCategoryItemDataInfo !== null &&
+            selectedCategoryItemDataInfo.is_multi_item
+        )
     }
 
     return (
@@ -114,7 +137,17 @@ const ItemView = () => {
                             />
                         </div>
                     </div>
-                    <div className="flex w-full justify-end h-[35px]">
+                    <div className="flex w-full items-center justify-between h-[35px]">
+                        <div className="text-[.9rem] flex gap-2 items-center">
+                            Es multi-item?
+                            <Switch
+                                value={itemMultiItem}
+                                setValue={() => {
+                                    setItemMultiItem((prev) => !prev)
+                                }}
+                            />
+                            <span className="text-slate-400 text-[.8rem]">* Ideal para combos</span>
+                        </div>
                         <Button
                             type="primary"
                             disabled={isUpdateBtnDisabled()}
@@ -125,13 +158,50 @@ const ItemView = () => {
                             Actualizar
                         </Button>
                     </div>
+                    {addPrecautionMultiFamilyUpdate() && (
+                        <div className={styles.error}>
+                            <CircleExclamationIcon width="15" height="15" type="error" />
+                            <div className="!w-[calc(100%-10px-10px)] text-[14px]">
+                                Se borrarán todos los sub-items, ¿estás seguro?
+                            </div>
+                        </div>
+                    )}
                 </form>
             )}
+            {!isLoading &&
+                selectedCategoryItemDataInfo !== null &&
+                selectedCategoryItemDataInfo.is_multi_item && (
+                    <div className={styles.wrapper_selection}>
+                        <Button
+                            onClick={() => {
+                                setCurrentCatItemView("modifiers")
+                            }}
+                            type="outline"
+                            size="sm"
+                            className={`${styles.rounded_btn} ${currentCatItemView === "modifiers" && styles.selected}`}
+                        >
+                            Modificadores
+                        </Button>
+                        <Button
+                            onClick={() => {
+                                setCurrentCatItemView("multi-items")
+                            }}
+                            type="outline"
+                            size="sm"
+                            className={`${styles.rounded_btn} ${currentCatItemView === "multi-items" && styles.selected}`}
+                        >
+                            Multi-items
+                        </Button>
+                    </div>
+                )}
             <div className={styles.wrapper_container}>
                 {isLoading && <ItemViewSkeleton />}
                 {!isLoading && selectedCategoryItemDataInfo !== null && (
                     <>
-                        <CompleteModifiers value={selectedCategoryItemDataInfo} />
+                        {currentCatItemView === "modifiers" && (
+                            <CompleteModifiers value={selectedCategoryItemDataInfo} />
+                        )}
+                        {currentCatItemView === "multi-items" && <MultiItems />}
                     </>
                 )}
             </div>
