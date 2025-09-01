@@ -15,6 +15,8 @@ const EditExclusiveModifierItemModal = () => {
         refNewCategoryItemTocategoryUid,
         refEditCategoryModifierItem,
         selectedCategoryItemDataInfo,
+
+        selectedSubItem,
     } = useContext(MenuContext)
 
     const {
@@ -68,7 +70,11 @@ const EditExclusiveModifierItemModal = () => {
                     Editar opción
                     <span className="text-[.8rem] text-slate-200">
                         (exclusivo para{" "}
-                        <span className="text-red-400">{selectedCategoryItemDataInfo?.name}</span>)
+                        <span className="text-red-400">
+                            {selectedCategoryItemDataInfo?.name}
+                            {selectedSubItem !== null ? ` - ${selectedSubItem.name}` : ""}
+                        </span>
+                        )
                     </span>
                 </div>
                 <form onSubmit={updateExclusiveModifierItem} className="flex flex-col gap-4">

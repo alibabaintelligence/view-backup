@@ -1049,6 +1049,7 @@ interface IUpdateExclusiveModifierItemBody {
     moditemuid: string
     catitemuid: string
     mod_item_price: number
+    subitemuid: string | null
 }
 
 export const updateExclusiveModifierItemEndpoint: ENDPOINT<
