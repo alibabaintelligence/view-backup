@@ -158,6 +158,7 @@ const ItemView = () => {
                             btnType="submit"
                             size="sm"
                             isLoading={isLoadingUpdateCategoryItem}
+                            className="h-[34px] w-[90px]"
                         >
                             Actualizar
                         </Button>

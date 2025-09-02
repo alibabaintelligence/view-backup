@@ -6,4 +6,10 @@ export interface IOpenModalDeleteAnyParams {
     kind: TMenuDeleteType
 }
 
-export type TMenuDeleteType = "category" | "modifier" | "modifier_item" | "category_item" | "family"
+export type TMenuDeleteType =
+    | "category"
+    | "modifier"
+    | "modifier_item"
+    | "category_item"
+    | "recursion_category_item"
+    | "family"

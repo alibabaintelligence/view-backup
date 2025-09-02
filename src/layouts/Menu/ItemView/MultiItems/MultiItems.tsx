@@ -1,12 +1,16 @@
 import ChevronleftIcon from "@/components/Icons/chevron-left"
 import PlusIcon from "@/components/Icons/plus"
+import TrashIcon from "@/components/Icons/xmark"
 import Button from "@/components/Button/Button"
 import styles from "./MultiItems.module.css"
 import { MenuContext } from "../../Menu.context"
-import { useContext } from "react"
+import { useContext, useEffect } from "react"
 import { ICategoryItemFamilyComplete } from "@/shared/interfaces/menu/menu.interfaces"
 import Categories from "../../Items/Categories/Categories"
 import CompleteModifiers from "../CompleteModifiers/CompleteModifiers"
+import InputText from "@/components/InputText/Input"
+import { useMultiItems } from "./useMultiItems"
+import { validateInputPrice } from "@/utils/prices"
 
 const MultiItems = () => {
     const {
@@ -15,14 +19,30 @@ const MultiItems = () => {
         selectedSubItem,
         setSelectedSubItem,
         setSelectedSubItemFamily,
+        openModalDeleteAny,
     } = useContext(MenuContext)
+
+    const { exceptionPrice, setExceptionPrice, hydrate, editExceptionRecursionPrice, isLoading } =
+        useMultiItems()
+
+    const isUpdateBtnDisabled = (): boolean => {
+        if (exceptionPrice.trim() === "") return true
+        if (exceptionPrice === selectedSubItem?.price.toString()) return true
+        return false
+    }
+
+    useEffect(() => {
+        hydrate()
+
+        // eslint-disable-next-line
+    }, [selectedSubItem])
 
     if (selectedCategoryItemDataInfo === null) return <></>
 
     return (
         <div className={styles.multi}>
             <div className="w-full flex items-center justify-between mb-4">
-                <div className="text-[1.1rem] flex gap-2 items-center text-slate-200">
+                <div className="text-[1.1rem] w-full flex gap-2 items-center text-slate-200">
                     <span
                         className={`${selectedSubItem !== null && "hover:underline cursor-pointer"}`}
                         onClick={() => {
@@ -42,6 +62,23 @@ const MultiItems = () => {
                                 />
                             </span>
                             <span>{selectedSubItem.name}</span>
+                            <div className="ml-auto">
+                                <Button
+                                    onClick={() => {
+                                        openModalDeleteAny({
+                                            kind: "recursion_category_item",
+                                            uid: selectedCategoryItemDataInfo?.uid || "",
+                                            name: selectedSubItem?.name || "",
+                                        })
+                                    }}
+                                    type="primary"
+                                    size="sm"
+                                    className={styles.btn_icon}
+                                >
+                                    <TrashIcon className="fill-white w-[15px] h-[15px]" />
+                                    Eliminar {selectedSubItem?.name || ""}
+                                </Button>
+                            </div>
                         </>
                     )}
                 </div>
@@ -79,6 +116,39 @@ const MultiItems = () => {
                         </div>
                         <div className="text-slate-200 text-[.8rem]">regresar</div>
                     </button>
+                    <div className="text-[1.1rem] flex gap-2 mt-5 items-center text-slate-200">
+                        Información
+                    </div>
+                    <form
+                        onSubmit={editExceptionRecursionPrice}
+                        className="flex w-full justify-between gap-4 mb-[50px] items-center mt-4"
+                    >
+                        <div className="flex w-[400px]">
+                            <InputText
+                                required
+                                type="text"
+                                value={exceptionPrice}
+                                setValue={(np: string) => {
+                                    const parsed = validateInputPrice(np)
+                                    setExceptionPrice(parsed)
+                                }}
+                                id="edit-price-category-item-recursion"
+                                label="Precio"
+                                name="category-item-description"
+                                className={styles.input_wrapper}
+                            />
+                        </div>
+                        <Button
+                            type="primary"
+                            disabled={isUpdateBtnDisabled()}
+                            btnType="submit"
+                            size="sm"
+                            isLoading={isLoading}
+                            className="h-[34px] w-[90px]"
+                        >
+                            Actualizar
+                        </Button>
+                    </form>
                     <div className="mt-8 w-full">
                         <CompleteModifiers value={selectedSubItem} />
                     </div>

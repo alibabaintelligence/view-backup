@@ -1,4 +1,7 @@
-import { deleteAnyItemEndpoint } from "@/services/routes/menu/menu.routes"
+import {
+    deleteAnyItemEndpoint,
+    getBusinessCategoryItemInfoEndpoint,
+} from "@/services/routes/menu/menu.routes"
 import { Dispatch, FormEvent, SetStateAction, useContext, useState } from "react"
 import { MenuContext } from "../../Menu.context"
 import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
@@ -33,6 +36,12 @@ export const useDeleteAny: IUseDeleteAny = () => {
         setSelectedCategoryItemDataInfo,
         setSelectedCategoryModifier,
         setSelectedCategoryModifierDataInfo,
+
+        selectedSubItem,
+        setSelectedSubItem,
+        setSelectedSubItemFamily,
+        selectedCategory,
+        selectedCategoryItem,
     } = useContext(MenuContext)
 
     const getTextToDelete = (): string => {
@@ -40,6 +49,7 @@ export const useDeleteAny: IUseDeleteAny = () => {
         if (kind === null) return ""
         if (kind === "category") return "categoría"
         if (kind === "category_item") return "platillo"
+        if (kind === "recursion_category_item") return "sub-item"
         if (kind === "modifier") return "modificador"
         if (kind === "family") return "familia"
         if (kind === "modifier_item") return "opción"
@@ -50,6 +60,7 @@ export const useDeleteAny: IUseDeleteAny = () => {
         if (kind === null) return ""
         if (kind === "category") return "a"
         if (kind === "category_item") return "o"
+        if (kind === "recursion_category_item") return "o"
         if (kind === "modifier") return "o"
         if (kind === "family") return "a"
         if (kind === "modifier_item") return "a"
@@ -67,6 +78,11 @@ export const useDeleteAny: IUseDeleteAny = () => {
         if (kind === "category_item") {
             setSelectedCategoryItem(null)
             setSelectedCategoryItemDataInfo(null)
+            return
+        }
+        if (kind === "recursion_category_item") {
+            setSelectedSubItem(null)
+            setSelectedSubItemFamily(null)
             return
         }
         if (kind === "modifier") {
@@ -145,8 +161,35 @@ export const useDeleteAny: IUseDeleteAny = () => {
                 body: {
                     itemuid: uid,
                     kind: kind,
+                    subitemuid:
+                        kind === "recursion_category_item"
+                            ? selectedSubItem
+                                ? selectedSubItem.uid
+                                : null
+                            : null,
                 },
             })
+
+            if (kind === "recursion_category_item") {
+                if (selectedCategory === null) return
+                if (selectedCategoryItem === null) return
+
+                const [data, errorInfo] = await getBusinessCategoryItemInfoEndpoint({
+                    urlArgs: {
+                        buid: currentBusiness.uid,
+                        catuid: selectedCategory.uid,
+                        itemuid: selectedCategoryItem.uid,
+                    },
+                })
+                setIsLoading(false)
+                if (errorInfo !== null) {
+                    addToastrMsg(errorInfo.message, "error")
+                    return
+                }
+                if (data === null) return
+                setSelectedCategoryItemDataInfo(data.item)
+            }
+
             setIsLoading(false)
             setIsDeleteAnyModalOpen(false)
             if (error !== null) {
