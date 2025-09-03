@@ -3,6 +3,7 @@ import {
     DASHBOARD_CONVERSATIONS_ROUTE,
     DASHBOARD_CALLS_ROUTE,
     DASHBOARD_ROUTE,
+    DASHBOARD_AGENTS_ROUTE,
 } from "@/utils/routes"
 import styles from "./Aside.module.css"
 import AsideLink from "./AsideLink/AsideLink"
@@ -16,6 +17,9 @@ const Aside = () => {
         <aside className={styles.aside}>
             <AsideLink type="overview" link={DASHBOARD_ROUTE}>
                 Menú
+            </AsideLink>
+            <AsideLink type="agents" link={DASHBOARD_AGENTS_ROUTE}>
+                Agentes
             </AsideLink>
             <AsideLink type="calls" link={DASHBOARD_CALLS_ROUTE}>
                 Llamadas

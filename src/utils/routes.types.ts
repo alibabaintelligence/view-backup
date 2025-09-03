@@ -4,11 +4,13 @@ import {
     DASHBOARD_CALLS_ROUTE,
     DASHBOARD_ROUTE,
     HOME_ROUTE,
+    DASHBOARD_AGENTS_ROUTE,
 } from "./routes"
 
 export type TRoute =
     | typeof HOME_ROUTE
     | typeof DASHBOARD_ROUTE
+    | typeof DASHBOARD_AGENTS_ROUTE
     | typeof DASHBOARD_CONVERSATIONS_ROUTE
     | typeof DASHBOARD_CALLS_ROUTE
     | typeof DASHBOARD_ADMIN_ROUTE

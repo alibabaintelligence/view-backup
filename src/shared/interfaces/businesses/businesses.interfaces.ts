@@ -5,6 +5,7 @@ export interface IBusiness {
     phone_country_code: string
     phone_number: string
     full_phone_number: string
+    max_whatsapp_cancel_time: number
 }
 export interface ICustomer {
     uid: string
