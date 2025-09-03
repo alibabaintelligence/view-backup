@@ -6,6 +6,7 @@ import Timer from "./Timer/Timer"
 import { IParsedSchedule, ISchedule, TScheduleDays } from "./AgentSchedule.interfaces"
 import Checker from "./Checker/Checker"
 import Button from "@/components/Button/Button"
+import { useAgentSchedule } from "./useAgentSchedule"
 
 const AgentSchedule = () => {
     const {} = useContext(AgentsContext)
@@ -16,6 +17,8 @@ const AgentSchedule = () => {
         null
     )
 
+    const { isLoading, updateSchedule } = useAgentSchedule()
+
     const parseSchedule = (): void => {
         if (currentBusiness === null) {
             setBusinessParsedSchedule(null)
@@ -24,7 +27,11 @@ const AgentSchedule = () => {
 
         try {
             let result: Partial<IParsedSchedule> = {}
-            const parsed: ISchedule = JSON.parse(JSON.parse(currentBusiness.schedule))
+            let parsed: ISchedule = JSON.parse(currentBusiness.schedule)
+
+            if (typeof parsed === "string") {
+                parsed = JSON.parse(parsed)
+            }
 
             for (let i = 0; i < Object.keys(parsed).length; i++) {
                 const k: string = Object.keys(parsed)[i]
@@ -159,9 +166,13 @@ const AgentSchedule = () => {
         if (currentBusiness === null) return true
 
         const parsedString = JSON.stringify(parseAllTimer())
-        const currParsedString: string = JSON.stringify(
-            JSON.parse(JSON.parse(currentBusiness.schedule))
-        )
+        let parsed: ISchedule = JSON.parse(currentBusiness.schedule)
+
+        if (typeof parsed === "string") {
+            parsed = JSON.parse(parsed)
+        }
+
+        const currParsedString: string = JSON.stringify(parsed)
 
         return parsedString === currParsedString
     }
@@ -347,8 +358,10 @@ const AgentSchedule = () => {
                 )}
                 <Button
                     className="w-[170px] mt-4 h-[42px]"
-                    // isLoading={isLoading}
-                    btnType="submit"
+                    isLoading={isLoading}
+                    onClick={() => {
+                        updateSchedule(JSON.stringify(parseAllTimer()))
+                    }}
                     size="sm"
                     type="primary"
                     disabled={isDisabled()}
