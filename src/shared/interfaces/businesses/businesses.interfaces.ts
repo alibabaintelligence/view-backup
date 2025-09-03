@@ -8,6 +8,7 @@ export interface IBusiness {
     max_whatsapp_cancel_time: number
     wansoft_menu: string | null
     is_active: boolean
+    schedule: string
 }
 export interface ICustomer {
     uid: string

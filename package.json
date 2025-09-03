@@ -23,6 +23,7 @@
         "eslint": "9.32.0",
         "eslint-config-next": "15.4.4",
         "next": "15.4.4",
+        "rc-slider": "^10.6.2",
         "react": "19.1.1",
         "react-dom": "19.1.1",
         "typescript": "5.8.3",

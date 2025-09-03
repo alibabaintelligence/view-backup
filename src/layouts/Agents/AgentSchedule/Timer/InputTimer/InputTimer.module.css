@@ -1,0 +1,19 @@
+.input_timer {
+    width: 50px;
+    border-radius: 8px;
+    @apply text-slate-200;
+    @apply bg-base-200-active;
+    @apply border-slate-700;
+    border-width: 1px;
+    border-style: solid;
+    outline: none;
+    height: 42px;
+    padding: 10px 12px 10px 12px;
+
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+
+    resize: none;
+    text-align: center;
+}
