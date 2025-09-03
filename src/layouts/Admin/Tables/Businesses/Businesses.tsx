@@ -97,6 +97,10 @@ const Businesses = () => {
         for (let i = 0; i < adminBusinesses.length; i++) {
             parsed.push({
                 nickname: adminBusinesses[i].nickname,
+                wansoft_menu: adminBusinesses[i].wansoft_menu,
+                is_active: adminBusinesses[i].is_active,
+                schedule: adminBusinesses[i].schedule,
+                max_whatsapp_cancel_time: adminBusinesses[i].max_whatsapp_cancel_time,
                 uid: adminBusinesses[i].uid,
                 full_phone_number: `+${adminBusinesses[i].phone_country_code} ${formatPhoneNumber(adminBusinesses[i].phone_number)}`,
                 name_id: adminBusinesses[i].name_id,

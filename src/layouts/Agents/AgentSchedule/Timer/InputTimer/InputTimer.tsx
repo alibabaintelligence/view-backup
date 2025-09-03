@@ -26,6 +26,7 @@ const InputTimer = ({
 
     useEffect(() => {
         setLocalTime(foreignTime)
+        // eslint-disable-next-line
     }, [businessParsedSchedule])
 
     const convertTimerToMinutes = (timer: ITimer | null): number => {
