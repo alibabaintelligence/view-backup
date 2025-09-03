@@ -19,16 +19,25 @@ const EditCategoryModal = () => {
         newName,
         editCategory,
         setOnError,
+        newAgentId,
+        setNewAgentId,
     } = useEditCategoryModal()
 
     const isDisabled = (): boolean => {
-        return newName.trim() === "" || selectedCategoryDataInfo?.name === newName
+        if (newName.trim() === "" || newAgentId.trim() === "") return true
+        if (
+            selectedCategoryDataInfo?.name === newName &&
+            selectedCategoryDataInfo?.agent_id === newAgentId
+        )
+            return true
+        return false
     }
 
     const hydrate = (): void => {
         if (selectedCategoryDataInfo === null) return
         if (!isEditCategoryModalOpen) return
         setNewName(selectedCategoryDataInfo.name)
+        setNewAgentId(selectedCategoryDataInfo.agent_id)
     }
 
     // eslint-disable-next-line
@@ -36,6 +45,7 @@ const EditCategoryModal = () => {
 
     const clear = (): void => {
         setNewName("")
+        setNewAgentId("")
         setIsLoadingEditCategory(false)
         setOnError(null)
     }
@@ -57,6 +67,17 @@ const EditCategoryModal = () => {
                         id="edit-name-category"
                         label="Nombre"
                         name="category-name"
+                        maxLength={254}
+                        className={styles.input_wrapper}
+                    />
+                    <InputText
+                        required
+                        type="text"
+                        value={newAgentId}
+                        setValue={setNewAgentId}
+                        id="edit-agent-id-category"
+                        label="Identificador"
+                        name="category-agent-id"
                         maxLength={254}
                         className={styles.input_wrapper}
                     />

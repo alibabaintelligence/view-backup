@@ -16,7 +16,10 @@ interface IsRequiredComponentProps {
 }
 
 interface IModifiersItemsTable
-    extends Omit<ICategoryModifierReduced, "cat" | "required" | "min_select" | "max_select"> {
+    extends Omit<
+        ICategoryModifierReduced,
+        "cat" | "required" | "min_select" | "max_select" | "agent_id"
+    > {
     min_select: string
     max_select: string
     required: {
@@ -123,7 +126,7 @@ const Modifiers = ({ value }: Props) => {
             i++
         ) {
             parsed.push({
-                uid: value.modifiers[i].uid,
+                uid: value.modifiers[i].agent_id,
                 required: {
                     Component: IsRequiredComponent,
                     props: {

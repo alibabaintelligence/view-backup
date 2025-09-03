@@ -31,6 +31,8 @@ const ModifierView = () => {
         isUpdateBtnDisabled,
         updateCategoryModifierInfo,
         isLoadingUpdateCategoryModifierInfo,
+        updateModAgentId,
+        setUpdateModAgentId,
     } = useModifierView()
 
     const controller_getBusinessCategoryModifierInfo = useRef<boolean>(false)
@@ -71,17 +73,30 @@ const ModifierView = () => {
                         Información
                     </div>
                     <div className="flex gap-4 w-full">
-                        <InputText
-                            required
-                            type="text"
-                            value={updateModName}
-                            setValue={setUpdateModName}
-                            id="update-name-category-modifier"
-                            label="Nombre"
-                            name="category-modifier-name"
-                            maxLength={254}
-                            className={`${styles.input_wrapper}`}
-                        />
+                        <div className="flex gap-2 items-center w-full">
+                            <InputText
+                                required
+                                type="text"
+                                value={updateModName}
+                                setValue={setUpdateModName}
+                                id="update-name-category-modifier"
+                                label="Nombre"
+                                name="category-modifier-name"
+                                maxLength={254}
+                                className={`${styles.input_wrapper}`}
+                            />
+                            <InputText
+                                required
+                                type="text"
+                                value={updateModAgentId}
+                                setValue={setUpdateModAgentId}
+                                id="update-agent-id-category-modifier"
+                                label="Identificador"
+                                name="category-modifier-agent-id"
+                                maxLength={254}
+                                className={`${styles.input_wrapper}`}
+                            />
+                        </div>
                         <div className="flex justify-between gap-3 items-center">
                             <InputText
                                 required

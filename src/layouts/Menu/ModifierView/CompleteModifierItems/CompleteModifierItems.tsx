@@ -19,7 +19,7 @@ interface DeleteComponentProps {
 }
 
 interface ICompleteModifierItemsTable
-    extends Omit<ICategoryModifierItemComplete, "cat" | "price" | "condition"> {
+    extends Omit<ICategoryModifierItemComplete, "cat" | "price" | "condition" | "agent_id"> {
     price: string
     edit: {
         Component: ({}: EditComponentProps) => ReactElement
@@ -115,7 +115,7 @@ const CompleteModifierItems = ({ value }: Props) => {
             i++
         ) {
             parsed.push({
-                uid: items[i].uid,
+                uid: items[i].agent_id,
                 name: items[i].name,
                 price: `$${items[i].price.toLocaleString("en-us").toString()}`,
                 edit: {

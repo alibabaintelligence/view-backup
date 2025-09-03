@@ -27,16 +27,24 @@ const NewCategoryItemModal = () => {
         onError,
         setOnError,
         addNewCategoryItem,
+        itemAgentId,
+        setItemAgentId,
     } = useNewCategoryItemModal()
 
     const isDisabled = (): boolean => {
-        return itemName.trim() === "" || itemPrice.trim() === "" || itemDescription.trim() === ""
+        return (
+            itemName.trim() === "" ||
+            itemPrice.trim() === "" ||
+            itemDescription.trim() === "" ||
+            itemAgentId.trim() === ""
+        )
     }
 
     const clear = (): void => {
         refNewCategoryItemTocategoryUid.current = null
         setItemName("")
         setItemPrice("")
+        setItemAgentId("")
         setItemDescription("")
         setIsLoadingAddNewCategoryItem(false)
         setOnError(null)
@@ -59,6 +67,17 @@ const NewCategoryItemModal = () => {
                         id="new-name-category-item"
                         label="Nombre"
                         name="category-item-name"
+                        maxLength={254}
+                        className={styles.input_wrapper}
+                    />
+                    <InputText
+                        required
+                        type="text"
+                        value={itemAgentId}
+                        setValue={setItemAgentId}
+                        id="new-agent-id-category-item"
+                        label="Identificador"
+                        name="category-item-agent-id"
                         maxLength={254}
                         className={styles.input_wrapper}
                     />

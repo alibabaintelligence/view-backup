@@ -2,6 +2,7 @@ export interface ICategoryModifierReduced {
     uid: string
     cat: Date
     name: string
+    agent_id: string
     required: boolean
     min_select: number
     max_select: number
@@ -13,6 +14,7 @@ export interface ICategoryModifierItemComplete {
     uid: string
     cat: Date
     name: string
+    agent_id: string
     price: number
     condition: TModItemRelation | null
 }
@@ -22,6 +24,7 @@ export type TModExceptionRelation = "include" | "modify" | "exclude"
 export interface ICategoryModifierComplete {
     uid: string
     name: string
+    agent_id: string
     cat: Date
     required: boolean
     min_select: number
@@ -46,6 +49,7 @@ export interface ICategoryItemComplete {
     uid: string
     cat: Date
     name: string
+    agent_id: string
     price: number
     description: string
     is_active: boolean
@@ -58,6 +62,7 @@ export interface ICategoryItemReduced {
     uid: string
     cat: Date
     name: string
+    agent_id: string
     is_active: boolean
     price: number
 }
@@ -65,6 +70,7 @@ export interface ICategory {
     uid: string
     cat: Date
     name: string
+    agent_id: string
     items: ICategoryItemReduced[]
     modifiers: ICategoryModifierReduced[]
 }

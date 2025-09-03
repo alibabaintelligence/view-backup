@@ -27,6 +27,8 @@ const EditModifierItemModal = () => {
         setOnError,
         updateCategoryModifierItem,
         hydrate,
+        modifierItemAgentId,
+        setModifierItemAgentId,
     } = useEditModifierItemModal()
 
     useEffect(() => {
@@ -38,9 +40,15 @@ const EditModifierItemModal = () => {
     }, [isEditCategoryModifierItemModalOpen])
 
     const isDisabled = (): boolean => {
-        if (modifierItemName.trim() === "" || modifierItemPrice.trim() === "") return true
+        if (
+            modifierItemName.trim() === "" ||
+            modifierItemPrice.trim() === "" ||
+            modifierItemAgentId.trim() === ""
+        )
+            return true
         if (
             modifierItemName === refEditCategoryModifierItem.current?.name &&
+            modifierItemAgentId === refEditCategoryModifierItem.current?.agent_id &&
             modifierItemPrice === refEditCategoryModifierItem.current?.price.toString()
         )
             return true
@@ -51,6 +59,7 @@ const EditModifierItemModal = () => {
         refNewCategoryItemTocategoryUid.current = null
         refEditCategoryModifierItem.current = null
         setModifierItemName("")
+        setModifierItemAgentId("")
         setModifierItemPrice("")
         setIsLoadingEditCategoryModifierItem(false)
         setOnError(null)
@@ -73,6 +82,17 @@ const EditModifierItemModal = () => {
                         id="edit-name-category-modifier-item"
                         label="Nombre"
                         name="category-modifier-item-name"
+                        maxLength={254}
+                        className={styles.input_wrapper}
+                    />
+                    <InputText
+                        required
+                        type="text"
+                        value={modifierItemAgentId}
+                        setValue={setModifierItemAgentId}
+                        id="edit-agent_id-category-modifier-item"
+                        label="Identificador"
+                        name="category-modifier-item-agent_id"
                         maxLength={254}
                         className={styles.input_wrapper}
                     />

@@ -18,14 +18,17 @@ const NewCategoryModal = () => {
         addNewCategory,
         setIsLoadingAddNewCategory,
         setOnError,
+        newAgentId,
+        setNewAgentId,
     } = useNewCategoryModal()
 
     const isDisabled = (): boolean => {
-        return newName.trim() === ""
+        return newName.trim() === "" || newAgentId.trim() === ""
     }
 
     const clear = (): void => {
         setNewName("")
+        setNewAgentId("")
         setIsLoadingAddNewCategory(false)
         setOnError(null)
     }
@@ -43,6 +46,17 @@ const NewCategoryModal = () => {
                         id="new-name-category"
                         label="Nombre"
                         name="category-name"
+                        maxLength={254}
+                        className={styles.input_wrapper}
+                    />
+                    <InputText
+                        required
+                        type="text"
+                        value={newAgentId}
+                        setValue={setNewAgentId}
+                        id="new-agent-id-category"
+                        label="Identificador"
+                        name="category-agent-id"
                         maxLength={254}
                         className={styles.input_wrapper}
                     />

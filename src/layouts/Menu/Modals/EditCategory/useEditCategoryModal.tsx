@@ -7,8 +7,10 @@ interface IUseEditCategoryModalRes {
     isLoadingEditCategory: boolean
     setIsLoadingEditCategory: Dispatch<SetStateAction<boolean>>
     onError: string | null
-    setNewName: Dispatch<SetStateAction<string>>
     newName: string
+    setNewName: Dispatch<SetStateAction<string>>
+    newAgentId: string
+    setNewAgentId: Dispatch<SetStateAction<string>>
     editCategory: (e: FormEvent<HTMLFormElement>) => void
     setOnError: Dispatch<SetStateAction<string | null>>
 }
@@ -27,6 +29,7 @@ export const useEditCategoryModal: IUseEditCategoryModal = () => {
     } = useContext(MenuContext)
 
     const [newName, setNewName] = useState<string>("")
+    const [newAgentId, setNewAgentId] = useState<string>("")
     const [isLoadingEditCategory, setIsLoadingEditCategory] = useState<boolean>(false)
     const [onError, setOnError] = useState<string | null>(null)
 
@@ -45,6 +48,7 @@ export const useEditCategoryModal: IUseEditCategoryModal = () => {
                 body: {
                     category_name: newName,
                     catuid: selectedCategoryDataInfo.uid,
+                    category_agent_id: newAgentId,
                 },
             })
             setIsLoadingEditCategory(false)
@@ -59,6 +63,7 @@ export const useEditCategoryModal: IUseEditCategoryModal = () => {
                 return {
                     ...prev,
                     name: newName,
+                    agent_id: newAgentId,
                 }
             })
             setSelectedCategory((prev) => {
@@ -67,6 +72,7 @@ export const useEditCategoryModal: IUseEditCategoryModal = () => {
                 return {
                     ...prev,
                     name: newName,
+                    agent_id: newAgentId,
                 }
             })
         }
@@ -81,5 +87,7 @@ export const useEditCategoryModal: IUseEditCategoryModal = () => {
         newName,
         editCategory,
         setOnError,
+        newAgentId,
+        setNewAgentId,
     }
 }

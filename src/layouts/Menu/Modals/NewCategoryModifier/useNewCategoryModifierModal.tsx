@@ -10,6 +10,8 @@ interface IUseNewCategoryModifierModalRes {
     setModifierRequired: Dispatch<SetStateAction<boolean>>
     modifierMin: string
     setModifierMin: Dispatch<SetStateAction<string>>
+    modifierAgentId: string
+    setModifierAgentId: Dispatch<SetStateAction<string>>
     modifierMax: string
     setModifierMax: Dispatch<SetStateAction<string>>
     isLoadingAddNewCategoryModifier: boolean
@@ -35,6 +37,7 @@ export const useNewCategoryModifierModal: IUseNewCategoryModifierModal = () => {
     const [modifierRequired, setModifierRequired] = useState<boolean>(false)
     const [modifierMin, setModifierMin] = useState<string>("")
     const [modifierMax, setModifierMax] = useState<string>("")
+    const [modifierAgentId, setModifierAgentId] = useState<string>("")
 
     const [isLoadingAddNewCategoryModifier, setIsLoadingAddNewCategoryModifier] =
         useState<boolean>(false)
@@ -61,6 +64,7 @@ export const useNewCategoryModifierModal: IUseNewCategoryModifierModal = () => {
                     required: modifierRequired,
                     min_select: parseInt(modifierMin),
                     max_select: parseInt(modifierMax),
+                    agent_id: modifierAgentId,
                 },
             })
             setIsLoadingAddNewCategoryModifier(false)
@@ -97,5 +101,7 @@ export const useNewCategoryModifierModal: IUseNewCategoryModifierModal = () => {
         onError,
         setOnError,
         addNewCategoryModifier,
+        modifierAgentId,
+        setModifierAgentId,
     }
 }

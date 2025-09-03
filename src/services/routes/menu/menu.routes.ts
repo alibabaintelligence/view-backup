@@ -72,6 +72,7 @@ interface IAddNewCategoryArgs {
 }
 interface IAddNewCategoryBody {
     category_name: string
+    category_agent_id: string
 }
 interface IAddNewCategoryData {
     category: ICategory
@@ -134,6 +135,7 @@ interface IAddNewCategoryItemBody {
     item_name: string
     item_price: number
     item_description: string
+    item_agent_id: string
 }
 interface IAddNewCategoryItemData {
     item: ICategoryItemReduced
@@ -246,6 +248,7 @@ export const getBusinessCategoryInfoEndpoint: ENDPOINT<
 interface IAddNewCategoryModifierBody {
     catuid: string
     name: string
+    agent_id: string
     required: boolean
     min_select: number
     max_select: number
@@ -310,6 +313,7 @@ export const addNewCategoryModifierEndpoint: ENDPOINT<
 
 interface IUpdateCategoryModifierBody {
     name: string
+    agent_id: string
     required: boolean
     min_select: number
     max_select: number
@@ -382,6 +386,7 @@ interface IEditNewCategoryArgs {
 }
 interface IEditNewCategoryBody {
     category_name: string
+    category_agent_id: string
     catuid: string
 }
 
@@ -549,6 +554,7 @@ interface IAddNewCategoryModifierItemArgs {
 interface IAddNewCategoryModifierItemBody {
     moduid: string
     mod_item_name: string
+    mod_item_agent_id: string
     mod_item_price: number
 }
 interface IAddNewCategoryModifierItemData {
@@ -925,6 +931,7 @@ interface IUpdateCategoryModifierItemArgs {
 interface IUpdateCategoryModifierItemBody {
     moditemuid: string
     mod_item_name: string
+    mod_item_agent_id: string
     mod_item_price: number
 }
 interface IUpdateCategoryModifierItemData {
@@ -986,6 +993,7 @@ interface IUpdateCategoryItemArgs {
 interface IUpdateCategoryItemBody {
     catitemuid: string
     item_name: string
+    item_agent_id: string
     item_price: number
     item_description: string
     item_multi_item: boolean

@@ -12,6 +12,8 @@ interface IUseNewCategoryItemModalRes {
     setItemPrice: Dispatch<SetStateAction<string>>
     itemDescription: string
     setItemDescription: Dispatch<SetStateAction<string>>
+    itemAgentId: string
+    setItemAgentId: Dispatch<SetStateAction<string>>
     isLoadingAddNewCategoryItem: boolean
     setIsLoadingAddNewCategoryItem: Dispatch<SetStateAction<boolean>>
     onError: string | null
@@ -36,6 +38,7 @@ export const useNewCategoryItemModal: IUseNewCategoryItemModal = () => {
     const [itemName, setItemName] = useState<string>("")
     const [itemPrice, setItemPrice] = useState<string>("")
     const [itemDescription, setItemDescription] = useState<string>("")
+    const [itemAgentId, setItemAgentId] = useState<string>("")
 
     const [isLoadingAddNewCategoryItem, setIsLoadingAddNewCategoryItem] = useState<boolean>(false)
     const [onError, setOnError] = useState<string | null>(null)
@@ -59,6 +62,7 @@ export const useNewCategoryItemModal: IUseNewCategoryItemModal = () => {
                     item_name: itemName,
                     item_price: convertStringPriceToNumber(itemPrice),
                     item_description: itemDescription,
+                    item_agent_id: itemAgentId,
                 },
             })
             setIsLoadingAddNewCategoryItem(false)
@@ -112,5 +116,7 @@ export const useNewCategoryItemModal: IUseNewCategoryItemModal = () => {
         onError,
         setOnError,
         addNewCategoryItem,
+        itemAgentId,
+        setItemAgentId,
     }
 }

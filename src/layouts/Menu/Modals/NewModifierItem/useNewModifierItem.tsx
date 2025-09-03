@@ -8,6 +8,8 @@ import { ICategoryModifierItemComplete } from "@/shared/interfaces/menu/menu.int
 interface IUseNewModifierItemModalModalRes {
     modifierItemName: string
     setModifierItemName: Dispatch<SetStateAction<string>>
+    modifierItemAgentId: string
+    setModifierItemAgentId: Dispatch<SetStateAction<string>>
     modifierItemPrice: string
     setModifierItemPrice: Dispatch<SetStateAction<string>>
     isLoadingAddNewCategoryModifierItem: boolean
@@ -30,6 +32,7 @@ export const useNewModifierItemModalModal: IUseNewModifierItemModalModal = () =>
     } = useContext(MenuContext)
 
     const [modifierItemName, setModifierItemName] = useState<string>("")
+    const [modifierItemAgentId, setModifierItemAgentId] = useState<string>("")
     const [modifierItemPrice, setModifierItemPrice] = useState<string>("")
 
     const [isLoadingAddNewCategoryModifierItem, setIsLoadingAddNewCategoryModifierItem] =
@@ -52,6 +55,7 @@ export const useNewModifierItemModalModal: IUseNewModifierItemModalModal = () =>
                     mod_item_name: modifierItemName,
                     mod_item_price: convertStringPriceToNumber(modifierItemPrice),
                     moduid: selectedCategoryModifier.uid,
+                    mod_item_agent_id: modifierItemAgentId,
                 },
             })
             setIsLoadingAddNewCategoryModifierItem(false)
@@ -88,5 +92,7 @@ export const useNewModifierItemModalModal: IUseNewModifierItemModalModal = () =>
         onError,
         setOnError,
         addNewCategoryModifierItem,
+        modifierItemAgentId,
+        setModifierItemAgentId,
     }
 }

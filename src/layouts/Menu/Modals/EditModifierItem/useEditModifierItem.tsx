@@ -8,6 +8,8 @@ import { ICategoryModifierItemComplete } from "@/shared/interfaces/menu/menu.int
 interface IUseEditModifierItemModalRes {
     modifierItemName: string
     setModifierItemName: Dispatch<SetStateAction<string>>
+    modifierItemAgentId: string
+    setModifierItemAgentId: Dispatch<SetStateAction<string>>
     modifierItemPrice: string
     setModifierItemPrice: Dispatch<SetStateAction<string>>
     isLoadingEditCategoryModifierItem: boolean
@@ -33,6 +35,7 @@ export const useEditModifierItemModal: IUseEditModifierItemModal = () => {
     } = useContext(MenuContext)
 
     const [modifierItemName, setModifierItemName] = useState<string>("")
+    const [modifierItemAgentId, setModifierItemAgentId] = useState<string>("")
     const [modifierItemPrice, setModifierItemPrice] = useState<string>("")
 
     const [isLoadingEditCategoryModifierItem, setIsLoadingEditCategoryModifierItem] =
@@ -44,6 +47,7 @@ export const useEditModifierItemModal: IUseEditModifierItemModal = () => {
 
         if (ourRef === null) return
         setModifierItemName(ourRef.name)
+        setModifierItemAgentId(ourRef.agent_id)
         setModifierItemPrice(ourRef.price.toString())
     }
 
@@ -65,6 +69,7 @@ export const useEditModifierItemModal: IUseEditModifierItemModal = () => {
                     mod_item_name: modifierItemName,
                     mod_item_price: convertStringPriceToNumber(modifierItemPrice),
                     moditemuid: ourRef.uid,
+                    mod_item_agent_id: modifierItemAgentId,
                 },
             })
             setIsLoadingEditCategoryModifierItem(false)
@@ -92,6 +97,7 @@ export const useEditModifierItemModal: IUseEditModifierItemModal = () => {
                     nItems.push({
                         ...pvItems[i],
                         name: data.item.name,
+                        agent_id: data.item.agent_id,
                         price: data.item.price,
                     })
                 }
@@ -117,5 +123,7 @@ export const useEditModifierItemModal: IUseEditModifierItemModal = () => {
         setOnError,
         updateCategoryModifierItem,
         hydrate,
+        modifierItemAgentId,
+        setModifierItemAgentId,
     }
 }

@@ -8,6 +8,8 @@ interface IUseNewCategoryModalRes {
     onError: string | null
     setNewName: Dispatch<SetStateAction<string>>
     newName: string
+    setNewAgentId: Dispatch<SetStateAction<string>>
+    newAgentId: string
     addNewCategory: (e: FormEvent<HTMLFormElement>) => void
     setIsLoadingAddNewCategory: Dispatch<SetStateAction<boolean>>
     setOnError: Dispatch<SetStateAction<string | null>>
@@ -22,6 +24,7 @@ export const useNewCategoryModal: IUseNewCategoryModal = () => {
     const { setBusinessMenu, setIsNewCategoryModalOpen } = useContext(MenuContext)
 
     const [newName, setNewName] = useState<string>("")
+    const [newAgentId, setNewAgentId] = useState<string>("")
     const [isLoadingAddNewCategory, setIsLoadingAddNewCategory] = useState<boolean>(false)
     const [onError, setOnError] = useState<string | null>(null)
 
@@ -38,6 +41,7 @@ export const useNewCategoryModal: IUseNewCategoryModal = () => {
                 },
                 body: {
                     category_name: newName,
+                    category_agent_id: newAgentId,
                 },
             })
             setIsLoadingAddNewCategory(false)
@@ -60,5 +64,7 @@ export const useNewCategoryModal: IUseNewCategoryModal = () => {
         addNewCategory,
         setIsLoadingAddNewCategory,
         setOnError,
+        newAgentId,
+        setNewAgentId,
     }
 }

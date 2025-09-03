@@ -49,7 +49,13 @@ interface ModItemsProps {
 interface ICompleteModifiersItemsTable
     extends Omit<
         ICategoryModifierComplete,
-        "cat" | "required" | "min_select" | "max_select" | "relation_exception" | "items"
+        | "cat"
+        | "required"
+        | "min_select"
+        | "max_select"
+        | "relation_exception"
+        | "items"
+        | "agent_id"
     > {
     min_select: string
     max_select: string
@@ -361,7 +367,7 @@ const CompleteModifiers = ({ value }: Props) => {
         ) {
             parsed.push({
                 hide: modifiers[i].relation_exception === "exclude",
-                uid: modifiers[i].uid,
+                uid: modifiers[i].agent_id,
                 name: modifiers[i].name,
                 required: {
                     Component: IsRequiredComponent,

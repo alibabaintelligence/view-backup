@@ -25,15 +25,22 @@ const NewModifierItemModal = () => {
         onError,
         setOnError,
         addNewCategoryModifierItem,
+        modifierItemAgentId,
+        setModifierItemAgentId,
     } = useNewModifierItemModalModal()
 
     const isDisabled = (): boolean => {
-        return modifierItemName.trim() === "" || modifierItemPrice.trim() === ""
+        return (
+            modifierItemName.trim() === "" ||
+            modifierItemPrice.trim() === "" ||
+            modifierItemAgentId.trim() === ""
+        )
     }
 
     const clear = (): void => {
         refNewCategoryItemTocategoryUid.current = null
         setModifierItemName("")
+        setModifierItemAgentId("")
         setModifierItemPrice("")
         setIsLoadingAddNewCategoryModifierItem(false)
         setOnError(null)
@@ -56,6 +63,17 @@ const NewModifierItemModal = () => {
                         id="new-name-category-modifier-item"
                         label="Nombre"
                         name="category-modifier-item-name"
+                        maxLength={254}
+                        className={styles.input_wrapper}
+                    />
+                    <InputText
+                        required
+                        type="text"
+                        value={modifierItemAgentId}
+                        setValue={setModifierItemAgentId}
+                        id="new-agent-id-category-modifier-item"
+                        label="Identificador"
+                        name="category-modifier-item-agent-id"
                         maxLength={254}
                         className={styles.input_wrapper}
                     />

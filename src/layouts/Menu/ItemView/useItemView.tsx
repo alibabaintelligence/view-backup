@@ -13,6 +13,8 @@ interface IUseItemViewRes {
     isLoading: boolean
     itemName: string
     setItemName: Dispatch<SetStateAction<string>>
+    itemAgentId: string
+    setItemAgentId: Dispatch<SetStateAction<string>>
     itemPrice: string
     setItemPrice: Dispatch<SetStateAction<string>>
     itemDescription: string
@@ -45,16 +47,23 @@ export const useItemView: IUseItemView = () => {
     const [isLoading, setIsLoading] = useState<boolean>(true)
 
     const [itemName, setItemName] = useState<string>("")
+    const [itemAgentId, setItemAgentId] = useState<string>("")
     const [itemPrice, setItemPrice] = useState<string>("")
     const [itemMultiItem, setItemMultiItem] = useState<boolean>(false)
     const [itemDescription, setItemDescription] = useState<string>("")
 
     const isUpdateBtnDisabled = (): boolean => {
         if (selectedCategoryItemDataInfo === null) return true
-        if (itemName.trim() === "" || itemPrice.trim() === "" || itemDescription.trim() === "")
+        if (
+            itemName.trim() === "" ||
+            itemPrice.trim() === "" ||
+            itemDescription.trim() === "" ||
+            itemAgentId.trim() === ""
+        )
             return true
         if (
             itemName === selectedCategoryItemDataInfo.name &&
+            itemAgentId === selectedCategoryItemDataInfo.agent_id &&
             itemPrice === selectedCategoryItemDataInfo.price.toString() &&
             itemDescription === selectedCategoryItemDataInfo.description &&
             itemMultiItem === selectedCategoryItemDataInfo.is_multi_item
@@ -66,6 +75,7 @@ export const useItemView: IUseItemView = () => {
     const hydrate = (): void => {
         if (selectedCategoryItemDataInfo === null) {
             setItemName("")
+            setItemAgentId("")
             setItemPrice("")
             setItemDescription("")
             setItemMultiItem(false)
@@ -73,6 +83,7 @@ export const useItemView: IUseItemView = () => {
         }
 
         setItemName(selectedCategoryItemDataInfo.name)
+        setItemAgentId(selectedCategoryItemDataInfo.agent_id)
         setItemPrice(selectedCategoryItemDataInfo.price.toString())
         setItemMultiItem(selectedCategoryItemDataInfo.is_multi_item)
         setItemDescription(selectedCategoryItemDataInfo.description)
@@ -98,6 +109,7 @@ export const useItemView: IUseItemView = () => {
                     item_price: convertStringPriceToNumber(itemPrice),
                     item_description: itemDescription,
                     item_multi_item: itemMultiItem,
+                    item_agent_id: itemAgentId,
                 },
             })
             setIsLoadingUpdateCategoryItem(false)
@@ -115,6 +127,7 @@ export const useItemView: IUseItemView = () => {
                     price: data.item.price,
                     description: itemDescription,
                     is_multi_item: itemMultiItem,
+                    agent_id: itemAgentId,
                 }
             })
         }
@@ -164,5 +177,7 @@ export const useItemView: IUseItemView = () => {
         setIsLoadingUpdateCategoryItem,
         itemMultiItem,
         setItemMultiItem,
+        itemAgentId,
+        setItemAgentId,
     }
 }

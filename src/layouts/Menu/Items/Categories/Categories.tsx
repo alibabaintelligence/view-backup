@@ -22,7 +22,8 @@ interface IsActiveComponentProps {
     is_active: boolean
 }
 
-interface ICategoriesItemsTable extends Omit<ICategoryItemReduced, "cat" | "is_active" | "price"> {
+interface ICategoriesItemsTable
+    extends Omit<ICategoryItemReduced, "cat" | "is_active" | "price" | "agent_id"> {
     price: string
     is_active: {
         Component: ({}: IsActiveComponentProps) => ReactElement
@@ -140,7 +141,7 @@ const Categories = ({ value, isInfoView = false, kind = "category" }: Props) => 
             i++
         ) {
             parsed.push({
-                uid: value.items[i].uid,
+                uid: value.items[i].agent_id,
                 is_active: {
                     Component: IsActiveComponent,
                     props: {

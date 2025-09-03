@@ -38,6 +38,8 @@ const ItemView = () => {
         setIsLoadingUpdateCategoryItem,
         itemMultiItem,
         setItemMultiItem,
+        itemAgentId,
+        setItemAgentId,
     } = useItemView()
 
     const [currentCatItemView, setCurrentCatItemView] = useState<TCurrentCatItemView>("modifiers")
@@ -102,17 +104,30 @@ const ItemView = () => {
                     </div>
                     <div className="w-full flex gap-4">
                         <div className="flex flex-col flex-1 gap-4">
-                            <InputText
-                                required
-                                type="text"
-                                value={itemName}
-                                setValue={setItemName}
-                                id="edit-name-category-item"
-                                label="Nombre"
-                                name="category-item-name"
-                                maxLength={254}
-                                className={styles.input_wrapper}
-                            />
+                            <div className="w-full flex gap-2 items-center">
+                                <InputText
+                                    required
+                                    type="text"
+                                    value={itemName}
+                                    setValue={setItemName}
+                                    id="edit-name-category-item"
+                                    label="Nombre"
+                                    name="category-item-name"
+                                    maxLength={254}
+                                    className={styles.input_wrapper}
+                                />
+                                <InputText
+                                    required
+                                    type="text"
+                                    value={itemAgentId}
+                                    setValue={setItemAgentId}
+                                    id="edit-agent-id-category-item"
+                                    label="Identificador"
+                                    name="category-item-agent-id"
+                                    maxLength={254}
+                                    className={styles.input_wrapper}
+                                />
+                            </div>
                             <InputText
                                 required
                                 type="text"

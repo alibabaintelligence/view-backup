@@ -12,6 +12,8 @@ interface IUseModifierViewRes {
     isLoading: boolean
     updateModName: string
     setUpdateModName: Dispatch<SetStateAction<string>>
+    updateModAgentId: string
+    setUpdateModAgentId: Dispatch<SetStateAction<string>>
     updateModMin: string
     setUpdateModMin: Dispatch<SetStateAction<string>>
     updateModMax: string
@@ -41,6 +43,7 @@ export const useModifierView: IUseModifierView = () => {
     const [isLoading, setIsLoading] = useState<boolean>(true)
 
     const [updateModName, setUpdateModName] = useState<string>("")
+    const [updateModAgentId, setUpdateModAgentId] = useState<string>("")
     const [updateModMin, setUpdateModMin] = useState<string>("")
     const [updateModMax, setUpdateModMax] = useState<string>("")
     const [updateModRequired, setUpdateModRequired] = useState<boolean>(false)
@@ -67,6 +70,7 @@ export const useModifierView: IUseModifierView = () => {
             setSelectedCategoryModifierDataInfo(data.modifier)
 
             setUpdateModName(data.modifier.name)
+            setUpdateModAgentId(data.modifier.agent_id)
             setUpdateModMin(data.modifier.min_select.toString())
             setUpdateModMax(data.modifier.max_select.toString())
             setUpdateModRequired(data.modifier.required)
@@ -75,11 +79,17 @@ export const useModifierView: IUseModifierView = () => {
     }
 
     const isUpdateBtnDisabled = (): boolean => {
-        if (updateModName.trim() === "" || updateModMin.trim() === "" || updateModMax.trim() === "")
+        if (
+            updateModName.trim() === "" ||
+            updateModMin.trim() === "" ||
+            updateModMax.trim() === "" ||
+            updateModAgentId.trim() === ""
+        )
             return true
 
         if (
             updateModName === selectedCategoryModifierDataInfo?.name &&
+            updateModAgentId === selectedCategoryModifierDataInfo?.agent_id &&
             updateModMin === selectedCategoryModifierDataInfo?.min_select.toString() &&
             updateModMax === selectedCategoryModifierDataInfo?.max_select.toString() &&
             updateModRequired === selectedCategoryModifierDataInfo?.required
@@ -112,6 +122,7 @@ export const useModifierView: IUseModifierView = () => {
                     required: updateModRequired,
                     min_select: parseInt(updateModMin),
                     max_select: parseInt(updateModMax),
+                    agent_id: updateModAgentId,
                 },
             })
             setIsLoadingUpdateCategoryModifierInfo(false)
@@ -128,6 +139,7 @@ export const useModifierView: IUseModifierView = () => {
                 return {
                     ...prev,
                     name: data.modifier.name,
+                    agent_id: data.modifier.agent_id,
                     min_select: data.modifier.min_select,
                     max_select: data.modifier.max_select,
                     required: data.modifier.required,
@@ -151,5 +163,7 @@ export const useModifierView: IUseModifierView = () => {
         isUpdateBtnDisabled,
         updateCategoryModifierInfo,
         isLoadingUpdateCategoryModifierInfo,
+        updateModAgentId,
+        setUpdateModAgentId,
     }
 }
