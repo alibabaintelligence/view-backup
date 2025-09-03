@@ -1,6 +1,7 @@
 import AgentsIcon from "@/components/Icons/robot"
 import styles from "./Agents.module.css"
 import MaxCancel from "./MaxCancel/MaxCancel"
+import ActiveCancel from "./ActiveCancel/ActiveCancel"
 
 const Agents = () => {
     return (
@@ -13,6 +14,7 @@ const Agents = () => {
             </h1>
             <div className="flex flex-col w-full gap-10">
                 <MaxCancel />
+                <ActiveCancel />
             </div>
         </div>
     )

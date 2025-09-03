@@ -27,7 +27,10 @@ const MaxCancel = () => {
                 <InfoIcon width="17.5" height="17.5" className="fill-slate-400" />
                 Máximo tiempo de cancelación
             </h2>
-            <form onSubmit={updateMaxCancel} className="flex flex-col gap-4">
+            <form
+                onSubmit={updateMaxCancel}
+                className="flex justify-between w-full items-center gap-4"
+            >
                 <InputText
                     required
                     type="text"
@@ -44,13 +47,14 @@ const MaxCancel = () => {
                     className={styles.input_wrapper}
                 />
                 <Button
-                    className="ml-auto mt-4 w-[170px]"
+                    className="w-[170px] h-[42px]"
                     isLoading={isLoading}
                     btnType="submit"
+                    size="sm"
                     type="primary"
                     disabled={isDisabled()}
                 >
-                    Editar
+                    Actualizar
                 </Button>
             </form>
         </div>

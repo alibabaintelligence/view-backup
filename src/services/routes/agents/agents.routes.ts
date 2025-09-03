@@ -60,3 +60,58 @@ export const updateMaxCancelEndpoint: ENDPOINT<
         return res
     }
 }
+
+interface IUpdateAgentActiveBody {
+    agent_on_service: boolean
+}
+
+interface IUpdateAgentActiveArgs {
+    buid: string
+}
+
+export const updateAgentActiveEndpoint: ENDPOINT<
+    IUpdateAgentActiveBody,
+    IUpdateAgentActiveArgs,
+    null
+> = async (param) => {
+    let res: ENDPOINT_RESPONSE<null> = [null, null]
+    try {
+        if (!param) {
+            const error: Error = new Error("Error al actualizar el agente")
+            res = [null, error]
+            return res
+        }
+
+        const { urlArgs, body } = param
+
+        if (!urlArgs) {
+            const error: Error = new Error("Error al actualizar el agente")
+            res = [null, error]
+            return res
+        }
+        if (!body) {
+            const error: Error = new Error("Error al actualizar el agente")
+            res = [null, error]
+            return res
+        }
+
+        const axiosRes = await axios.put(`/v1/agents/agent-on-service/${urlArgs.buid}`, body, {
+            headers: {
+                "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+            },
+        })
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        res = [null, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}
