@@ -613,6 +613,7 @@ export const addNewCategoryModifierItemEndpoint: ENDPOINT<
 interface IAddNewExclusiveModifierBody {
     itemuid: string
     name: string
+    agent_id: string
     required: boolean
     min_select: number
     max_select: number

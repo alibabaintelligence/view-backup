@@ -14,6 +14,8 @@ import {
 interface IUseNewExclusiveModifierModalRes {
     modifierName: string
     setModifierName: Dispatch<SetStateAction<string>>
+    modifierAgentId: string
+    setModifierAgentId: Dispatch<SetStateAction<string>>
     modifierRequired: boolean
     setModifierRequired: Dispatch<SetStateAction<boolean>>
     modifierMin: string
@@ -46,6 +48,7 @@ export const useNewExclusiveModifierModal: IUseNewExclusiveModifierModal = () =>
     } = useContext(MenuContext)
 
     const [modifierName, setModifierName] = useState<string>("")
+    const [modifierAgentId, setModifierAgentId] = useState<string>("")
     const [modifierRequired, setModifierRequired] = useState<boolean>(false)
     const [modifierMin, setModifierMin] = useState<string>("")
     const [modifierMax, setModifierMax] = useState<string>("")
@@ -70,6 +73,7 @@ export const useNewExclusiveModifierModal: IUseNewExclusiveModifierModal = () =>
                 body: {
                     itemuid: selectedCategoryItemDataInfo.uid,
                     name: modifierName,
+                    agent_id: modifierAgentId,
                     required: modifierRequired,
                     min_select: parseInt(modifierMin),
                     max_select: parseInt(modifierMax),
@@ -154,5 +158,7 @@ export const useNewExclusiveModifierModal: IUseNewExclusiveModifierModal = () =>
         onError,
         setOnError,
         addNewExclusiveModifier,
+        modifierAgentId,
+        setModifierAgentId,
     }
 }

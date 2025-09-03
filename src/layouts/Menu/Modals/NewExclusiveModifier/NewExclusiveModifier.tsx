@@ -32,14 +32,22 @@ const NewExclusiveModifierModal = () => {
         onError,
         setOnError,
         addNewExclusiveModifier,
+        modifierAgentId,
+        setModifierAgentId,
     } = useNewExclusiveModifierModal()
 
     const isDisabled = (): boolean => {
-        return modifierName.trim() === "" || modifierMin.trim() === "" || modifierMax.trim() === ""
+        return (
+            modifierName.trim() === "" ||
+            modifierMin.trim() === "" ||
+            modifierMax.trim() === "" ||
+            modifierAgentId.trim() === ""
+        )
     }
 
     const clear = (): void => {
         setModifierName("")
+        setModifierAgentId("")
         setModifierRequired(false)
         setModifierMin("")
         setModifierMax("")
@@ -74,6 +82,17 @@ const NewExclusiveModifierModal = () => {
                         id="new-name-category-modifier"
                         label="Nombre"
                         name="category-modifier-name"
+                        maxLength={254}
+                        className={styles.input_wrapper}
+                    />
+                    <InputText
+                        required
+                        type="text"
+                        value={modifierAgentId}
+                        setValue={setModifierAgentId}
+                        id="new-agent-id-category-modifier"
+                        label="Identificador"
+                        name="category-modifier-agent-id"
                         maxLength={254}
                         className={styles.input_wrapper}
                     />
