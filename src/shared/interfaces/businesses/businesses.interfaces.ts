@@ -6,6 +6,7 @@ export interface IBusiness {
     phone_number: string
     full_phone_number: string
     max_whatsapp_cancel_time: number
+    wansoft_menu: string | null
 }
 export interface ICustomer {
     uid: string
