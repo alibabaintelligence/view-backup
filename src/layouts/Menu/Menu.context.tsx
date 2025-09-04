@@ -35,6 +35,7 @@ import EditExclusiveModifierItemModal from "./Modals/EditExclusiveModifierItem/E
 import NewFamilyModal from "./Modals/NewFamily/NewFamily"
 import EditFamilyModal from "./Modals/EditFamily/EditFamily"
 import LinkSubItemModal from "./Modals/LinkSubItem/LinkSubItem"
+import DoForcedMenuUpdateModal from "./Modals/DoForcedMenuUpdate/DoForcedMenuUpdate"
 
 export const MenuContext = createContext<IMenuContext>({} as IMenuContext)
 
@@ -96,6 +97,8 @@ interface IMenuContext {
     setSelectedSubItem: Dispatch<SetStateAction<ICategorySubItemComplete | null>>
     selectedSubItemFamily: ICategoryItemFamilyComplete | null
     setSelectedSubItemFamily: Dispatch<SetStateAction<ICategoryItemFamilyComplete | null>>
+    isDoForcedMenuUpdateModalOpen: boolean
+    setIsDoForcedMenuUpdateModalOpen: Dispatch<SetStateAction<boolean>>
 }
 
 const MenuContextWrapper = () => {
@@ -135,6 +138,8 @@ const MenuContextWrapper = () => {
     const [isNewFamilyModalOpen, setIsNewFamilyModalOpen] = useState<boolean>(false)
     const [isEditFamilyModalOpen, setIsEditFamilyModalOpen] = useState<boolean>(false)
     const [isLinkItemToFamilyModalOpen, setIsLinkItemToFamilyModalOpen] = useState<boolean>(false)
+    const [isDoForcedMenuUpdateModalOpen, setIsDoForcedMenuUpdateModalOpen] =
+        useState<boolean>(false)
     const refNewCategoryItemTocategoryUid = useRef<string | null>(null)
     const refEditExclusiveModifier = useRef<ICategoryModifierComplete | null>(null)
     const refEditCategoryModifierItem = useRef<ICategoryModifierItemComplete | null>(null)
@@ -274,8 +279,11 @@ const MenuContextWrapper = () => {
                 setSelectedSubItem,
                 selectedSubItemFamily,
                 setSelectedSubItemFamily,
+                isDoForcedMenuUpdateModalOpen,
+                setIsDoForcedMenuUpdateModalOpen,
             }}
         >
+            {createPortal(<DoForcedMenuUpdateModal />, document.body)}
             {createPortal(<LinkSubItemModal />, document.body)}
             {createPortal(<EditFamilyModal />, document.body)}
             {createPortal(<NewFamilyModal />, document.body)}

@@ -20,7 +20,7 @@ interface IUseNewCategoryModal {
 }
 
 export const useNewCategoryModal: IUseNewCategoryModal = () => {
-    const { currentBusiness } = useContext(WrapperContext)
+    const { currentBusiness, addMenuChange } = useContext(WrapperContext)
     const { setBusinessMenu, setIsNewCategoryModalOpen } = useContext(MenuContext)
 
     const [newName, setNewName] = useState<string>("")
@@ -50,6 +50,7 @@ export const useNewCategoryModal: IUseNewCategoryModal = () => {
                 return
             }
             if (data === null) return
+            addMenuChange()
             setBusinessMenu((prev) => [data.category, ...prev])
             setIsNewCategoryModalOpen(false)
         }

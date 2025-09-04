@@ -26,7 +26,7 @@ interface IUseNewCategoryItemModal {
 }
 
 export const useNewCategoryItemModal: IUseNewCategoryItemModal = () => {
-    const { currentBusiness } = useContext(WrapperContext)
+    const { currentBusiness, addMenuChange } = useContext(WrapperContext)
     const {
         setBusinessMenu,
         setIsNewCategoryItemModalOpen,
@@ -71,6 +71,7 @@ export const useNewCategoryItemModal: IUseNewCategoryItemModal = () => {
                 return
             }
             if (data === null) return
+            addMenuChange()
             setBusinessMenu((prev) => {
                 const np: ICategory[] = []
 

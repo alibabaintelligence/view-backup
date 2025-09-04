@@ -26,7 +26,7 @@ interface IUseNewCategoryModifierModal {
 }
 
 export const useNewCategoryModifierModal: IUseNewCategoryModifierModal = () => {
-    const { currentBusiness } = useContext(WrapperContext)
+    const { currentBusiness, addMenuChange } = useContext(WrapperContext)
     const {
         setIsNewCategoryModifierModalOpen,
         setSelectedCategoryDataInfo,
@@ -73,6 +73,7 @@ export const useNewCategoryModifierModal: IUseNewCategoryModifierModal = () => {
                 return
             }
             if (data === null) return
+            addMenuChange()
             setIsNewCategoryModifierModalOpen(false)
 
             setSelectedCategoryDataInfo((prev) => {

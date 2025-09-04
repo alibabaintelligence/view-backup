@@ -104,6 +104,8 @@ const Businesses = () => {
                 uid: adminBusinesses[i].uid,
                 full_phone_number: `+${adminBusinesses[i].phone_country_code} ${formatPhoneNumber(adminBusinesses[i].phone_number)}`,
                 name_id: adminBusinesses[i].name_id,
+                menu_pending_updates: adminBusinesses[i].menu_pending_updates,
+                menu_uat: adminBusinesses[i].menu_uat,
                 edit: {
                     Component: EditComponent,
                     props: {

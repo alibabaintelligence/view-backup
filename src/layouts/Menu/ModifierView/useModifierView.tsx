@@ -30,7 +30,7 @@ interface IUseModifierView {
 }
 
 export const useModifierView: IUseModifierView = () => {
-    const { currentBusiness } = useContext(WrapperContext)
+    const { currentBusiness, addMenuChange } = useContext(WrapperContext)
     const { addToastrMsg } = useContext(MessagesContext)
     const {
         selectedCategory,
@@ -131,7 +131,7 @@ export const useModifierView: IUseModifierView = () => {
                 return
             }
             if (data === null) return
-
+            addMenuChange()
             setSelectedCategoryModifier(data.modifier)
             setSelectedCategoryModifierDataInfo((prev) => {
                 if (prev === null) return null

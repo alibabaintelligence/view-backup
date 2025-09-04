@@ -31,7 +31,7 @@ interface IUseEditExclusiveModifierItemModal {
 }
 
 export const useEditExclusiveModifierItemModal: IUseEditExclusiveModifierItemModal = () => {
-    const { currentBusiness } = useContext(WrapperContext)
+    const { currentBusiness, addMenuChange } = useContext(WrapperContext)
     const {
         setisEditExclusiveModifierItemModalOpen,
         refEditCategoryModifierItem,
@@ -89,7 +89,7 @@ export const useEditExclusiveModifierItemModal: IUseEditExclusiveModifierItemMod
                 setOnError(error.message)
                 return
             }
-
+            addMenuChange()
             if (selectedSubItem !== null && selectedSubItemFamily !== null) {
                 const [data, errorInfo] = await getBusinessCategoryItemInfoEndpoint({
                     urlArgs: {

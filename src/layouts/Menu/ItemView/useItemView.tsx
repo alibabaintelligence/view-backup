@@ -33,7 +33,7 @@ interface IUseItemView {
 }
 
 export const useItemView: IUseItemView = () => {
-    const { currentBusiness } = useContext(WrapperContext)
+    const { currentBusiness, addMenuChange } = useContext(WrapperContext)
     const { addToastrMsg } = useContext(MessagesContext)
     const {
         selectedCategory,
@@ -118,6 +118,7 @@ export const useItemView: IUseItemView = () => {
                 return
             }
             if (data === null) return
+            addMenuChange()
             setSelectedCategoryItemDataInfo((prev) => {
                 if (prev === null) return null
 

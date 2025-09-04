@@ -37,7 +37,7 @@ export const useMultiItems: IUseMultiItems = () => {
         setSelectedCategoryItemDataInfo,
         setSelectedSubItem,
     } = useContext(MenuContext)
-    const { currentBusiness } = useContext(WrapperContext)
+    const { currentBusiness, addMenuChange } = useContext(WrapperContext)
     const { addToastrMsg } = useContext(MessagesContext)
 
     const hydrate = (): void => {
@@ -75,7 +75,7 @@ export const useMultiItems: IUseMultiItems = () => {
                 addToastrMsg(error.message, "error")
                 return
             }
-
+            addMenuChange()
             const [data, errorInfo] = await getBusinessCategoryItemInfoEndpoint({
                 urlArgs: {
                     buid: currentBusiness.uid,

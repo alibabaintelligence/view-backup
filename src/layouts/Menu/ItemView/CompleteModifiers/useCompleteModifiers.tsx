@@ -29,7 +29,7 @@ interface IUseCompleteModifiers {
 }
 
 export const useCompleteModifiers: IUseCompleteModifiers = () => {
-    const { currentBusiness } = useContext(WrapperContext)
+    const { currentBusiness, addMenuChange } = useContext(WrapperContext)
     const { addToastrMsg } = useContext(MessagesContext)
     const {
         setSelectedCategoryItemDataInfo,
@@ -69,7 +69,7 @@ export const useCompleteModifiers: IUseCompleteModifiers = () => {
                 return
             }
             if (data === null) return
-
+            addMenuChange()
             if (selectedSubItem !== null && selectedSubItemFamily !== null) {
                 const [data, errorInfo] = await getBusinessCategoryItemInfoEndpoint({
                     urlArgs: {
@@ -177,7 +177,7 @@ export const useCompleteModifiers: IUseCompleteModifiers = () => {
                 return
             }
             if (data === null) return
-
+            addMenuChange()
             if (selectedSubItem !== null && selectedSubItemFamily !== null) {
                 const [data, errorInfo] = await getBusinessCategoryItemInfoEndpoint({
                     urlArgs: {

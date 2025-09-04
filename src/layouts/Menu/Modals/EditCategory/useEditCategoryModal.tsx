@@ -20,7 +20,7 @@ interface IUseEditCategoryModal {
 }
 
 export const useEditCategoryModal: IUseEditCategoryModal = () => {
-    const { currentBusiness } = useContext(WrapperContext)
+    const { currentBusiness, addMenuChange } = useContext(WrapperContext)
     const {
         setIsEditCategoryModalOpen,
         setSelectedCategoryDataInfo,
@@ -56,6 +56,7 @@ export const useEditCategoryModal: IUseEditCategoryModal = () => {
                 setOnError(error.message)
                 return
             }
+            addMenuChange()
             setIsEditCategoryModalOpen(false)
             setSelectedCategoryDataInfo((prev) => {
                 if (prev === null) return null

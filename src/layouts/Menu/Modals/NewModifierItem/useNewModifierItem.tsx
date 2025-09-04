@@ -24,7 +24,7 @@ interface IUseNewModifierItemModalModal {
 }
 
 export const useNewModifierItemModalModal: IUseNewModifierItemModalModal = () => {
-    const { currentBusiness } = useContext(WrapperContext)
+    const { currentBusiness, addMenuChange } = useContext(WrapperContext)
     const {
         setIsNewCategoryModifierItemModalOpen,
         selectedCategoryModifier,
@@ -64,6 +64,7 @@ export const useNewModifierItemModalModal: IUseNewModifierItemModalModal = () =>
                 return
             }
             if (data === null) return
+            addMenuChange()
             setSelectedCategoryModifierDataInfo((prev) => {
                 if (prev === null) return null
                 let pvItems: ICategoryModifierItemComplete[] = []

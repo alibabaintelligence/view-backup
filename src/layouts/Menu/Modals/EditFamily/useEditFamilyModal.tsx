@@ -24,7 +24,7 @@ interface IUseEditFamilyModal {
 }
 
 export const useEditFamilyModal: IUseEditFamilyModal = () => {
-    const { currentBusiness } = useContext(WrapperContext)
+    const { currentBusiness, addMenuChange } = useContext(WrapperContext)
     const {
         setIsEditFamilyModalOpen,
         selectedCategoryItemDataInfo,
@@ -79,7 +79,7 @@ export const useEditFamilyModal: IUseEditFamilyModal = () => {
                 return
             }
             if (data === null) return
-
+            addMenuChange()
             setSelectedCategoryItemDataInfo((prev) => {
                 if (prev === null) return null
 

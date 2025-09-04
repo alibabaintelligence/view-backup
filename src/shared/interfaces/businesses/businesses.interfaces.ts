@@ -9,6 +9,8 @@ export interface IBusiness {
     wansoft_menu: string | null
     is_active: boolean
     schedule: string
+    menu_uat: Date | null
+    menu_pending_updates: number
 }
 export interface ICustomer {
     uid: string

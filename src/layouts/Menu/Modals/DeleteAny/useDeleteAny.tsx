@@ -25,7 +25,7 @@ interface IUseDeleteAny {
 
 export const useDeleteAny: IUseDeleteAny = () => {
     const { addToastrMsg } = useContext(MessagesContext)
-    const { currentBusiness } = useContext(WrapperContext)
+    const { currentBusiness, addMenuChange } = useContext(WrapperContext)
     const {
         refDeleteType,
         refDeleteUid,
@@ -169,7 +169,7 @@ export const useDeleteAny: IUseDeleteAny = () => {
                             : null,
                 },
             })
-
+            addMenuChange()
             if (kind === "recursion_category_item") {
                 if (selectedCategory === null) return
                 if (selectedCategoryItem === null) return

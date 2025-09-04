@@ -1,5 +1,6 @@
 import UtensilsIcon from "@/components/Icons/utensils"
 import ChevronleftIcon from "@/components/Icons/chevron-left"
+import InfoIcon from "@/components/Icons/circle-info"
 import PenIcon from "@/components/Icons/pen"
 import PlusIcon from "@/components/Icons/plus"
 import TrashIcon from "@/components/Icons/xmark"
@@ -12,6 +13,8 @@ import Wansoft from "./Wansoft/Wansoft"
 import CategoryView from "./CategoryView/CategoryView"
 import ItemView from "./ItemView/ItemView"
 import ModifierView from "./ModifierView/ModifierView"
+import { WrapperContext } from "../Wrapper/Wrapper.context"
+import { getCompleteDate } from "@/shared/utils/dates"
 
 const Menu = () => {
     const {
@@ -28,7 +31,9 @@ const Menu = () => {
         setSelectedCategoryModifier,
         setSelectedCategoryModifierDataInfo,
         openModalDeleteAny,
+        setIsDoForcedMenuUpdateModalOpen,
     } = useContext(MenuContext)
+    const { currentBusinessMenuPendingUpdates, currentBusinessMenuUat } = useContext(WrapperContext)
 
     const getTextOfDelete = (): string => {
         if (selectedCategory === null) return ""
@@ -136,21 +141,41 @@ const Menu = () => {
                         </span>
                     </>
                 )}
-                {(selectedCategory !== null ||
-                    selectedCategoryModifier !== null ||
-                    selectedCategoryItem !== null) && (
-                    <div className="ml-auto pr-[20px]">
-                        <Button
-                            onClick={clickOnDelete}
-                            type="primary"
-                            size="sm"
-                            className={styles.btn_icon}
+                <div className="ml-auto flex gap-4 items-center pr-[20px]">
+                    {currentBusinessMenuUat !== null && (
+                        <div className="text-slate-400 text-[.8rem] flex items-center">
+                            * Última actualización: {getCompleteDate(currentBusinessMenuUat)}
+                        </div>
+                    )}
+                    {currentBusinessMenuPendingUpdates !== 0 && (
+                        <button
+                            onClick={() => {
+                                setIsDoForcedMenuUpdateModalOpen(true)
+                            }}
+                            className="text-[.9rem] bg-base-600 py-[5px] px-[12.5px] rounded-md flex gap-2 items-center"
                         >
-                            <TrashIcon className="fill-white w-[15px] h-[15px]" />
-                            Eliminar {getTextOfDelete()}
-                        </Button>
-                    </div>
-                )}
+                            <InfoIcon width="12.5" height="12.5" className="fill-slate-300" />
+                            {currentBusinessMenuPendingUpdates} actualizaci
+                            {currentBusinessMenuPendingUpdates !== 1 ? "o" : "ó"}n
+                            {currentBusinessMenuPendingUpdates !== 1 ? "es" : ""}
+                        </button>
+                    )}
+                    {(selectedCategory !== null ||
+                        selectedCategoryModifier !== null ||
+                        selectedCategoryItem !== null) && (
+                        <div>
+                            <Button
+                                onClick={clickOnDelete}
+                                type="primary"
+                                size="sm"
+                                className={styles.btn_icon}
+                            >
+                                <TrashIcon className="fill-white w-[15px] h-[15px]" />
+                                Eliminar {getTextOfDelete()}
+                            </Button>
+                        </div>
+                    )}
+                </div>
             </h1>
             {selectedCategory !== null &&
                 selectedCategoryModifier !== null &&

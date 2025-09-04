@@ -20,7 +20,7 @@ interface IUseNewFamilyModal {
 }
 
 export const useNewFamilyModal: IUseNewFamilyModal = () => {
-    const { currentBusiness } = useContext(WrapperContext)
+    const { currentBusiness, addMenuChange } = useContext(WrapperContext)
     const {
         selectedCategoryItemDataInfo,
         setSelectedCategoryItemDataInfo,
@@ -59,6 +59,7 @@ export const useNewFamilyModal: IUseNewFamilyModal = () => {
                 setOnError(error.message)
                 return
             }
+            addMenuChange()
             const [data, errorInfo] = await getBusinessCategoryItemInfoEndpoint({
                 urlArgs: {
                     buid: currentBusiness.uid,

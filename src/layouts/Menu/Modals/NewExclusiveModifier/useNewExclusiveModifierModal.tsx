@@ -34,7 +34,7 @@ interface IUseNewExclusiveModifierModal {
 }
 
 export const useNewExclusiveModifierModal: IUseNewExclusiveModifierModal = () => {
-    const { currentBusiness } = useContext(WrapperContext)
+    const { currentBusiness, addMenuChange } = useContext(WrapperContext)
     const {
         setIsNewExclusiveModifierModalOpen,
         setSelectedCategoryItemDataInfo,
@@ -87,6 +87,7 @@ export const useNewExclusiveModifierModal: IUseNewExclusiveModifierModal = () =>
                 return
             }
             if (data === null) return
+            addMenuChange()
             if (selectedSubItem !== null && selectedSubItemFamily !== null) {
                 const [data, errorInfo] = await getBusinessCategoryItemInfoEndpoint({
                     urlArgs: {

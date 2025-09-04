@@ -23,7 +23,7 @@ interface IUseNewFamilyModal {
 }
 
 export const useNewFamilyModal: IUseNewFamilyModal = () => {
-    const { currentBusiness } = useContext(WrapperContext)
+    const { currentBusiness, addMenuChange } = useContext(WrapperContext)
     const {
         setIsNewFamilyModalOpen,
         selectedCategoryItemDataInfo,
@@ -62,7 +62,7 @@ export const useNewFamilyModal: IUseNewFamilyModal = () => {
                 return
             }
             if (data === null) return
-
+            addMenuChange()
             setSelectedCategoryItemDataInfo((prev) => {
                 if (prev === null) return null
 
