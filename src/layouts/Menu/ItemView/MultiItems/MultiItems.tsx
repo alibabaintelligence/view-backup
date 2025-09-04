@@ -5,7 +5,10 @@ import Button from "@/components/Button/Button"
 import styles from "./MultiItems.module.css"
 import { MenuContext } from "../../Menu.context"
 import { useContext, useEffect } from "react"
-import { ICategoryItemFamilyComplete } from "@/shared/interfaces/menu/menu.interfaces"
+import {
+    ICategoryItemFamilyComplete,
+    ICategorySubItemComplete,
+} from "@/shared/interfaces/menu/menu.interfaces"
 import Categories from "../../Items/Categories/Categories"
 import CompleteModifiers from "../CompleteModifiers/CompleteModifiers"
 import InputText from "@/components/InputText/Input"
@@ -15,6 +18,7 @@ import { validateInputPrice } from "@/utils/prices"
 const MultiItems = () => {
     const {
         selectedCategoryItemDataInfo,
+        setSelectedCategoryItemDataInfo,
         setIsNewFamilyModalOpen,
         selectedSubItem,
         setSelectedSubItem,
@@ -36,6 +40,41 @@ const MultiItems = () => {
 
         // eslint-disable-next-line
     }, [selectedSubItem])
+
+    const callbackUpdateActive = (uid: string, status: boolean) => {
+        setSelectedCategoryItemDataInfo((prev) => {
+            if (prev === null) return null
+
+            const currmf: ICategoryItemFamilyComplete[] = prev.multi_families || []
+            const mf: ICategoryItemFamilyComplete[] = []
+
+            for (let i = 0; i < currmf.length; i++) {
+                let items: ICategorySubItemComplete[] = []
+
+                for (let j = 0; j < currmf[i].items.length; j++) {
+                    if (currmf[i].items[j].uid !== uid) {
+                        items.push(currmf[i].items[j])
+                        continue
+                    }
+
+                    items.push({
+                        ...currmf[i].items[j],
+                        is_active: status,
+                    })
+                }
+
+                mf.push({
+                    ...currmf[i],
+                    items,
+                })
+            }
+
+            return {
+                ...prev,
+                multi_families: mf,
+            }
+        })
+    }
 
     if (selectedCategoryItemDataInfo === null) return <></>
 
@@ -172,6 +211,7 @@ const MultiItems = () => {
                                                 ...value,
                                                 items: value.items ? value.items : [],
                                             }}
+                                            callbackUpdateActive={callbackUpdateActive}
                                         />
                                     </div>
                                 )

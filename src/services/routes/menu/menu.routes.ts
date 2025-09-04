@@ -1397,3 +1397,59 @@ export const doForceMenuUpdateEndpoint: ENDPOINT<null, IDoForceMenuUpdateArgs, n
         return res
     }
 }
+
+interface IUpdateActiveCategoryItemBody {
+    catitemuid: string
+    status: boolean
+}
+interface IUpdateActiveCategoryItemArgs {
+    buid: string
+}
+
+export const updateActiveCategoryItemEndpoint: ENDPOINT<
+    IUpdateActiveCategoryItemBody,
+    IUpdateActiveCategoryItemArgs,
+    null
+> = async (param) => {
+    let res: ENDPOINT_RESPONSE<null> = [null, null]
+    try {
+        if (!param) {
+            const error: Error = new Error("Error al actualizar el platillo")
+            res = [null, error]
+            return res
+        }
+
+        const { urlArgs, body } = param
+
+        if (!urlArgs) {
+            const error: Error = new Error("Error al actualizar el platillo")
+            res = [null, error]
+            return res
+        }
+
+        if (!body) {
+            const error: Error = new Error("Error al actualizar el platillo")
+            res = [null, error]
+            return res
+        }
+
+        const axiosRes = await axios.put(`/v1/menus/update-active-item/${urlArgs.buid}`, body, {
+            headers: {
+                "X-CSRF-TOKEN": getCookie("csrf_access_token"),
+            },
+        })
+        const responseData: ENDPOINT_RESPONSE_DATA = axiosRes.data
+
+        if (axiosRes.status > 299) {
+            const error: Error = new Error(responseData.msg)
+            res = [null, error]
+            return res
+        }
+
+        res = [null, null]
+        return res
+    } catch {
+        res = [null, null]
+        return res
+    }
+}

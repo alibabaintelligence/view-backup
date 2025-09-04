@@ -4,12 +4,13 @@ import CustomChooseConversationIcon from "@/components/Icons/custom/choose-conve
 import { useItems } from "./useItems"
 import { MenuContext } from "../Menu.context"
 import ItemsSkeleton from "./Items.skeleton"
-import { ICategory } from "@/shared/interfaces/menu/menu.interfaces"
+import { ICategory, ICategoryItemReduced } from "@/shared/interfaces/menu/menu.interfaces"
 import Categories from "./Categories/Categories"
 import { WrapperContext } from "@/layouts/Wrapper/Wrapper.context"
 
 const Items = () => {
     const { currentBusiness } = useContext(WrapperContext)
+    const { setBusinessMenu } = useContext(MenuContext)
 
     const { getBusinessMenu } = useItems()
 
@@ -34,6 +35,34 @@ const Items = () => {
 
     const { businessMenu, isLoadingBusinessMenu } = useContext(MenuContext)
 
+    const callbackUpdateActive = (uid: string, status: boolean) => {
+        setBusinessMenu((prev) => {
+            const pv: ICategory[] = []
+
+            for (let i = 0; i < prev.length; i++) {
+                let items: ICategoryItemReduced[] = []
+                for (let j = 0; j < prev[i].items.length; j++) {
+                    if (prev[i].items[j].uid !== uid) {
+                        items.push(prev[i].items[j])
+                        continue
+                    }
+
+                    items.push({
+                        ...prev[i].items[j],
+                        is_active: status,
+                    })
+                }
+
+                pv.push({
+                    ...prev[i],
+                    items,
+                })
+            }
+
+            return pv
+        })
+    }
+
     return (
         <div className="pt-4 pb-10 flex flex-col gap-[60px] pr-[20px]">
             {isLoadingBusinessMenu && <ItemsSkeleton />}
@@ -50,7 +79,10 @@ const Items = () => {
                     {businessMenu.map((value: ICategory, index: number) => {
                         return (
                             <Fragment key={index}>
-                                <Categories value={value} />
+                                <Categories
+                                    value={value}
+                                    callbackUpdateActive={callbackUpdateActive}
+                                />
                             </Fragment>
                         )
                     })}

@@ -1,7 +1,7 @@
 import PlusIcon from "@/components/Icons/plus"
 import TrashIcon from "@/components/Icons/xmark"
 import PenIcon from "@/components/Icons/pen"
-import Button from "@/components/Button/Button"
+import Button, { ButtonLoader } from "@/components/Button/Button"
 import styles from "./Categories.module.css"
 import EyeIcon from "@/components/Icons/eye"
 import Table, { IColumn } from "@/components/Table/Table"
@@ -13,6 +13,7 @@ import {
 } from "@/shared/interfaces/menu/menu.interfaces"
 import { ReactElement, useContext } from "react"
 import { MenuContext } from "../../Menu.context"
+import { useCategories } from "./useCategories"
 
 interface ViewComponentProps {
     onClick: () => any
@@ -20,6 +21,7 @@ interface ViewComponentProps {
 
 interface IsActiveComponentProps {
     is_active: boolean
+    uid: string
 }
 
 interface ICategoriesItemsTable
@@ -73,9 +75,16 @@ interface Props {
     value: ICategory | ICategoryItemFamilyComplete
     kind?: "category" | "family"
     isInfoView?: boolean
+
+    callbackUpdateActive: (uid: string, status: boolean) => void
 }
 
-const Categories = ({ value, isInfoView = false, kind = "category" }: Props) => {
+const Categories = ({
+    value,
+    isInfoView = false,
+    kind = "category",
+    callbackUpdateActive,
+}: Props) => {
     const {
         setIsNewCategoryItemModalOpen,
         refNewCategoryItemTocategoryUid,
@@ -104,13 +113,28 @@ const Categories = ({ value, isInfoView = false, kind = "category" }: Props) => 
         )
     }
 
-    const IsActiveComponent = ({ is_active }: IsActiveComponentProps): ReactElement => {
+    const IsActiveComponent = ({ is_active, uid }: IsActiveComponentProps): ReactElement => {
+        const { updateActiveCategoryItem, isLoading } = useCategories()
+
+        const callback = (): void => {
+            callbackUpdateActive(uid, !is_active)
+        }
+
         return (
-            <div
-                className={`py-[2px] px-4 rounded-full ${is_active ? "bg-emerald-600" : "bg-slate-600"} text-[.8rem]`}
+            <button
+                onClick={() => {
+                    updateActiveCategoryItem(uid, !is_active, callback)
+                }}
+                className={`py-[2px] flex justify-center h-[23px] w-[50px] px-4 rounded-full ${is_active ? "bg-emerald-600 hover:bg-emerald-700" : "bg-slate-600 hover:bg-slate-700"} text-[.8rem]`}
             >
-                {is_active ? "Sí" : "No"}
-            </div>
+                {isLoading ? (
+                    <div className="scale-[.7]">
+                        <ButtonLoader size="md" type="primary" />
+                    </div>
+                ) : (
+                    <>{is_active ? "Sí" : "No"}</>
+                )}
+            </button>
         )
     }
 
@@ -146,6 +170,7 @@ const Categories = ({ value, isInfoView = false, kind = "category" }: Props) => 
                     Component: IsActiveComponent,
                     props: {
                         is_active: value.items[i].is_active,
+                        uid: value.items[i].uid,
                     },
                 },
                 name: value.items[i].name,

@@ -6,6 +6,7 @@ import { useCategoryView } from "./useCategoryView"
 import CategoryViewSkeleton from "./CategoryView.skeleton"
 import Categories from "../Items/Categories/Categories"
 import Modifiers from "./Modifiers/Modifiers"
+import { ICategory, ICategoryItemReduced } from "@/shared/interfaces/menu/menu.interfaces"
 
 const CategoryView = () => {
     const {
@@ -34,6 +35,30 @@ const CategoryView = () => {
         setSelectedCategoryDataInfo(null)
     }
 
+    const callbackUpdateActive = (uid: string, status: boolean) => {
+        setSelectedCategoryDataInfo((prev) => {
+            if (prev === null) return null
+
+            let items: ICategoryItemReduced[] = []
+            for (let i = 0; i < prev.items.length; i++) {
+                if (prev.items[i].uid !== uid) {
+                    items.push(prev.items[i])
+                    continue
+                }
+
+                items.push({
+                    ...prev.items[i],
+                    is_active: status,
+                })
+            }
+
+            return {
+                ...prev,
+                items,
+            }
+        })
+    }
+
     return (
         <div className={styles.wrapper}>
             <div className="w-full flex justify-start items-center pb-6">
@@ -52,7 +77,11 @@ const CategoryView = () => {
                 {!isLoading && selectedCategoryDataInfo !== null && (
                     <>
                         <Modifiers value={selectedCategoryDataInfo} />
-                        <Categories isInfoView value={selectedCategoryDataInfo} />
+                        <Categories
+                            callbackUpdateActive={callbackUpdateActive}
+                            isInfoView
+                            value={selectedCategoryDataInfo}
+                        />
                     </>
                 )}
             </div>
