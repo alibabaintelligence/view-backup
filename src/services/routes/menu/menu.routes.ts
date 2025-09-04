@@ -998,6 +998,7 @@ interface IUpdateCategoryItemBody {
     item_price: number
     item_description: string
     item_multi_item: boolean
+    item_active: boolean
 }
 interface IUpdateCategoryItemData {
     item: ICategoryItemReduced

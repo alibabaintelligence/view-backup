@@ -40,6 +40,8 @@ const ItemView = () => {
         setItemMultiItem,
         itemAgentId,
         setItemAgentId,
+        itemActive,
+        setItemActive,
     } = useItemView()
 
     const [currentCatItemView, setCurrentCatItemView] = useState<TCurrentCatItemView>("modifiers")
@@ -157,15 +159,28 @@ const ItemView = () => {
                         </div>
                     </div>
                     <div className="flex w-full items-center justify-between h-[35px]">
-                        <div className="text-[.9rem] flex gap-2 items-center">
-                            Es multi-item?
-                            <Switch
-                                value={itemMultiItem}
-                                setValue={() => {
-                                    setItemMultiItem((prev) => !prev)
-                                }}
-                            />
-                            <span className="text-slate-400 text-[.8rem]">* Ideal para combos</span>
+                        <div className="flex gap-10 items-center">
+                            <div className="text-[.9rem] flex gap-2 items-center">
+                                ¿Activo?
+                                <Switch
+                                    value={itemActive}
+                                    setValue={() => {
+                                        setItemActive((prev) => !prev)
+                                    }}
+                                />
+                            </div>
+                            <div className="text-[.9rem] flex gap-2 items-center">
+                                ¿Es multi-item?
+                                <Switch
+                                    value={itemMultiItem}
+                                    setValue={() => {
+                                        setItemMultiItem((prev) => !prev)
+                                    }}
+                                />
+                                <span className="text-slate-400 text-[.8rem]">
+                                    * Ideal para combos
+                                </span>
+                            </div>
                         </div>
                         <Button
                             type="primary"

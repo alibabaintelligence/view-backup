@@ -26,6 +26,8 @@ interface IUseItemViewRes {
     setIsLoadingUpdateCategoryItem: Dispatch<SetStateAction<boolean>>
     itemMultiItem: boolean
     setItemMultiItem: Dispatch<SetStateAction<boolean>>
+    itemActive: boolean
+    setItemActive: Dispatch<SetStateAction<boolean>>
 }
 
 interface IUseItemView {
@@ -50,6 +52,7 @@ export const useItemView: IUseItemView = () => {
     const [itemAgentId, setItemAgentId] = useState<string>("")
     const [itemPrice, setItemPrice] = useState<string>("")
     const [itemMultiItem, setItemMultiItem] = useState<boolean>(false)
+    const [itemActive, setItemActive] = useState<boolean>(false)
     const [itemDescription, setItemDescription] = useState<string>("")
 
     const isUpdateBtnDisabled = (): boolean => {
@@ -66,7 +69,8 @@ export const useItemView: IUseItemView = () => {
             itemAgentId === selectedCategoryItemDataInfo.agent_id &&
             itemPrice === selectedCategoryItemDataInfo.price.toString() &&
             itemDescription === selectedCategoryItemDataInfo.description &&
-            itemMultiItem === selectedCategoryItemDataInfo.is_multi_item
+            itemMultiItem === selectedCategoryItemDataInfo.is_multi_item &&
+            itemActive === selectedCategoryItemDataInfo.is_active
         )
             return true
         return false
@@ -79,6 +83,7 @@ export const useItemView: IUseItemView = () => {
             setItemPrice("")
             setItemDescription("")
             setItemMultiItem(false)
+            setItemActive(false)
             return
         }
 
@@ -86,6 +91,7 @@ export const useItemView: IUseItemView = () => {
         setItemAgentId(selectedCategoryItemDataInfo.agent_id)
         setItemPrice(selectedCategoryItemDataInfo.price.toString())
         setItemMultiItem(selectedCategoryItemDataInfo.is_multi_item)
+        setItemActive(selectedCategoryItemDataInfo.is_active)
         setItemDescription(selectedCategoryItemDataInfo.description)
     }
 
@@ -110,6 +116,7 @@ export const useItemView: IUseItemView = () => {
                     item_description: itemDescription,
                     item_multi_item: itemMultiItem,
                     item_agent_id: itemAgentId,
+                    item_active: itemActive,
                 },
             })
             setIsLoadingUpdateCategoryItem(false)
@@ -129,6 +136,7 @@ export const useItemView: IUseItemView = () => {
                     description: itemDescription,
                     is_multi_item: itemMultiItem,
                     agent_id: itemAgentId,
+                    is_active: itemActive,
                 }
             })
         }
@@ -180,5 +188,7 @@ export const useItemView: IUseItemView = () => {
         setItemMultiItem,
         itemAgentId,
         setItemAgentId,
+        itemActive,
+        setItemActive,
     }
 }
