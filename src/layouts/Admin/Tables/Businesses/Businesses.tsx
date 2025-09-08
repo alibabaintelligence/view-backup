@@ -5,15 +5,24 @@ import { ReactElement, useContext, useEffect, useRef } from "react"
 import { AdminContext } from "../../Admin.context"
 import { formatPhoneNumber } from "@/shared/utils/phones"
 import EditIcon from "@/components/Icons/pen"
+import RefreshIcon from "@/components/Icons/repeat"
+import { ButtonLoader } from "@/components/Button/Button"
 
 interface EditComponentProps {
     onClick: () => any
+}
+interface UpdateComponentProps {
+    buid: string
 }
 
 interface IBusinessTable extends Omit<IBusiness, "phone_country_code" | "phone_number"> {
     edit: {
         Component: ({ onClick }: EditComponentProps) => ReactElement
         props: EditComponentProps
+    }
+    update: {
+        Component: ({ buid }: UpdateComponentProps) => ReactElement
+        props: UpdateComponentProps
     }
 }
 
@@ -48,12 +57,18 @@ const businessesTableColumns: IColumn<IBusinessTable>[] = [
         name: "",
         sizePx: 30,
         dataType: "component",
+        key: "update",
+    },
+    {
+        name: "",
+        sizePx: 30,
+        dataType: "component",
         key: "edit",
     },
 ]
 
 const Businesses = () => {
-    const { getAllBusinesses } = useAdminBusiness()
+    const { getAllBusinesses, isLoadingUpdateBusinesses, updateBusinesses } = useAdminBusiness()
 
     const {
         adminBusinesses,
@@ -91,6 +106,31 @@ const Businesses = () => {
         )
     }
 
+    const UpdateComponent = ({ buid }: UpdateComponentProps): ReactElement => {
+        const updateBusiness = (): void => {
+            updateBusinesses(buid)
+        }
+
+        const amILoader =
+            isLoadingUpdateBusinesses === null ? false : isLoadingUpdateBusinesses === buid
+
+        return (
+            <button
+                onClick={updateBusiness}
+                className="bg-indigo-800 hover:bg-base-200-active transition-colors h-[25px] w-[25px] rounded-md flex justify-center items-center"
+            >
+                {amILoader && (
+                    <div className="scale-[.8]">
+                        <ButtonLoader type="primary" size="sm" />
+                    </div>
+                )}
+                {!amILoader && (
+                    <RefreshIcon width="12.5" height="12.5" className="fill-slate-200" />
+                )}
+            </button>
+        )
+    }
+
     const parseData = (): IBusinessTable[] => {
         const parsed: IBusinessTable[] = []
 
@@ -112,6 +152,12 @@ const Businesses = () => {
                         onClick: () => {
                             editBusiness(adminBusinesses[i])
                         },
+                    },
+                },
+                update: {
+                    Component: UpdateComponent,
+                    props: {
+                        buid: adminBusinesses[i].uid,
                     },
                 },
             })

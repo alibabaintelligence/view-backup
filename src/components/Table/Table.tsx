@@ -123,6 +123,7 @@ const Table = <T,>({
                                                     const typeOfValue = columns[j].dataType
                                                     const edit = (row as any).edit
                                                     const view = (row as any).view
+                                                    const update = (row as any).update
                                                     const deleteRef = (row as any).delete
                                                     const seen = (row as any).seen
                                                     const is_active = (row as any).is_active
@@ -142,6 +143,14 @@ const Table = <T,>({
                                                                         <>
                                                                             <deleteRef.Component
                                                                                 {...deleteRef.props}
+                                                                            />
+                                                                        </>
+                                                                    )}
+                                                                {typeOfValue === "component" &&
+                                                                    key === "update" && (
+                                                                        <>
+                                                                            <update.Component
+                                                                                {...update.props}
                                                                             />
                                                                         </>
                                                                     )}

@@ -1,10 +1,15 @@
 import { MessagesContext } from "@/context/Messages.context"
-import { getAllBusinessesEndpoint } from "@/services/routes/businesses/businesses.admin.routes"
-import { useContext } from "react"
+import {
+    getAllBusinessesEndpoint,
+    updateABusinessEndpoint,
+} from "@/services/routes/businesses/businesses.admin.routes"
+import { useContext, useState } from "react"
 import { AdminContext } from "../../Admin.context"
 
 interface IUseAdminBusinessRes {
     getAllBusinesses: (more?: boolean) => void
+    isLoadingUpdateBusinesses: string | null
+    updateBusinesses: (buid: string) => void
 }
 interface IUseAdminBusiness {
     (): IUseAdminBusinessRes
@@ -43,7 +48,28 @@ export const useAdminBusiness: IUseAdminBusiness = () => {
         void doFetch()
     }
 
+    const [isLoadingUpdateBusinesses, setIsLoadingUpdateBusinesses] = useState<string | null>(null)
+    const updateBusinesses = (buid: string): void => {
+        const doFetch = async (): Promise<void> => {
+            setIsLoadingUpdateBusinesses(buid)
+            const [_, error] = await updateABusinessEndpoint({
+                urlArgs: {
+                    buid,
+                },
+            })
+            setIsLoadingUpdateBusinesses(null)
+            if (error !== null) {
+                addToastrMsg(error.message, "error")
+                return
+            }
+            addToastrMsg("Comercio actualizado con éxito", "success")
+        }
+        void doFetch()
+    }
+
     return {
         getAllBusinesses,
+        isLoadingUpdateBusinesses,
+        updateBusinesses,
     }
 }
